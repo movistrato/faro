@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
+import { useTranslations } from "next-intl";
 import { Loader2, Check } from "lucide-react";
 
 /**
@@ -14,6 +15,7 @@ import { Loader2, Check } from "lucide-react";
  * 5. Tauri WebView uses the ticket to create its own session
  */
 export default function MobileAuthCompletePage() {
+  const t = useTranslations("MobileAuthComplete");
   const { isSignedIn, isLoaded } = useUser();
   const [bounced, setBounced] = useState(false);
 
@@ -23,14 +25,12 @@ export default function MobileAuthCompletePage() {
     const params = new URLSearchParams(window.location.search);
     const isDesktop = params.get("desktop") === "true";
 
-    // Non-desktop path: shouldn't reach here normally
     if (!isDesktop) {
       window.location.href = "/learn";
       return;
     }
 
     if (!isSignedIn) {
-      // Auth failed somehow — go back to sign-in
       window.location.href = "/sign-in";
       return;
     }
@@ -45,10 +45,7 @@ export default function MobileAuthCompletePage() {
         if (!res.ok) throw new Error("Failed to get desktop token");
 
         const { token } = await res.json();
-        // Deep link to Tauri with the ticket
         window.location.href = `myduolingo://desktop-auth?token=${token}`;
-
-        // Show success UI to the user
         setBounced(true);
       } catch (err) {
         console.error("[MobileAuthComplete] Token error:", err);
@@ -66,10 +63,10 @@ export default function MobileAuthCompletePage() {
           <Check className="h-8 w-8 text-[#58CC02]" strokeWidth={3} />
         </div>
         <h1 className="text-2xl font-black text-slate-800 tracking-tight">
-          Login feito com sucesso!
+          {t("success_title")}
         </h1>
         <p className="text-slate-500 dark:text-slate-400 font-bold max-w-xs">
-          Pode fechar esta aba.
+          {t("success_close")}
         </p>
       </div>
     );
@@ -79,7 +76,7 @@ export default function MobileAuthCompletePage() {
     <div className="flex min-h-screen items-center justify-center bg-white dark:bg-slate-900 flex-col gap-4 p-6 text-center">
       <Loader2 className="h-8 w-8 animate-spin text-[#58CC02]" />
       <p className="text-slate-500 dark:text-slate-400 font-bold">
-        Login feito com sucesso, pode fechar esta aba.
+        {t("loading")}
       </p>
     </div>
   );

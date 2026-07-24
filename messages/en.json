@@ -246,6 +246,17 @@
     "authenticating": "Authenticating...",
     "security_message": "Ensuring the security of your account."
   },
+  "MobileAuth": {
+    "connecting": "Connecting to Google..."
+  },
+  "MobileAuthComplete": {
+    "success_title": "Login successful!",
+    "success_close": "You can close this tab.",
+    "loading": "Login successful, you can close this tab."
+  },
+  "DesktopAuth": {
+    "authenticating": "Authenticating in the app..."
+  },
   "Walkthrough": {
     "welcome_title": "Welcome to MyDuolingo!",
     "welcome_desc": "An immersive gamified experience. Let me show you around!",

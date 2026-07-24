@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useSignIn } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
 /**
@@ -15,6 +16,7 @@ import { Loader2 } from "lucide-react";
  * 5. Redirects to /learn
  */
 export default function DesktopAuthPage() {
+  const t = useTranslations("DesktopAuth");
   const { signIn, setActive, isLoaded } = useSignIn();
   const router = useRouter();
 
@@ -60,7 +62,7 @@ export default function DesktopAuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-white dark:bg-slate-900 flex-col gap-4">
       <Loader2 className="h-8 w-8 animate-spin text-green-500" />
       <p className="text-slate-500 dark:text-slate-400 font-bold">
-        A autenticar na aplicação...
+        {t("authenticating")}
       </p>
     </div>
   );

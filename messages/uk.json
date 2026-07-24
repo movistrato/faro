@@ -2705,5 +2705,33 @@
       "later": "Не зараз",
       "dismiss": "Закрити"
     }
+  },
+  "MobileAuth": {
+    "connecting": "Підключення до Google..."
+  },
+  "MobileAuthComplete": {
+    "success_title": "Вхід успішний!",
+    "success_close": "Ви можете закрити цю вкладку.",
+    "loading": "Вхід успішний, ви можете закрити цю вкладку."
+  },
+  "DesktopAuth": {
+    "authenticating": "Автентифікація в додатку..."
+  },
+  "profile_setup": {
+    "title": "Налаштуй профіль",
+    "description": "Обери ім'я, щоб друзі могли тебе знайти.",
+    "name_label": "Ім'я",
+    "name_placeholder": "Введи своє ім'я...",
+    "photo_optional": "Фото (необов'язково)",
+    "continue": "ПОЧИНАЄМО!",
+    "error_fallback": "Щось пішло не так. Спробуй ще раз."
+  },
+  "pwa": {
+    "title": "Отримай додаток Faro",
+    "description": "Встанови для швидшого доступу та навчання офлайн.",
+    "install_button": "Встановити",
+    "download_button": "Завантажити",
+    "later": "Не зараз",
+    "dismiss": "Закрити"
   }
 }

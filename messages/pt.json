@@ -247,6 +247,17 @@
     "authenticating": "A Autenticar...",
     "security_message": "A garantir a segurança da tua conta."
   },
+  "MobileAuth": {
+    "connecting": "A conectar com a Google..."
+  },
+  "MobileAuthComplete": {
+    "success_title": "Login feito com sucesso!",
+    "success_close": "Pode fechar esta aba.",
+    "loading": "Login feito com sucesso, pode fechar esta aba."
+  },
+  "DesktopAuth": {
+    "authenticating": "A autenticar na aplicação..."
+  },
   "Walkthrough": {
     "welcome_title": "Boas-vindas à MyDuolingo!",
     "welcome_desc": "Prepara-te para a viagem! Prometo não te raptar a família se falhares uma lição... para já. 😈",

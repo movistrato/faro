@@ -2705,5 +2705,33 @@
       "later": "後で",
       "dismiss": "閉じる"
     }
+  },
+  "MobileAuth": {
+    "connecting": "Googleに接続中..."
+  },
+  "MobileAuthComplete": {
+    "success_title": "ログイン成功！",
+    "success_close": "このタブを閉じることができます。",
+    "loading": "ログイン成功！このタブを閉じることができます。"
+  },
+  "DesktopAuth": {
+    "authenticating": "アプリで認証中..."
+  },
+  "profile_setup": {
+    "title": "プロフィールを設定",
+    "description": "友達があなたを見つけられるよう名前を選んでください。",
+    "name_label": "名前",
+    "name_placeholder": "名前を入力...",
+    "photo_optional": "写真（任意）",
+    "continue": "さあ始めよう！",
+    "error_fallback": "エラーが発生しました。もう一度お試しください。"
+  },
+  "pwa": {
+    "title": "Faroアプリを入手",
+    "description": "より速いアクセスとオフライン学習のためにインストール。",
+    "install_button": "インストール",
+    "download_button": "ダウンロード",
+    "later": "後で",
+    "dismiss": "閉じる"
   }
 }

@@ -2745,5 +2745,33 @@
       "later": "अब नहीं",
       "dismiss": "बंद करें"
     }
+  },
+  "MobileAuth": {
+    "connecting": "Google से कनेक्ट हो रहे हैं..."
+  },
+  "MobileAuthComplete": {
+    "success_title": "लॉगिन सफल रहा!",
+    "success_close": "आप यह टैब बंद कर सकते हैं।",
+    "loading": "लॉगिन सफल रहा, आप यह टैब बंद कर सकते हैं।"
+  },
+  "DesktopAuth": {
+    "authenticating": "ऐप में प्रमाणीकरण हो रहा है..."
+  },
+  "profile_setup": {
+    "title": "अपना प्रोफ़ाइल सेट करें",
+    "description": "एक नाम चुनें ताकि आपके दोस्त आपको खोज सकें।",
+    "name_label": "नाम",
+    "name_placeholder": "अपना नाम दर्ज करें...",
+    "photo_optional": "फ़ोटो (वैकल्पिक)",
+    "continue": "चलिए शुरू करें!",
+    "error_fallback": "कुछ गलत हो गया। फिर से कोशिश करें।"
+  },
+  "pwa": {
+    "title": "Faro ऐप प्राप्त करें",
+    "description": "तेज़ पहुँच और ऑफ़लाइन सीखने के लिए इंस्टॉल करें।",
+    "install_button": "इंस्टॉल करें",
+    "download_button": "डाउनलोड करें",
+    "later": "अभी नहीं",
+    "dismiss": "बंद करें"
   }
 }

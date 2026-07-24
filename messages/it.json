@@ -2705,5 +2705,33 @@
       "later": "Non ora",
       "dismiss": "Chiudi"
     }
+  },
+  "MobileAuth": {
+    "connecting": "Connessione a Google in corso..."
+  },
+  "MobileAuthComplete": {
+    "success_title": "Accesso effettuato con successo!",
+    "success_close": "Puoi chiudere questa scheda.",
+    "loading": "Accesso effettuato con successo, puoi chiudere questa scheda."
+  },
+  "DesktopAuth": {
+    "authenticating": "Autenticazione nell'app in corso..."
+  },
+  "profile_setup": {
+    "title": "Configura il tuo profilo",
+    "description": "Scegli un nome in modo che i tuoi amici possano trovarti.",
+    "name_label": "Nome",
+    "name_placeholder": "Inserisci il tuo nome...",
+    "photo_optional": "Foto (opzionale)",
+    "continue": "ANDIAMO!",
+    "error_fallback": "Qualcosa è andato storto. Riprova."
+  },
+  "pwa": {
+    "title": "Scarica l'app Faro",
+    "description": "Installa per un accesso più rapido e l'apprendimento offline.",
+    "install_button": "Installa",
+    "download_button": "Scarica",
+    "later": "Non ora",
+    "dismiss": "Chiudi"
   }
 }

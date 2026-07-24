@@ -18,10 +18,11 @@ fn main() {
         .plugin(tauri_plugin_process::init())
         .setup(|app| {
             // Register the custom URI scheme (myduolingo://) in the OS registry.
-            // In production this is handled by the NSIS installer; calling it here
-            // ensures it also works in development and after manual .exe installs.
+            // Non-fatal: if it fails (e.g. permissions), log and continue.
             #[cfg(desktop)]
-            app.deep_link().register_all()?;
+            if let Err(e) = app.deep_link().register_all() {
+                eprintln!("[deep-link] register_all failed (non-fatal): {:?}", e);
+            }
 
             // Em produção, forçamos a navegação para o URL da Vercel
             #[cfg(not(debug_assertions))]

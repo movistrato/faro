@@ -1,9 +1,11 @@
 "use client";
 import { useEffect } from "react";
 import { useSignIn, useSignUp, useUser } from "@clerk/nextjs";
+import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 
 export default function MobileAuthPage() {
+  const t = useTranslations("MobileAuth");
   const { signIn, isLoaded: signInLoaded } = useSignIn();
   const { signUp, isLoaded: signUpLoaded } = useSignUp();
   const { isSignedIn, isLoaded: userLoaded } = useUser();
@@ -53,7 +55,7 @@ export default function MobileAuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-white dark:bg-slate-900 flex-col gap-4">
       <Loader2 className="h-8 w-8 animate-spin text-green-500" />
       <p className="text-slate-500 dark:text-slate-400 font-bold">
-        A conectar com a Google...
+        {t("connecting")}
       </p>
     </div>
   );
