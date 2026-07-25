@@ -801,34 +801,50 @@ export const postStatusEnum = pgEnum("post_status", [
   "REJECTED",
 ]);
 
-export const knowledgePosts = pgTable("knowledge_posts", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  originalSourceUrl: text("original_source_url"),
-  imageBase64: text("image_base64"),
-  targetLanguage: text("target_language").notNull(),
-  cefrLevel: text("cefr_level").notNull(),
-  title: text("title").notNull(),
-  category: text("category").notNull(),
-  body: text("body").notNull(),
-  author: text("author").notNull().default("System"),
-  authorImg: text("author_img").notNull().default("https://i.pravatar.cc/150"),
-  bgClass: text("bg_class").notNull().default("from-slate-900 to-black"),
-  status: postStatusEnum("status").default("APPROVED").notNull(),
-  authorId: text("author_id").references(() => userProgress.userId, {
-    onDelete: "set null",
+export const knowledgePosts = pgTable(
+  "knowledge_posts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    originalSourceUrl: text("original_source_url"),
+    imageBase64: text("image_base64"),
+    targetLanguage: text("target_language").notNull(),
+    cefrLevel: text("cefr_level").notNull(),
+    title: text("title").notNull(),
+    category: text("category").notNull(),
+    body: text("body").notNull(),
+    author: text("author").notNull().default("System"),
+    authorImg: text("author_img")
+      .notNull()
+      .default("https://i.pravatar.cc/150"),
+    bgClass: text("bg_class").notNull().default("from-slate-900 to-black"),
+    status: postStatusEnum("status").default("APPROVED").notNull(),
+    authorId: text("author_id").references(() => userProgress.userId, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    langLevelIdx: index("idx_kp_lang_level").on(t.targetLanguage, t.cefrLevel),
+    statusIdx: index("idx_kp_status").on(t.status),
+    categoryIdx: index("idx_kp_category").on(t.category),
   }),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+);
 
-export const userReadHistory = pgTable("user_read_history", {
-  userId: text("user_id")
-    .references(() => userProgress.userId, { onDelete: "cascade" })
-    .notNull(),
-  postId: uuid("post_id")
-    .references(() => knowledgePosts.id, { onDelete: "cascade" })
-    .notNull(),
-  readAt: timestamp("read_at").defaultNow().notNull(),
-});
+export const userReadHistory = pgTable(
+  "user_read_history",
+  {
+    userId: text("user_id")
+      .references(() => userProgress.userId, { onDelete: "cascade" })
+      .notNull(),
+    postId: uuid("post_id")
+      .references(() => knowledgePosts.id, { onDelete: "cascade" })
+      .notNull(),
+    readAt: timestamp("read_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    userPostUnq: unique("urh_user_post_unique").on(t.userId, t.postId),
+  }),
+);
 
 export const knowledgeSaves = pgTable("knowledge_saves", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -851,6 +867,30 @@ export const knowledgeLikes = pgTable("knowledge_likes", {
     .notNull(),
   likedAt: timestamp("liked_at").defaultNow().notNull(),
 });
+
+/**
+ * Armazena pesos de categorias por utilizador para o algoritmo do Feed.
+ * Atualizado sempre que o user dá like/guarda um post (ver feed.ts actions).
+ * Quanto maior o weight, mais prioridade essa categoria tem no feed.
+ */
+export const feedCategoryWeights = pgTable(
+  "feed_category_weights",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id")
+      .references(() => userProgress.userId, { onDelete: "cascade" })
+      .notNull(),
+    category: text("category").notNull(),
+    weight: integer("weight").notNull().default(0),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (t) => ({
+    userCategoryUnq: unique("fcw_user_category_unique").on(
+      t.userId,
+      t.category,
+    ),
+  }),
+);
 
 export const knowledgePostsRelations = relations(
   knowledgePosts,
@@ -886,3 +926,13 @@ export const knowledgeLikesRelations = relations(knowledgeLikes, ({ one }) => ({
     references: [knowledgePosts.id],
   }),
 }));
+
+export const feedCategoryWeightsRelations = relations(
+  feedCategoryWeights,
+  ({ one }) => ({
+    user: one(userProgress, {
+      fields: [feedCategoryWeights.userId],
+      references: [userProgress.userId],
+    }),
+  }),
+);

@@ -35,13 +35,6 @@ export default async function Home() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-white dark:bg-slate-900">
       <ClientIntroOverlay />
 
-      {/* Background Pattern */}
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(#e5e7eb_2px,transparent_2px)] dark:bg-[radial-gradient(#1e293b_2px,transparent_2px)] [background-size:24px_24px] opacity-40"></div>
-
-      {/* Floating decorative blobs for Duolingo vibe */}
-      <div className="absolute -left-32 top-10 z-0 h-96 w-96 rounded-full bg-green-400/20 blur-3xl"></div>
-      <div className="absolute -right-32 top-1/2 z-0 h-96 w-96 -translate-y-1/2 rounded-full bg-sky-400/15 blur-3xl"></div>
-
       {/* 
         Header: The logo brand name is a <span> inside a <Link>, NOT an <h1>.
         Having two <h1> tags on a page is an SEO anti-pattern. The only <h1>

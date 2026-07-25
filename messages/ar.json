@@ -15,7 +15,7 @@
     "error_unsupported_mfa": "يتطلب تسجيل الدخول خطوات إضافية غير مدعومة.",
     "error_already_signed_in": "لديك بالفعل جلسة نشطة. يتم التوجيه...",
     "new_code_sent": "تم إرسال رمز جديد إلى بريدك الإلكتروني! 📧",
-    "loading": "جاري التحميل...",
+    "loading": "جارٍ التحميل...",
     "sign_in_google": "المتابعة باستخدام Google",
     "or_continue_with_email": "أو المتابعة باستخدام البريد الإلكتروني",
     "email_label": "بريدك الإلكتروني",
@@ -81,15 +81,16 @@
     "create_account_button": "إنشاء حساب",
     "already_have_account_question": "هل لديك حساب بالفعل؟",
     "login_link": "سجل الدخول الآن",
+    "loading_alt_text": "جاري التحميل...",
     "sign_in_title": "تسجيل الدخول",
-    "sign_in_subtitle": "قم بتسجيل الدخول لحفظ تقدمك",
-    "continue_with_google": "المتابعة باستخدام جوجل",
+    "sign_in_subtitle": "سجل دخولك لحفظ تقدمك",
+    "continue_with_google": "المتابعة باستخدام Google",
     "carousel_1_title": "تعلم لغة جديدة",
-    "carousel_1_desc": "أتقن المفردات مع نظامنا الممتع.",
+    "carousel_1_desc": "أتقن المفردات من خلال نظامنا التفاعلي.",
     "carousel_2_title": "حافظ على حماسك",
     "carousel_2_desc": "تدرب كل يوم لرفع مستواك وكسب المكافآت.",
-    "carousel_3_title": "تحدى أصدقائك",
-    "carousel_3_desc": "تنافس في البطولات واكتشف من يتعلم أسرع."
+    "carousel_3_title": "تحدى أصدقاءك",
+    "carousel_3_desc": "تنافس في الدوريات واكتشف من يتعلم أسرع."
   },
   "Feed": {
     "image_size_error": "يجب ألا يتجاوز حجم الصورة 5 ميجابايت.",
@@ -1644,7 +1645,361 @@
     "upload_error_general": "خطأ أثناء رفع الصورة.",
     "banner_alt": "غلاف",
     "avatar_alt": "صورة رمزية",
-    "member_since": "عضو منذ {year}"
+    "member_since": "عضو منذ {year}",
+    "items": {
+      "mente-curiosa": {
+        "title": "عقل فضولي",
+        "description": "حصلت على أول 100 نقطة خبرة."
+      },
+      "estudante-dedicado": {
+        "title": "طالب مخلص",
+        "description": "جمعت 500 نقطة خبرة."
+      },
+      "aspirante": {
+        "title": "طموح",
+        "description": "وصلت إلى 1000 نقطة خبرة."
+      },
+      "aprendiz": {
+        "title": "مبتدئ",
+        "description": "وصلت إلى 2500 نقطة خبرة."
+      },
+      "erudito": {
+        "title": "عالم",
+        "description": "وصلت إلى 5000 نقطة خبرة."
+      },
+      "mestre": {
+        "title": "خبير",
+        "description": "حصلت على 10,000 نقطة خبرة."
+      },
+      "grao-mestre": {
+        "title": "استاذ كبير",
+        "description": "وصلت إلى 25,000 نقطة خبرة."
+      },
+      "sabio": {
+        "title": "حكيم",
+        "description": "حصلت على 50,000 نقطة خبرة."
+      },
+      "iluminado": {
+        "title": "متنور",
+        "description": "وصلت إلى 100,000 نقطة خبرة."
+      },
+      "lendario": {
+        "title": "أسطوري",
+        "description": "وصلت إلى 250,000 نقطة خبرة."
+      },
+      "mitico": {
+        "title": "خرافي",
+        "description": "حصلت على 500,000 نقطة خبرة."
+      },
+      "divino": {
+        "title": "إلهي",
+        "description": "مليون نقطة خبرة. لا يصدق."
+      },
+      "omnisciente": {
+        "title": "عليم",
+        "description": "5 ملايين نقطة خبرة. أنت أسطورة."
+      },
+      "o-criador": {
+        "title": "الخالق",
+        "description": "10 ملايين نقطة خبرة. لقد تجاوزت كل شيء."
+      },
+      "aquecimento": {
+        "title": "تسخين",
+        "description": "سلسلة لمدة 3 أيام."
+      },
+      "faisca": {
+        "title": "شرارة",
+        "description": "سلسلة لمدة 7 أيام."
+      },
+      "chama": {
+        "title": "شعلة",
+        "description": "سلسلة لمدة 14 يومًا."
+      },
+      "incendio": {
+        "title": "حريق",
+        "description": "سلسلة لمدة 30 يومًا."
+      },
+      "inferno": {
+        "title": "جحيم",
+        "description": "سلسلة لمدة 60 يومًا."
+      },
+      "centenario": {
+        "title": "مئوي",
+        "description": "سلسلة لمدة 100 يوم."
+      },
+      "obsessivo": {
+        "title": "مهووس",
+        "description": "سلسلة لمدة 150 يومًا."
+      },
+      "meio-ano": {
+        "title": "نصف سنة",
+        "description": "سلسلة لمدة 183 يومًا."
+      },
+      "imparavel": {
+        "title": "لا يوقف",
+        "description": "سلسلة لمدة 250 يومًا."
+      },
+      "volta-ao-sol": {
+        "title": "دورة حول الشمس",
+        "description": "سلسلة لمدة 365 يومًا."
+      },
+      "marciano": {
+        "title": "مريخي",
+        "description": "سلسلة لمدة 687 يومًا. سنة كاملة على المريخ!"
+      },
+      "milenio": {
+        "title": "ألفية",
+        "description": "سلسلة لمدة 1,000 يوم."
+      },
+      "eterno": {
+        "title": "أبدي",
+        "description": "سلسلة لمدة 2,000 يوم."
+      },
+      "alfabetizado": {
+        "title": "متعلم",
+        "description": "حصلت على أول 50 نقطة خبرة."
+      },
+      "tagarela": {
+        "title": "ثرثار",
+        "description": "جمعت 250 نقطة خبرة."
+      },
+      "poliglota-jr": {
+        "title": "متعدد لغات ناشئ",
+        "description": "وصلت إلى 750 نقطة خبرة."
+      },
+      "tradutor": {
+        "title": "مترجم",
+        "description": "وصلت إلى 1,500 نقطة خبرة."
+      },
+      "poeta": {
+        "title": "شاعر",
+        "description": "حصلت على 3,000 نقطة خبرة."
+      },
+      "novelista": {
+        "title": "روائي",
+        "description": "وصلت إلى 7,500 نقطة خبرة."
+      },
+      "enciclopedia": {
+        "title": "موسوعة",
+        "description": "حصلت على 15,000 نقطة خبرة."
+      },
+      "bibliotecario": {
+        "title": "أمين مكتبة",
+        "description": "وصلت إلى 35,000 نقطة خبرة."
+      },
+      "oraculo": {
+        "title": "عراف",
+        "description": "وصلت إلى 75,000 نقطة خبرة."
+      },
+      "profeta": {
+        "title": "نبي",
+        "description": "حصلت على 150,000 نقطة خبرة."
+      },
+      "preparado": {
+        "title": "مستعد",
+        "description": "اشتريت درعك الأول."
+      },
+      "tanque": {
+        "title": "دبابة",
+        "description": "لديك 3 دروع نشطة."
+      },
+      "intocavel": {
+        "title": "لا يمس",
+        "description": "لديك 5 دروع (الحد الأقصى!)."
+      },
+      "energizado": {
+        "title": "مليء بالطاقة",
+        "description": "فعلت أول معزز نقاط خبرة."
+      },
+      "sobrecarga": {
+        "title": "حمل زائد",
+        "description": "استخدمت 5 معززات نقاط خبرة."
+      },
+      "alta-tensao": {
+        "title": "جهد عالٍ",
+        "description": "استخدمت 10 معززات نقاط خبرة."
+      },
+      "fresquinho": {
+        "title": "منعش",
+        "description": "اشتريت أول مجمد سلسلة."
+      },
+      "congelado": {
+        "title": "مجمد",
+        "description": "لديك 3 مجمدات نشطة."
+      },
+      "era-do-gelo": {
+        "title": "عصر جليدي",
+        "description": "لديك 5 مجمدات نشطة."
+      },
+      "vivo": {
+        "title": "على قيد الحياة",
+        "description": "لديك قلب واحد على الأقل."
+      },
+      "saudavel": {
+        "title": "معافى",
+        "description": "لديك 3 قلوب أو أكثر."
+      },
+      "perfeito": {
+        "title": "مثالي",
+        "description": "جميع القلوب ممتلئة."
+      },
+      "nivel-1": {
+        "title": "المستوى 1",
+        "description": "بدأت مغامرتك!"
+      },
+      "nivel-5": {
+        "title": "المستوى 5",
+        "description": "أنت الآن مخضرم."
+      },
+      "nivel-10": {
+        "title": "المستوى 10",
+        "description": "ركمان. رائع!"
+      },
+      "nivel-20": {
+        "title": "المستوى 20",
+        "description": "تنمو بسرعة."
+      },
+      "nivel-30": {
+        "title": "المستوى 30",
+        "description": "منتصف الطريق إلى القمة."
+      },
+      "nivel-40": {
+        "title": "المستوى 40",
+        "description": "اقتربت كثيراً. لا تتوقف!"
+      },
+      "nivel-50": {
+        "title": "المستوى 50",
+        "description": "تم فتح منتصف الطريق."
+      },
+      "nivel-60": {
+        "title": "المستوى 60",
+        "description": "دخلت النخبة."
+      },
+      "nivel-70": {
+        "title": "المستوى 70",
+        "description": "الأفضل فقط يصلون إلى هنا."
+      },
+      "nivel-80": {
+        "title": "المستوى 80",
+        "description": "المستوى الأسطوري قريب."
+      },
+      "nivel-90": {
+        "title": "المستوى 90",
+        "description": "خطوة واحدة عن القمة!"
+      },
+      "nivel-100": {
+        "title": "المستوى 100",
+        "description": "تم الوصول إلى الحد الأقصى المطلق!"
+      },
+      "via-lactea": {
+        "title": "درب التبانة",
+        "description": "2 مليون نقطة خبرة. أنت في الفضاء!"
+      },
+      "buraco-negro": {
+        "title": "ثقب أسود",
+        "description": "3 ملايين نقطة خبرة. لا شيء يهرب."
+      },
+      "multiverso": {
+        "title": "أكوان متعددة",
+        "description": "4 ملايين نقطة خبرة. عوالم موازية."
+      },
+      "numero-da-besta": {
+        "title": "رقم الوحش",
+        "description": "666 يوماً من السلسلة. مرعب."
+      },
+      "sorte-grande": {
+        "title": "الحظ الكبير",
+        "description": "777 يوماً من السلسلة. الجائزة الكبرى!"
+      },
+      "ano-novo": {
+        "title": "رأس السنة",
+        "description": "تدربت في 1 يناير."
+      },
+      "futurista": {
+        "title": "مستقبلي",
+        "description": "تدربت في 1 يناير 2025."
+      },
+      "over-9000": {
+        "title": "أكثر من 9000!",
+        "description": "أكثر من 9000 نقطة خبرة. إنه أكثر من 9000!"
+      },
+      "fim-de-semana": {
+        "title": "عطلة نهاية الأسبوع",
+        "description": "تدربت السبت والأحد."
+      },
+      "mao-cheia": {
+        "title": "يد كاملة",
+        "description": "سلسلة لمدة 5 أيام."
+      },
+      "duas-maos": {
+        "title": "يدان",
+        "description": "سلسلة لمدة 10 أيام."
+      },
+      "tres-semanas": {
+        "title": "ثلاثة أسابيع",
+        "description": "سلسلة لمدة 21 يوماً."
+      },
+      "quaresma": {
+        "title": "الصوم الكبير",
+        "description": "سلسلة لمدة 40 يوماً."
+      },
+      "rico": {
+        "title": "غني",
+        "description": "جمعت 1000 عملة."
+      },
+      "milionario": {
+        "title": "مليونير",
+        "description": "جمعت 10,000 عملة."
+      },
+      "passo-1": {
+        "title": "الخطوة الأولى",
+        "description": "أكملت الدرس الأول."
+      },
+      "passo-2": {
+        "title": "الخطوة الثانية",
+        "description": "أكملت 5 دروس."
+      },
+      "passo-3": {
+        "title": "الخطوة الثالثة",
+        "description": "أكملت 10 دروس."
+      },
+      "passo-4": {
+        "title": "الخطوة الرابعة",
+        "description": "أكملت 25 درساً."
+      },
+      "maratona": {
+        "title": "ماراثون",
+        "description": "أكملت 50 درساً."
+      },
+      "monte-everest": {
+        "title": "جبل إيفرست",
+        "description": "أكملت 100 درس."
+      },
+      "profundezas": {
+        "title": "الأعماق",
+        "description": "مستكشف فطري للمجهول."
+      },
+      "agua": {
+        "title": "ماء",
+        "description": "مرن ومتكيف مثل المحيط."
+      },
+      "terra": {
+        "title": "أرض",
+        "description": "ثابت ومقاوم ومستمر."
+      },
+      "ar": {
+        "title": "هواء",
+        "description": "حر وخفيف ودائم الحركة."
+      },
+      "fogo": {
+        "title": "نار",
+        "description": "قوي ومتحمس ومفعم بالحيوية."
+      },
+      "eter": {
+        "title": "أثير",
+        "description": "صوفي ومتسام ونقي."
+      }
+    }
   },
   "providers": {
     "message_detected_log": "[GlobalPresence] تم اكتشاف رسالة في الخلفية! جاري تحديث الشريط الجانبي...",
@@ -2182,7 +2537,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← العودة إلى الإعدادات",
+      "title": "الاشتراك",
+      "admin_title": "مسؤول PRO — نشط دائمًا",
+      "admin_description": "بصفتك مسؤولاً، لديك وصول PRO مدى الحياة بدون تكلفة.",
+      "pro_plan": "Faro PRO",
+      "free_plan": "خطة مجانية",
+      "pro_description": "لديك إمكانية الوصول إلى جميع ميزات PRO.",
+      "free_description": "ترقية للحصول على قلوب غير محدودة وممارسة الذكاء الاصطناعي والمزيد.",
+      "status_admin": "مدى الحياة",
+      "status_active": "نشط",
+      "status_inactive": "غير نشط",
+      "status_past_due": "الدفع متأخر",
+      "status_canceling": "جاري الإلغاء",
+      "status_unknown": "غير معروف",
+      "benefit_hearts": "قلوب غير محدودة",
+      "benefit_adfree": "بدون إعلانات",
+      "benefit_ai": "ممارسة مع الذكاء الاصطناعي",
+      "all_benefits_active": "جميع مزايا PRO نشطة",
+      "details_title": "تفاصيل الاشتراك",
+      "status": "الحالة",
+      "next_billing": "الفاتورة القادمة",
+      "access_until": "الوصول حتى",
+      "payment_method": "طريقة الدفع",
+      "upgrade_title": "احصل على PRO 🚀",
+      "upgrade_description": "افتح قلوبًا غير محدودة وممارسة الذكاء الاصطناعي وتجربة خالية من الإعلانات.",
+      "upgrade_button": "اشترك الآن",
+      "manage_title": "إدارة الاشتراك",
+      "manage_description": "غير خطتك أو حدث طريقة الدفع أو اعرض الفواتير.",
+      "manage_description_canceled": "سيتم إلغاء اشتراكك. يمكنك إعادة تنشيطه هنا.",
+      "manage_button": "فتح بوابة STRIPE",
+      "admin_no_action": "يتم إدارة اشتراكات المسؤولين تلقائيًا.",
+      "loading": "جاري المعالجة...",
+      "error": "حدث خطأ أثناء معالجة طلبك."
+    },
+    "help_center_title": "مركز المساعدة والدعم",
+    "help_center_desc": "أرسل طلبات الدعم، أبلغ عن المشاكل، أو اطرح أسئلة على فريقنا.",
+    "open_ticket": "فتح الدعم"
   },
   "settings_components": {
     "pin_min_length_error": "يجب أن يتكون رمز PIN من 4 أحرف على الأقل.",

@@ -9,7 +9,9 @@ import { userSubscriptions, userProgress } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { actionError } from "@/lib/action-error";
 
-// Configuração para URL absoluta baseada no ambiente
+// Stripe substitui {CHECKOUT_SESSION_ID} pelo ID real no redirect pós-checkout
+const successUrl = absoluteUrl("/shop?session_id={CHECKOUT_SESSION_ID}");
+const cancelUrl = absoluteUrl("/shop");
 const returnUrl = absoluteUrl("/shop");
 
 export const createStripeUrl = async () => {
@@ -57,8 +59,8 @@ export const createStripeUrl = async () => {
 
     // Caso 2: O utilizador NÃO TEM subscrição (nova compra)
     const stripeSession = await stripe.checkout.sessions.create({
-      success_url: returnUrl,
-      cancel_url: returnUrl,
+      success_url: successUrl,
+      cancel_url: cancelUrl,
       payment_method_types: ["card"],
       mode: "subscription",
       billing_address_collection: "auto",

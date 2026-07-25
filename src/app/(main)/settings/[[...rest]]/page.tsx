@@ -14,6 +14,8 @@ import {
   FileCheck,
   Mail,
   CalendarDays,
+  LifeBuoy,
+  ExternalLink,
 } from "lucide-react";
 import { DangerZone } from "@/components/settings/danger-zone";
 import { SignOutZone } from "@/components/settings/sign-out-zone";
@@ -88,7 +90,7 @@ async function SettingsData() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
               </span>
-              <p className="text-xs sm:text-sm font-black text-stone-400 dark:text-slate-500 dark:text-slate-400 truncate uppercase tracking-[0.2em]">
+              <p className="text-xs sm:text-sm font-black text-stone-400 dark:text-slate-500 truncate uppercase tracking-[0.2em]">
                 {t("online_status")}
               </p>
             </div>
@@ -112,7 +114,7 @@ async function SettingsData() {
             <div className="p-3 bg-indigo-50 border-2 border-indigo-100 text-indigo-500 rounded-2xl mb-2 group-hover:scale-110 group-hover:rotate-[-5deg] transition-transform shadow-sm relative z-10">
               <Mail className="w-6 h-6" />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 dark:text-slate-500 dark:text-slate-400 relative z-10">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 dark:text-slate-500 relative z-10">
               {t("email_address")}
             </span>
             <span className="text-lg sm:text-xl font-black text-stone-700 dark:text-slate-200 break-all w-full relative z-10">
@@ -127,7 +129,7 @@ async function SettingsData() {
             <div className="p-3 bg-emerald-50 border-2 border-emerald-100 text-emerald-500 rounded-2xl mb-2 group-hover:scale-110 group-hover:rotate-[5deg] transition-transform shadow-sm relative z-10">
               <CalendarDays className="w-6 h-6" />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 dark:text-slate-500 dark:text-slate-400 relative z-10">
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-stone-400 dark:text-slate-500 relative z-10">
               {t("member_since")}
             </span>
             <span className="text-lg sm:text-xl font-black text-stone-700 dark:text-slate-200 relative z-10">
@@ -170,15 +172,41 @@ async function SettingsData() {
       </div>
 
       <div>
-        <h3 className="text-xl font-black text-stone-800 dark:text-slate-100 mb-4">
+        <h3 className="text-xl font-black text-stone-800 dark:text-slate-100 mb-4 flex items-center gap-2">
+          <LifeBuoy className="h-5 w-5 text-teal-500" />
           {t("support_legal")}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Main Help & Support Card */}
+          <Link
+            href="/support"
+            className="md:col-span-2 bg-gradient-to-r from-teal-500 via-emerald-500 to-green-500 text-white border-2 border-teal-400 border-b-8 rounded-[2.2rem] p-6 md:p-7 flex items-center justify-between hover:-translate-y-1 hover:shadow-xl transition-all cursor-pointer group shadow-sm relative overflow-hidden"
+          >
+            <div className="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="flex items-center gap-4.5 relative z-10">
+              <div className="p-3.5 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-inner shrink-0">
+                <LifeBuoy className="h-7 w-7 stroke-[2.5]" />
+              </div>
+              <div>
+                <span className="text-xl font-black text-white block tracking-tight">
+                  {t("help_center_title")}
+                </span>
+                <span className="text-xs font-bold text-teal-50/90 block mt-0.5 max-w-md leading-relaxed">
+                  {t("help_center_desc")}
+                </span>
+              </div>
+            </div>
+            <div className="relative z-10 shrink-0 hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-black text-xs uppercase tracking-wider border-2 border-white border-b-4 group-hover:scale-105 transition-transform shadow-sm">
+              <span>{t("open_ticket")}</span>
+              <ExternalLink className="h-3.5 w-3.5 stroke-[2.5]" />
+            </div>
+          </Link>
+
           <Link
             href="/docs"
             className="bg-white dark:bg-slate-900 border-2 border-stone-200 dark:border-slate-800 border-b-6 rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer group"
           >
-            <Book className="h-6 w-6 text-stone-400 dark:text-slate-500 dark:text-slate-400 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
+            <Book className="h-6 w-6 text-stone-400 dark:text-slate-500 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
             <span className="font-bold text-stone-700 dark:text-slate-200">
               {t("support_manual")}
             </span>
@@ -187,7 +215,7 @@ async function SettingsData() {
             href="/terms"
             className="bg-white dark:bg-slate-900 border-2 border-stone-200 dark:border-slate-800 border-b-6 rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer group"
           >
-            <FileText className="h-6 w-6 text-stone-400 dark:text-slate-500 dark:text-slate-400 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
+            <FileText className="h-6 w-6 text-stone-400 dark:text-slate-500 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
             <span className="font-bold text-stone-700 dark:text-slate-200">
               {t("terms_of_use")}
             </span>
@@ -196,7 +224,7 @@ async function SettingsData() {
             href="/privacy"
             className="bg-white dark:bg-slate-900 border-2 border-stone-200 dark:border-slate-800 border-b-6 rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer group"
           >
-            <Shield className="h-6 w-6 text-stone-400 dark:text-slate-500 dark:text-slate-400 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
+            <Shield className="h-6 w-6 text-stone-400 dark:text-slate-500 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
             <span className="font-bold text-stone-700 dark:text-slate-200">
               {t("privacy_policy")}
             </span>
@@ -205,7 +233,7 @@ async function SettingsData() {
             href="/licenses"
             className="bg-white dark:bg-slate-900 border-2 border-stone-200 dark:border-slate-800 border-b-6 rounded-2xl p-5 flex items-center gap-4 hover:-translate-y-1 hover:shadow-md transition-all cursor-pointer group"
           >
-            <FileCheck className="h-6 w-6 text-stone-400 dark:text-slate-500 dark:text-slate-400 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
+            <FileCheck className="h-6 w-6 text-stone-400 dark:text-slate-500 group-hover:text-[#1CB0F6] transition-colors shrink-0" />
             <span className="font-bold text-stone-700 dark:text-slate-200">
               {t("licenses")}
             </span>

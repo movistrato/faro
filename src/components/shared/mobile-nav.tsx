@@ -347,14 +347,6 @@ const MobileNavContent = ({
                   colorTheme="red"
                 />
               )}
-              <ExpandedMobileItem
-                href="/support"
-                icon={<LifeBuoy strokeWidth={2.5} className="h-7 w-7" />}
-                label={t("help")}
-                isActive={pathname === "/support"}
-                onClick={closeMenu}
-                colorTheme="teal"
-              />
             </div>
           </div>
         </div>

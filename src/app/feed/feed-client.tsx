@@ -1,62 +1,98 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import {
   Heart,
   Share2,
   Volume2,
   Bookmark,
   ChevronLeft,
-  Search,
   CheckCircle2,
   X,
   Send,
   Plus,
+  Loader2,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { HappyStarLottie, CatLottie } from "@/components/ui/lottie-animation";
+import { HappyStarLottie } from "@/components/ui/lottie-animation";
 import {
   toggleLike,
   toggleSave,
   getShareableContacts,
   sharePostToChat,
   markPostAsRead,
+  getFeedPosts,
+  getOldFeedPosts,
 } from "@/actions/feed";
+import type { FeedPostResult } from "@/actions/feed";
 import { translateWord } from "@/actions/translate";
 import { useTranslations } from "next-intl";
 
-// Types
-type Post = {
-  id: string;
-  title: string;
-  category: string;
-  body: string;
-  targetLanguage: string;
-  cefrLevel: string;
-  bgClass: string;
-  originalSourceUrl?: string | null;
-  imageBase64?: string | null;
-  likes: any[];
-  saves: any[];
-  creator: any;
-  authorId?: string | null;
-  author: string;
-  authorImg: string;
-};
+const POSTS_PER_PAGE = 10;
 
 export default function FeedClient({
   initialPosts = [],
+  initialHasMore = true,
+  includeRead = false,
 }: {
-  initialPosts?: any[];
+  initialPosts: FeedPostResult[];
+  initialHasMore: boolean;
+  includeRead: boolean;
 }) {
   const router = useRouter();
   const t = useTranslations("Feed");
-  const [posts] = useState<Post[]>(initialPosts);
+  const [posts, setPosts] = useState<FeedPostResult[]>(initialPosts);
+  const [hasMore, setHasMore] = useState(initialHasMore);
+  const [page, setPage] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const isLoadingRef = useRef(false);
 
   const [isLoadingOld, setIsLoadingOld] = useState(false);
+
+  // Infinite scroll: watch for last-post sentinel
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!sentinelRef.current) return;
+    if (!hasMore || isLoading) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && hasMore && !isLoadingRef.current) {
+          loadMore();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+
+    observer.observe(sentinelRef.current);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasMore, page]);
+
+  const loadMore = useCallback(async () => {
+    if (isLoadingRef.current) return;
+    isLoadingRef.current = true;
+    setIsLoading(true);
+
+    try {
+      const nextPage = page + 1;
+      const fetcher = includeRead ? getOldFeedPosts : getFeedPosts;
+      const result = await fetcher(nextPage);
+
+      setPosts((prev) => [...prev, ...result.posts]);
+      setHasMore(result.hasMore);
+      setPage(nextPage);
+    } catch {
+      // silently fail — user can scroll again to retry
+    } finally {
+      isLoadingRef.current = false;
+      setIsLoading(false);
+    }
+  }, [page, includeRead]);
 
   // Initialize active post and track reads via IntersectionObserver
   useEffect(() => {
@@ -70,14 +106,13 @@ export default function FeedClient({
               const id = entry.target.getAttribute("data-post-id");
               if (id) {
                 setActivePostId(id);
-                // Fire and forget, marks it as read in the background
-                markPostAsRead(id).catch(console.error);
+                markPostAsRead(id).catch(() => {});
               }
             }
           });
         },
         { threshold: 0.6 },
-      ); // 60% of the post needs to be visible to count as read
+      );
 
       const elements = document.querySelectorAll(".snap-start");
       elements.forEach((el) => observer.observe(el));
@@ -86,7 +121,7 @@ export default function FeedClient({
     }
   }, [posts]);
 
-  // PC Drag-to-Scroll State
+  // PC Drag-to-Scroll
   const scrollRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startY, setStartY] = useState(0);
@@ -99,13 +134,8 @@ export default function FeedClient({
     setScrollTop(scrollRef.current.scrollTop);
   };
 
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
+  const handleMouseLeave = () => setIsDragging(false);
+  const handleMouseUp = () => setIsDragging(false);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging || !scrollRef.current) return;
@@ -115,7 +145,7 @@ export default function FeedClient({
     scrollRef.current.scrollTop = scrollTop - walk;
   };
 
-  // Ghost Dictionary State
+  // Ghost Dictionary
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [translation, setTranslation] = useState<string | null>(null);
 
@@ -127,7 +157,6 @@ export default function FeedClient({
   const [activeSharePostId, setActiveSharePostId] = useState<string | null>(
     null,
   );
-
   const [friends, setFriends] = useState<any[]>([]);
   const [loadingFriends, setLoadingFriends] = useState(false);
   const [sharingTo, setSharingTo] = useState<string | null>(null);
@@ -236,35 +265,46 @@ export default function FeedClient({
   const endOfFeedCard = (
     <div className="snap-start w-full h-[100dvh] md:h-[95dvh] flex flex-col items-center justify-center p-8 text-center bg-white dark:bg-slate-950 text-slate-900 dark:text-white relative overflow-hidden shrink-0">
       <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] dark:opacity-10 mix-blend-overlay pointer-events-none"></div>
-      <div className="w-32 h-32 mb-6 opacity-90 dark:opacity-80 z-10">
-        <HappyStarLottie />
-      </div>
-      <h2 className="text-2xl font-black mb-2 text-center drop-shadow-sm dark:drop-shadow-md z-10 text-slate-800 dark:text-white">
-        {t("end_of_feed_title")}
-      </h2>
-      <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-[280px] text-center font-medium leading-relaxed z-10">
-        {t("end_of_feed_description")}
-      </p>
-      <Button
-        variant="secondary"
-        onClick={() => {
-          setIsLoadingOld(true);
-          window.location.href = "/feed?includeRead=true";
-        }}
-        disabled={isLoadingOld}
-        className="z-10 px-8 py-4 rounded-2xl"
-      >
-        {isLoadingOld
-          ? t("loading_old_posts_button")
-          : t("review_old_posts_button")}
-      </Button>
-      <Button
-        variant="ghost"
-        onClick={() => router.push("/learn")}
-        className="z-10 mt-6 text-sm"
-      >
-        {t("back_to_lessons_button")}
-      </Button>
+      {isLoading ? (
+        <div className="z-10 flex flex-col items-center gap-4">
+          <Loader2 className="h-10 w-10 animate-spin text-sky-500" />
+          <p className="text-sm font-bold text-slate-400">A carregar...</p>
+        </div>
+      ) : (
+        <>
+          <div className="w-32 h-32 mb-6 opacity-90 dark:opacity-80 z-10">
+            <HappyStarLottie />
+          </div>
+          <h2 className="text-2xl font-black mb-2 text-center drop-shadow-sm dark:drop-shadow-md z-10 text-slate-800 dark:text-white">
+            {t("end_of_feed_title")}
+          </h2>
+          <p className="text-slate-500 dark:text-slate-400 mb-8 max-w-[280px] text-center font-medium leading-relaxed z-10">
+            {t("end_of_feed_description")}
+          </p>
+          {!includeRead && (
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setIsLoadingOld(true);
+                window.location.href = "/feed?includeRead=true";
+              }}
+              disabled={isLoadingOld}
+              className="z-10 px-8 py-4 rounded-2xl"
+            >
+              {isLoadingOld
+                ? t("loading_old_posts_button")
+                : t("review_old_posts_button")}
+            </Button>
+          )}
+          <Button
+            variant="ghost"
+            onClick={() => router.push("/learn")}
+            className="z-10 mt-6 text-sm"
+          >
+            {t("back_to_lessons_button")}
+          </Button>
+        </>
+      )}
     </div>
   );
 
@@ -383,21 +423,26 @@ export default function FeedClient({
                       post.bgClass,
                     )}
                   >
-                    {/* Dynamic Image based on exact subject keyword or category */}
                     <img
                       src={
                         post.imageBase64 ||
-                        (post.originalSourceUrl?.includes("loremflickr")
-                          ? post.originalSourceUrl
-                          : `https://loremflickr.com/800/1200/${post.category.toLowerCase()}?lock=${post.title.length}`)
+                        `https://picsum.photos/seed/${post.id}/800/1200`
                       }
                       className={cn(
                         "absolute inset-0 w-full h-full object-cover",
                         post.imageBase64
-                          ? "opacity-90 dark:opacity-80" // User images: clear and visible
-                          : "mix-blend-overlay opacity-60 dark:opacity-40", // Placeholders: subtle texture
+                          ? "opacity-90 dark:opacity-80"
+                          : "mix-blend-overlay opacity-60 dark:opacity-40",
                       )}
                       alt="Background"
+                      loading="lazy"
+                      onError={(e) => {
+                        const el = e.currentTarget;
+                        if (!el.dataset.fallback) {
+                          el.dataset.fallback = "1";
+                          el.src = `https://picsum.photos/seed/${post.id}/800/1200`;
+                        }
+                      }}
                     />
                     {/* Abstract Blur blobs to make it look premium (only for placeholder images) */}
                     {!post.imageBase64 && (
@@ -518,8 +563,17 @@ export default function FeedClient({
               );
             })}
 
-            {/* Append the End of Feed card at the very bottom so users can scroll to it */}
-            {endOfFeedCard}
+            {/* Sentinel for infinite scroll — triggers loadMore when visible */}
+            <div ref={sentinelRef} className="snap-start w-full h-1 shrink-0" />
+
+            {isLoading && (
+              <div className="snap-start w-full h-[60dvh] flex items-center justify-center">
+                <Loader2 className="h-10 w-10 animate-spin text-sky-500" />
+              </div>
+            )}
+
+            {/* End of feed — only when no more posts AND not loading */}
+            {!hasMore && endOfFeedCard}
           </>
         )}
       </div>

@@ -369,13 +369,6 @@ export const Sidebar = ({
               notificationCount={unreadMessageCount}
             />
             <SidebarItem
-              label={t("support")}
-              href="/support"
-              isActive={pathname === "/support"}
-              isCollapsed={isCollapsed}
-              iconSrc={<LifeBuoy className="h-5 w-5 lg:w-6 lg:h-6 shrink-0" />}
-            />
-            <SidebarItem
               label={t("settings")}
               href="/settings"
               isActive={pathname === "/settings"}

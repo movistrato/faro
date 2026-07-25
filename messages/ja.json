@@ -81,15 +81,16 @@
     "create_account_button": "アカウント作成",
     "already_have_account_question": "すでにアカウントをお持ちですか？",
     "login_link": "今すぐログイン",
-    "sign_in_title": "ログイン",
-    "sign_in_subtitle": "進行状況を保存するにはログインしてください",
-    "continue_with_google": "Googleで続行",
-    "carousel_1_title": "新しい言語を学ぶ",
-    "carousel_1_desc": "ゲーム化されたシステムで語彙をマスターしましょう。",
-    "carousel_2_title": "連続記録を維持する",
-    "carousel_2_desc": "毎日練習してレベルアップし、報酬を獲得しましょう。",
-    "carousel_3_title": "友達に挑戦する",
-    "carousel_3_desc": "リーグで競い合い、誰が一番早く学ぶか見てみましょう。"
+    "loading_alt_text": "読み込み中...",
+    "sign_in_title": "サインイン",
+    "sign_in_subtitle": "進捗を保存するにはサインインしてください",
+    "continue_with_google": "Googleで継続",
+    "carousel_1_title": "新しい言語を学ぼう",
+    "carousel_1_desc": "ゲーム感覚のシステムで単語をマスター。",
+    "carousel_2_title": "連続記録をキープ",
+    "carousel_2_desc": "毎日練習してレベルアップ＆報酬をゲット。",
+    "carousel_3_title": "友達に挑戦しよう",
+    "carousel_3_desc": "リーグで競い合い、誰が一番早く学ぶか確かめよう。"
   },
   "Feed": {
     "image_size_error": "画像は5MB以下である必要があります。",
@@ -1644,7 +1645,361 @@
     "upload_error_general": "画像のアップロード中にエラーが発生しました。",
     "banner_alt": "カバー",
     "avatar_alt": "アバター",
-    "member_since": "{year}年より利用"
+    "member_since": "{year}年より利用",
+    "items": {
+      "mente-curiosa": {
+        "title": "好奇心旺盛",
+        "description": "最初の100 XPを獲得。"
+      },
+      "estudante-dedicado": {
+        "title": "熱心な生徒",
+        "description": "500 XPを蓄積。"
+      },
+      "aspirante": {
+        "title": "野心家",
+        "description": "1,000 XPを達成。"
+      },
+      "aprendiz": {
+        "title": "見習い",
+        "description": "2,500 XPに到達。"
+      },
+      "erudito": {
+        "title": "学者",
+        "description": "5,000 XPに到達。"
+      },
+      "mestre": {
+        "title": "マスター",
+        "description": "10,000 XPを獲得。"
+      },
+      "grao-mestre": {
+        "title": "グランドマスター",
+        "description": "25,000 XPに到達。"
+      },
+      "sabio": {
+        "title": "賢者",
+        "description": "50,000 XPを達成。"
+      },
+      "iluminado": {
+        "title": "悟りし者",
+        "description": "100,000 XPに到達。"
+      },
+      "lendario": {
+        "title": "伝説",
+        "description": "250,000 XPに到達。"
+      },
+      "mitico": {
+        "title": "神話",
+        "description": "500,000 XPを獲得。"
+      },
+      "divino": {
+        "title": "神聖",
+        "description": "100万 XP。信じられない。"
+      },
+      "omnisciente": {
+        "title": "全知",
+        "description": "500万 XP。あなたは伝説です。"
+      },
+      "o-criador": {
+        "title": "創造主",
+        "description": "1,000万 XP。すべてを超越した。"
+      },
+      "aquecimento": {
+        "title": "ウォームアップ",
+        "description": "3日連続記録。"
+      },
+      "faisca": {
+        "title": "火花",
+        "description": "7日連続記録。"
+      },
+      "chama": {
+        "title": "炎",
+        "description": "14日連続記録。"
+      },
+      "incendio": {
+        "title": "大火災",
+        "description": "30日連続記録。"
+      },
+      "inferno": {
+        "title": "インフェルノ",
+        "description": "60日連続記録。"
+      },
+      "centenario": {
+        "title": "100周年",
+        "description": "100日連続記録。"
+      },
+      "obsessivo": {
+        "title": "執念深い",
+        "description": "150日連続記録。"
+      },
+      "meio-ano": {
+        "title": "半年",
+        "description": "183日連続記録。"
+      },
+      "imparavel": {
+        "title": "止められない",
+        "description": "250日連続記録。"
+      },
+      "volta-ao-sol": {
+        "title": "太陽の周り",
+        "description": "365日連続記録。"
+      },
+      "marciano": {
+        "title": "火星人",
+        "description": "687日連続記録。火星でのまる1年！"
+      },
+      "milenio": {
+        "title": "ミレニアム",
+        "description": "1,000日連続記録。"
+      },
+      "eterno": {
+        "title": "永遠",
+        "description": "2,000日連続記録。"
+      },
+      "alfabetizado": {
+        "title": "識字者",
+        "description": "最初の50 XPを獲得。"
+      },
+      "tagarela": {
+        "title": "おしゃべり",
+        "description": "250 XPを蓄積。"
+      },
+      "poliglota-jr": {
+        "title": "ポリグロットJr.",
+        "description": "750 XPに到達。"
+      },
+      "tradutor": {
+        "title": "翻訳者",
+        "description": "1,500 XPに到達。"
+      },
+      "poeta": {
+        "title": "詩人",
+        "description": "3,000 XPを獲得。"
+      },
+      "novelista": {
+        "title": "小説家",
+        "description": "7,500 XPに到達。"
+      },
+      "enciclopedia": {
+        "title": "百科事典",
+        "description": "15,000 XPを獲得。"
+      },
+      "bibliotecario": {
+        "title": "司書",
+        "description": "35,000 XPに到達。"
+      },
+      "oraculo": {
+        "title": "神託",
+        "description": "75,000 XPに到達。"
+      },
+      "profeta": {
+        "title": "予言者",
+        "description": "150,000 XPを獲得。"
+      },
+      "preparado": {
+        "title": "準備完了",
+        "description": "最初のシールドを購入。"
+      },
+      "tanque": {
+        "title": "タンク",
+        "description": "3つのアクティブシールドを所持。"
+      },
+      "intocavel": {
+        "title": "無敵",
+        "description": "5つのシールドを所持（最大！）。"
+      },
+      "energizado": {
+        "title": "エネルギッシュ",
+        "description": "最初のXPブーストを有効化。"
+      },
+      "sobrecarga": {
+        "title": "オーバーチャージ",
+        "description": "5回のXPブーストを使用。"
+      },
+      "alta-tensao": {
+        "title": "高電圧",
+        "description": "10回のXPブーストを使用。"
+      },
+      "fresquinho": {
+        "title": "フレッシュ",
+        "description": "最初のフリーズを購入。"
+      },
+      "congelado": {
+        "title": "フリーズ中",
+        "description": "3つのアクティブフリーズを所持。"
+      },
+      "era-do-gelo": {
+        "title": "氷河期",
+        "description": "5つのアクティブフリーズを所持。"
+      },
+      "vivo": {
+        "title": "生存中",
+        "description": "少なくとも1つのライフがある。"
+      },
+      "saudavel": {
+        "title": "健康",
+        "description": "3つ以上のライフがある。"
+      },
+      "perfeito": {
+        "title": "パーフェクト",
+        "description": "すべてのライフが満タン。"
+      },
+      "nivel-1": {
+        "title": "レベル 1",
+        "description": "冒険が始まりました！"
+      },
+      "nivel-5": {
+        "title": "レベル 5",
+        "description": "あなたはすでにベテランです。"
+      },
+      "nivel-10": {
+        "title": "レベル 10",
+        "description": "2桁に到達。素晴らしい！"
+      },
+      "nivel-20": {
+        "title": "レベル 20",
+        "description": "急成長中。"
+      },
+      "nivel-30": {
+        "title": "レベル 30",
+        "description": "頂点への中間地点。"
+      },
+      "nivel-40": {
+        "title": "レベル 40",
+        "description": "もうすぐ。止まるな！"
+      },
+      "nivel-50": {
+        "title": "レベル 50",
+        "description": "中間地点を制覇。"
+      },
+      "nivel-60": {
+        "title": "レベル 60",
+        "description": "エリートの仲間入り。"
+      },
+      "nivel-70": {
+        "title": "レベル 70",
+        "description": "最高の者だけがここに到達。"
+      },
+      "nivel-80": {
+        "title": "レベル 80",
+        "description": "伝説レベルが近い。"
+      },
+      "nivel-90": {
+        "title": "レベル 90",
+        "description": "頂点まであと一歩！"
+      },
+      "nivel-100": {
+        "title": "レベル 100",
+        "description": "絶対的な最高峰に到達！"
+      },
+      "via-lactea": {
+        "title": "天の川",
+        "description": "200万 XP。あなたは宇宙にいます！"
+      },
+      "buraco-negro": {
+        "title": "ブラックホール",
+        "description": "300万 XP。何も逃れられない。"
+      },
+      "multiverso": {
+        "title": "マルチバース",
+        "description": "400万 XP。パラレルワールド。"
+      },
+      "numero-da-besta": {
+        "title": "獣の数字",
+        "description": "666日連続記録。ぞくぞくする。"
+      },
+      "sorte-grande": {
+        "title": "ジャックポット",
+        "description": "777日連続記録。大当たり！"
+      },
+      "ano-novo": {
+        "title": "元日",
+        "description": "1月1日に練習した。"
+      },
+      "futurista": {
+        "title": "フューチャリスト",
+        "description": "2025年1月1日に練習した。"
+      },
+      "over-9000": {
+        "title": "9000超え！",
+        "description": "9,000 XP以上。戦闘力9000以上！"
+      },
+      "fim-de-semana": {
+        "title": "週末",
+        "description": "土曜日と日曜日に練習した。"
+      },
+      "mao-cheia": {
+        "title": "片手いっぱい",
+        "description": "5日連続記録。"
+      },
+      "duas-maos": {
+        "title": "両手",
+        "description": "10日連続記録。"
+      },
+      "tres-semanas": {
+        "title": "3週間",
+        "description": "21日連続記録。"
+      },
+      "quaresma": {
+        "title": "四旬節",
+        "description": "40日連続記録。"
+      },
+      "rico": {
+        "title": "お金持ち",
+        "description": "1,000スコアを蓄積。"
+      },
+      "milionario": {
+        "title": "ミリオネア",
+        "description": "10,000スコアを蓄積。"
+      },
+      "passo-1": {
+        "title": "一歩目",
+        "description": "最初のレッスンを完了。"
+      },
+      "passo-2": {
+        "title": "二歩目",
+        "description": "5つのレッスンを完了。"
+      },
+      "passo-3": {
+        "title": "三歩目",
+        "description": "10のレッスンを完了。"
+      },
+      "passo-4": {
+        "title": "四歩目",
+        "description": "25のレッスンを完了。"
+      },
+      "maratona": {
+        "title": "マラソン",
+        "description": "50のレッスンを完了。"
+      },
+      "monte-everest": {
+        "title": "エベレスト山",
+        "description": "100のレッスンを完了。"
+      },
+      "profundezas": {
+        "title": "深海",
+        "description": "未知への生まれながらの探検家。"
+      },
+      "agua": {
+        "title": "水",
+        "description": "海のように流動的で適応力がある。"
+      },
+      "terra": {
+        "title": "土",
+        "description": "堅実で、弾力性があり、一定。"
+      },
+      "ar": {
+        "title": "風",
+        "description": "自由で軽やか、常に動いている。"
+      },
+      "fogo": {
+        "title": "火",
+        "description": "情熱的でエネルギーに満ちている。"
+      },
+      "eter": {
+        "title": "エーテル",
+        "description": "神秘的で超越的、純粋。"
+      }
+    }
   },
   "providers": {
     "message_detected_log": "[GlobalPresence] バックグラウンドでメッセージを検出しました！サイドバーを更新しています...",
@@ -2182,7 +2537,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← 設定に戻る",
+      "title": "サブスクリプション",
+      "admin_title": "管理者 PRO — 常時有効",
+      "admin_description": "管理者として、生涯無料でPROアクセスを利用できます。",
+      "pro_plan": "Faro PRO",
+      "free_plan": "無料プラン",
+      "pro_description": "すべてのPRO機能にアクセスできます。",
+      "free_description": "無制限のライフ、AI練習などのためにアップグレード。",
+      "status_admin": "無制限",
+      "status_active": "有効",
+      "status_inactive": "無効",
+      "status_past_due": "お支払い期限切れ",
+      "status_canceling": "解約手続き中",
+      "status_unknown": "不明",
+      "benefit_hearts": "無制限のライフ",
+      "benefit_adfree": "広告なし",
+      "benefit_ai": "AI練習",
+      "all_benefits_active": "すべてのPRO特典が有効です",
+      "details_title": "サブスクリプションの詳細",
+      "status": "ステータス",
+      "next_billing": "次回請求日",
+      "access_until": "有効期限",
+      "payment_method": "お支払い方法",
+      "upgrade_title": "PROになろう 🚀",
+      "upgrade_description": "無制限のライフ、AI練習、広告なし体験をアンロック。",
+      "upgrade_button": "今すぐ登録",
+      "manage_title": "サブスクリプションの管理",
+      "manage_description": "プラン変更、支払い方法の更新、領収書の確認。",
+      "manage_description_canceled": "サブスクリプションは解約予定です。ここから再有効化できます。",
+      "manage_button": "STRIPEポータルを開く",
+      "admin_no_action": "管理者サブスクリプションは自動的に管理されます。",
+      "loading": "処理中...",
+      "error": "リクエストの処理中にエラーが発生しました。"
+    },
+    "help_center_title": "ヘルプ＆サポートセンター",
+    "help_center_desc": "サポートリクエストの送信、問題の報告、チームへの質問を行えます。",
+    "open_ticket": "サポートを開く"
   },
   "settings_components": {
     "pin_min_length_error": "PINは4文字以上である必要があります。",

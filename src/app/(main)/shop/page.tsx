@@ -6,14 +6,23 @@ import { Heart, Zap, Shield, Snowflake, Infinity } from "lucide-react";
 import { ShopItems } from "./shop-items";
 import { PracticeButton } from "./practice-button";
 import { SupportCard } from "./support-card";
+import { StripeHandler } from "./stripe-handler";
 import { checkSubscription } from "@/lib/subscription";
 import { getTranslations } from "next-intl/server";
 
 export const dynamic = "force-dynamic";
 
-export default function ShopPage() {
+interface Props {
+  searchParams?: Promise<{ session_id?: string }>;
+}
+
+export default async function ShopPage({ searchParams }: Props) {
+  const resolvedParams = await searchParams;
+  const sessionId = resolvedParams?.session_id;
+
   return (
     <div className="mx-auto max-w-[1056px] w-full pb-12 px-4 sm:px-6">
+      {sessionId && <StripeHandler sessionId={sessionId} />}
       <Suspense fallback={<ShopSkeleton />}>
         <ShopData />
       </Suspense>

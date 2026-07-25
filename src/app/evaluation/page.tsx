@@ -542,12 +542,6 @@ export default function EvaluationPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900 relative flex flex-col font-sans overflow-x-hidden">
-      {/* ── Background Layer: dot pattern ── */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(#e5e7eb_2px,transparent_2px)] dark:bg-[radial-gradient(#1e293b_2px,transparent_2px)] [background-size:24px_24px] opacity-40 dark:opacity-60"
-      />
-
       {/* SUPER ADVANCED GAMIFIED HEADER (HD PLAY) */}
       {phase !== "results" && (
         <div className="sticky top-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border-b-[3px] border-slate-200/80 dark:border-slate-800 pt-4 sm:pt-6 pb-4 px-4 md:px-8 w-full shadow-[0_20px_50px_-20px_rgba(0,0,0,0.08)] transition-all">

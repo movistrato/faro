@@ -81,15 +81,16 @@
     "create_account_button": "CRÉER UN COMPTE",
     "already_have_account_question": "Vous avez déjà un compte ?",
     "login_link": "Connectez-vous maintenant",
+    "loading_alt_text": "Chargement...",
     "sign_in_title": "Se connecter",
-    "sign_in_subtitle": "Connectez-vous pour sauvegarder votre progression",
+    "sign_in_subtitle": "Connecte-toi pour sauvegarder ta progression",
     "continue_with_google": "Continuer avec Google",
-    "carousel_1_title": "Apprendre une nouvelle langue",
-    "carousel_1_desc": "Maîtrisez le vocabulaire avec notre système ludique.",
-    "carousel_2_title": "Maintenez votre série",
-    "carousel_2_desc": "Pratiquez tous les jours pour monter de niveau et gagner des récompenses.",
-    "carousel_3_title": "Défiez vos amis",
-    "carousel_3_desc": "Participez aux ligues et découvrez qui apprend le plus vite."
+    "carousel_1_title": "Apprends une nouvelle langue",
+    "carousel_1_desc": "Maîtrise le vocabulaire grâce à notre système ludique.",
+    "carousel_2_title": "Garde ta série",
+    "carousel_2_desc": "Entraîne-toi chaque jour pour monter de niveau et gagner des récompenses.",
+    "carousel_3_title": "Défie tes amis",
+    "carousel_3_desc": "Affronte tes amis dans les ligues et vois qui apprend le plus vite."
   },
   "Feed": {
     "image_size_error": "L'image ne peut pas dépasser 5 Mo.",
@@ -1644,7 +1645,361 @@
     "upload_error_general": "Erreur lors du téléchargement de l'image.",
     "banner_alt": "Bannière",
     "avatar_alt": "Avatar",
-    "member_since": "Membre depuis {year}"
+    "member_since": "Membre depuis {year}",
+    "items": {
+      "mente-curiosa": {
+        "title": "Esprit Curieux",
+        "description": "Obtenu tes 100 premiers XP."
+      },
+      "estudante-dedicado": {
+        "title": "Élève Dévoué",
+        "description": "Cumulé 500 XP."
+      },
+      "aspirante": {
+        "title": "Aspirant",
+        "description": "Atteint 1 000 XP."
+      },
+      "aprendiz": {
+        "title": "Apprenti",
+        "description": "Atteint 2 500 XP."
+      },
+      "erudito": {
+        "title": "Érudit",
+        "description": "Atteint 5 000 XP."
+      },
+      "mestre": {
+        "title": "Maître",
+        "description": "Gagné 10 000 XP."
+      },
+      "grao-mestre": {
+        "title": "Grand Maître",
+        "description": "Atteint 25 000 XP."
+      },
+      "sabio": {
+        "title": "Sage",
+        "description": "Atteint 50 000 XP."
+      },
+      "iluminado": {
+        "title": "Illuminé",
+        "description": "Atteint 100 000 XP."
+      },
+      "lendario": {
+        "title": "Légendaire",
+        "description": "Atteint 250 000 XP."
+      },
+      "mitico": {
+        "title": "Mythique",
+        "description": "Gagné 500 000 XP."
+      },
+      "divino": {
+        "title": "Divin",
+        "description": "1 million d'XP. Incroyable."
+      },
+      "omnisciente": {
+        "title": "Omniscient",
+        "description": "5 millions d'XP. Tu es une légende."
+      },
+      "o-criador": {
+        "title": "Le Créateur",
+        "description": "10 millions d'XP. Tu as tout transcendé."
+      },
+      "aquecimento": {
+        "title": "Échauffement",
+        "description": "3 jours de série."
+      },
+      "faisca": {
+        "title": "Étincelle",
+        "description": "7 jours de série."
+      },
+      "chama": {
+        "title": "Flamme",
+        "description": "14 jours de série."
+      },
+      "incendio": {
+        "title": "Incendie",
+        "description": "30 jours de série."
+      },
+      "inferno": {
+        "title": "Enfer",
+        "description": "60 jours de série."
+      },
+      "centenario": {
+        "title": "Centenaire",
+        "description": "100 jours de série."
+      },
+      "obsessivo": {
+        "title": "Obsessif",
+        "description": "150 jours de série."
+      },
+      "meio-ano": {
+        "title": "Demi-Année",
+        "description": "183 jours de série."
+      },
+      "imparavel": {
+        "title": "Inarrêtable",
+        "description": "250 jours de série."
+      },
+      "volta-ao-sol": {
+        "title": "Tour du Soleil",
+        "description": "365 jours de série."
+      },
+      "marciano": {
+        "title": "Martien",
+        "description": "687 jours de série. Une année entière sur Mars !"
+      },
+      "milenio": {
+        "title": "Millénaire",
+        "description": "1 000 jours de série."
+      },
+      "eterno": {
+        "title": "Éternel",
+        "description": "2 000 jours de série."
+      },
+      "alfabetizado": {
+        "title": "Alphabétisé",
+        "description": "Obtenu tes 50 premiers XP."
+      },
+      "tagarela": {
+        "title": "Bavard",
+        "description": "Cumulé 250 XP."
+      },
+      "poliglota-jr": {
+        "title": "Polyglotte Jr.",
+        "description": "Atteint 750 XP."
+      },
+      "tradutor": {
+        "title": "Traducteur",
+        "description": "Atteint 1 500 XP."
+      },
+      "poeta": {
+        "title": "Poète",
+        "description": "Gagné 3 000 XP."
+      },
+      "novelista": {
+        "title": "Romancier",
+        "description": "Atteint 7 500 XP."
+      },
+      "enciclopedia": {
+        "title": "Encyclopédie",
+        "description": "Gagné 15 000 XP."
+      },
+      "bibliotecario": {
+        "title": "Bibliothécaire",
+        "description": "Atteint 35 000 XP."
+      },
+      "oraculo": {
+        "title": "Oracle",
+        "description": "Atteint 75 000 XP."
+      },
+      "profeta": {
+        "title": "Prophète",
+        "description": "Gagné 150 000 XP."
+      },
+      "preparado": {
+        "title": "Préparé",
+        "description": "Acheté ton premier Bouclier."
+      },
+      "tanque": {
+        "title": "Char d'assaut",
+        "description": "Possède 3 Boucliers actifs."
+      },
+      "intocavel": {
+        "title": "Intouchable",
+        "description": "Possède 5 Boucliers (maximum !)."
+      },
+      "energizado": {
+        "title": "Énergisé",
+        "description": "Activé ton premier Boost d'XP."
+      },
+      "sobrecarga": {
+        "title": "Surcharge",
+        "description": "Utilisé 5 Boosts d'XP."
+      },
+      "alta-tensao": {
+        "title": "Haute Tension",
+        "description": "Utilisé 10 Boosts d’XP."
+      },
+      "fresquinho": {
+        "title": "Frais",
+        "description": "Acheté ton premier Gel de Série."
+      },
+      "congelado": {
+        "title": "Congelé",
+        "description": "Possède 3 Gels actifs."
+      },
+      "era-do-gelo": {
+        "title": "Ère Glaciaire",
+        "description": "Possède 5 Gels actifs."
+      },
+      "vivo": {
+        "title": "Vivant",
+        "description": "Possède au moins 1 cœur."
+      },
+      "saudavel": {
+        "title": "En Bonne Santé",
+        "description": "Possède 3 cœurs ou plus."
+      },
+      "perfeito": {
+        "title": "Parfait",
+        "description": "Tous les cœurs sont pleins."
+      },
+      "nivel-1": {
+        "title": "Niveau 1",
+        "description": "Tu as commencé ton aventure !"
+      },
+      "nivel-5": {
+        "title": "Niveau 5",
+        "description": "Tu es déjà un vétéran."
+      },
+      "nivel-10": {
+        "title": "Niveau 10",
+        "description": "Deux chiffres. Impressionnant !"
+      },
+      "nivel-20": {
+        "title": "Niveau 20",
+        "description": "Tu progresses vite."
+      },
+      "nivel-30": {
+        "title": "Niveau 30",
+        "description": "À mi-chemin du sommet."
+      },
+      "nivel-40": {
+        "title": "Niveau 40",
+        "description": "Presque là. Ne t'arrête pas !"
+      },
+      "nivel-50": {
+        "title": "Niveau 50",
+        "description": "Mi-parcours conquis."
+      },
+      "nivel-60": {
+        "title": "Niveau 60",
+        "description": "Entré dans l'élite."
+      },
+      "nivel-70": {
+        "title": "Niveau 70",
+        "description": "Seuls les meilleurs arrivent ici."
+      },
+      "nivel-80": {
+        "title": "Niveau 80",
+        "description": "Le niveau Légendaire est proche."
+      },
+      "nivel-90": {
+        "title": "Niveau 90",
+        "description": "À un pas du sommet !"
+      },
+      "nivel-100": {
+        "title": "Niveau 100",
+        "description": "Maximum absolu atteint !"
+      },
+      "via-lactea": {
+        "title": "Voie Lactée",
+        "description": "2 millions d'XP. Tu es dans l'espace !"
+      },
+      "buraco-negro": {
+        "title": "Trou Noir",
+        "description": "3 millions d'XP. Rien n'y échappe."
+      },
+      "multiverso": {
+        "title": "Multivers",
+        "description": "4 millions d'XP. Existences parallèles."
+      },
+      "numero-da-besta": {
+        "title": "Nombre de la Bête",
+        "description": "666 jours de série. Frissonnant."
+      },
+      "sorte-grande": {
+        "title": "Le Gros Lot",
+        "description": "777 jours de série. Jackpot !"
+      },
+      "ano-novo": {
+        "title": "Nouvel An",
+        "description": "S'est entraîné le 1er janvier."
+      },
+      "futurista": {
+        "title": "Futuriste",
+        "description": "S'est entraîné le 1er janvier 2025."
+      },
+      "over-9000": {
+        "title": "Plus de 9000 !",
+        "description": "Plus de 9 000 XP. C'EST PLUS DE 9000 !"
+      },
+      "fim-de-semana": {
+        "title": "Week-end",
+        "description": "S'est entraîné samedi et dimanche."
+      },
+      "mao-cheia": {
+        "title": "Pleine Main",
+        "description": "5 jours de série."
+      },
+      "duas-maos": {
+        "title": "Deux Mains",
+        "description": "10 jours de série."
+      },
+      "tres-semanas": {
+        "title": "Trois Semaines",
+        "description": "21 jours de série."
+      },
+      "quaresma": {
+        "title": "Carême",
+        "description": "40 jours de série."
+      },
+      "rico": {
+        "title": "Riche",
+        "description": "Cumulé 1 000 pièces."
+      },
+      "milionario": {
+        "title": "Millionnaire",
+        "description": "Cumulé 10 000 pièces."
+      },
+      "passo-1": {
+        "title": "Premier Pas",
+        "description": "Terminé la première leçon."
+      },
+      "passo-2": {
+        "title": "Deuxième Pas",
+        "description": "Terminé 5 leçons."
+      },
+      "passo-3": {
+        "title": "Troisième Pas",
+        "description": "Terminé 10 leçons."
+      },
+      "passo-4": {
+        "title": "Quatrième Pas",
+        "description": "Terminé 25 leçons."
+      },
+      "maratona": {
+        "title": "Marathon",
+        "description": "Terminé 50 leçons."
+      },
+      "monte-everest": {
+        "title": "Mont Everest",
+        "description": "Terminé 100 leçons."
+      },
+      "profundezas": {
+        "title": "Les Profondeurs",
+        "description": "Explorateur né de l'inconnu."
+      },
+      "agua": {
+        "title": "Eau",
+        "description": "Fluide et adaptable comme l'océan."
+      },
+      "terra": {
+        "title": "Terre",
+        "description": "Ferme, résilient et constant."
+      },
+      "ar": {
+        "title": "Air",
+        "description": "Libre, léger et toujours en mouvement."
+      },
+      "fogo": {
+        "title": "Feu",
+        "description": "Intense, passionné et plein d'énergie."
+      },
+      "eter": {
+        "title": "Éther",
+        "description": "Mystique, transcendantal et pur."
+      }
+    }
   },
   "providers": {
     "message_detected_log": "[GlobalPresence] Message détectée en arrière-plan ! Mise à jour de la barre latérale...",
@@ -2182,7 +2537,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← Retour aux paramètres",
+      "title": "Abonnement",
+      "admin_title": "Admin PRO — Toujours Actif",
+      "admin_description": "En tant qu'administrateur, tu bénéficies d'un accès PRO à vie sans frais.",
+      "pro_plan": "Faro PRO",
+      "free_plan": "Plan Gratuit",
+      "pro_description": "Tu as accès à toutes les fonctionnalités PRO.",
+      "free_description": "Passe au niveau supérieur pour des cœurs illimités, la pratique IA et plus encore.",
+      "status_admin": "À VIE",
+      "status_active": "ACTIF",
+      "status_inactive": "INACTIF",
+      "status_past_due": "PAIEMENT EN RETARD",
+      "status_canceling": "EN COURS D'ANNULATION",
+      "status_unknown": "Inconnu",
+      "benefit_hearts": "Cœurs Illimités",
+      "benefit_adfree": "Sans Publicité",
+      "benefit_ai": "Pratique avec IA",
+      "all_benefits_active": "Tous les avantages PRO sont actifs",
+      "details_title": "Détails de l'Abonnement",
+      "status": "Statut",
+      "next_billing": "Prochaine facturation",
+      "access_until": "Accès jusqu'au",
+      "payment_method": "Moyen de paiement",
+      "upgrade_title": "Deviens PRO 🚀",
+      "upgrade_description": "Débloque des cœurs illimités, la pratique IA et une expérience sans pub.",
+      "upgrade_button": "S'ABONNER MAINTENANT",
+      "manage_title": "Gérer l'Abonnement",
+      "manage_description": "Change de plan, mets à jour ton moyen de paiement ou consulte tes factures.",
+      "manage_description_canceled": "Ton abonnement va être annulé. Tu peux le réactiver ici.",
+      "manage_button": "OUVRIR LE PORTAIL STRIPE",
+      "admin_no_action": "Les abonnements admin sont gérés automatiquement.",
+      "loading": "TRAITEMENT...",
+      "error": "Une erreur est survenue lors du traitement de ta demande."
+    },
+    "help_center_title": "Centre d'aide et support",
+    "help_center_desc": "Envoie des demandes d'assistance, signale des problèmes ou pose des questions à notre équipe.",
+    "open_ticket": "Ouvrir le support"
   },
   "settings_components": {
     "pin_min_length_error": "Le code PIN doit comporter au moins 4 caractères.",

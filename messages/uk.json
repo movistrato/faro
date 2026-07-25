@@ -81,15 +81,16 @@
     "create_account_button": "СТВОРИТИ ОБЛІКОВИЙ ЗАПИС",
     "already_have_account_question": "Вже маєте обліковий запис?",
     "login_link": "Увійдіть зараз",
+    "loading_alt_text": "Завантаження...",
     "sign_in_title": "Увійти",
     "sign_in_subtitle": "Увійдіть, щоб зберегти свій прогрес",
     "continue_with_google": "Продовжити з Google",
-    "carousel_1_title": "Вивчайте нову мову",
-    "carousel_1_desc": "Опануйте словниковий запас за допомогою нашої ігрової системи.",
-    "carousel_2_title": "Підтримуйте свою серію",
-    "carousel_2_desc": "Тренуйтеся щодня, щоб підвищити рівень та заробити нагороди.",
-    "carousel_3_title": "Киньте виклик друзям",
-    "carousel_3_desc": "Змагайтеся в лігах і подивіться, хто вчиться швидше."
+    "carousel_1_title": "Вивчай нову мову",
+    "carousel_1_desc": "Опануй словниковий запас завдяки ігровій системі.",
+    "carousel_2_title": "Підтримуй ударний режим",
+    "carousel_2_desc": "Практикуйся щодня, щоб підвищувати рівень та отримувати нагороди.",
+    "carousel_3_title": "Кидай виклик друзям",
+    "carousel_3_desc": "Змагайся в лігах та дізнайся, хто вчиться швидше."
   },
   "Feed": {
     "image_size_error": "Розмір зображення не може перевищувати 5 МБ.",
@@ -1644,7 +1645,361 @@
     "upload_error_general": "Помилка надсилання зображення.",
     "banner_alt": "Обкладинка",
     "avatar_alt": "Аватар",
-    "member_since": "Учасник з {year}"
+    "member_since": "Учасник з {year}",
+    "items": {
+      "mente-curiosa": {
+        "title": "Допитливий розум",
+        "description": "Заробив свої перші 100 XP."
+      },
+      "estudante-dedicado": {
+        "title": "Старанний учень",
+        "description": "Накопичив 500 XP."
+      },
+      "aspirante": {
+        "title": "Претендент",
+        "description": "Здобув 1 000 XP."
+      },
+      "aprendiz": {
+        "title": "Учень",
+        "description": "Досяг 2 500 XP."
+      },
+      "erudito": {
+        "title": "Ерудит",
+        "description": "Досяг 5 000 XP."
+      },
+      "mestre": {
+        "title": "Майстер",
+        "description": "Здобув 10 000 XP."
+      },
+      "grao-mestre": {
+        "title": "Гросмейстер",
+        "description": "Досяг 25 000 XP."
+      },
+      "sabio": {
+        "title": "Мудрець",
+        "description": "Здобув 50 000 XP."
+      },
+      "iluminado": {
+        "title": "Просвітлений",
+        "description": "Досяг 100 000 XP."
+      },
+      "lendario": {
+        "title": "Легендарний",
+        "description": "Досяг 250 000 XP."
+      },
+      "mitico": {
+        "title": "Міфічний",
+        "description": "Здобув 500 000 XP."
+      },
+      "divino": {
+        "title": "Божественний",
+        "description": "1 мільйон XP. Неймовірно."
+      },
+      "omnisciente": {
+        "title": "Всезнаючий",
+        "description": "5 мільйонів XP. Ти легенда."
+      },
+      "o-criador": {
+        "title": "Творець",
+        "description": "10 мільйонів XP. Ти перевершив усе."
+      },
+      "aquecimento": {
+        "title": "Розминка",
+        "description": "3 дні серії."
+      },
+      "faisca": {
+        "title": "Іскра",
+        "description": "7 днів серії."
+      },
+      "chama": {
+        "title": "Полум'я",
+        "description": "14 днів серії."
+      },
+      "incendio": {
+        "title": "Пожежа",
+        "description": "30 днів серії."
+      },
+      "inferno": {
+        "title": "Пекло",
+        "description": "60 днів серії."
+      },
+      "centenario": {
+        "title": "Столітній",
+        "description": "100 днів серії."
+      },
+      "obsessivo": {
+        "title": "Одержимий",
+        "description": "150 днів серії."
+      },
+      "meio-ano": {
+        "title": "Пів року",
+        "description": "183 дні серії."
+      },
+      "imparavel": {
+        "title": "Нестримний",
+        "description": "250 днів серії."
+      },
+      "volta-ao-sol": {
+        "title": "Навколо Сонця",
+        "description": "365 днів серії."
+      },
+      "marciano": {
+        "title": "Марсіанин",
+        "description": "687 днів серії. Цілий рік на Марсі!"
+      },
+      "milenio": {
+        "title": "Тисячоліття",
+        "description": "1 000 днів серії."
+      },
+      "eterno": {
+        "title": "Вічний",
+        "description": "2 000 днів серії."
+      },
+      "alfabetizado": {
+        "title": "Грамотний",
+        "description": "Заробив свої перші 50 XP."
+      },
+      "tagarela": {
+        "title": "Балакун",
+        "description": "Накопичив 250 XP."
+      },
+      "poliglota-jr": {
+        "title": "Поліглот Молодший",
+        "description": "Досяг 750 XP."
+      },
+      "tradutor": {
+        "title": "Перекладач",
+        "description": "Досяг 1 500 XP."
+      },
+      "poeta": {
+        "title": "Поет",
+        "description": "Здобув 3 000 XP."
+      },
+      "novelista": {
+        "title": "Романіст",
+        "description": "Досяг 7 500 XP."
+      },
+      "enciclopedia": {
+        "title": "Енциклопедія",
+        "description": "Здобув 15 000 XP."
+      },
+      "bibliotecario": {
+        "title": "Бібліотекар",
+        "description": "Досяг 35 000 XP."
+      },
+      "oraculo": {
+        "title": "Оракул",
+        "description": "Досяг 75 000 XP."
+      },
+      "profeta": {
+        "title": "Пророк",
+        "description": "Здобув 150 000 XP."
+      },
+      "preparado": {
+        "title": "Готовий",
+        "description": "Купив свій перший Щит."
+      },
+      "tanque": {
+        "title": "Танк",
+        "description": "Має 3 активні Щити."
+      },
+      "intocavel": {
+        "title": "Недоторканний",
+        "description": "Має 5 Щитів (максимум!)."
+      },
+      "energizado": {
+        "title": "Енергійний",
+        "description": "Активував свій перший XP Буст."
+      },
+      "sobrecarga": {
+        "title": "Перевантаження",
+        "description": "Використав 5 XP Бустів."
+      },
+      "alta-tensao": {
+        "title": "Висока напруга",
+        "description": "Використав 10 XP Бустів."
+      },
+      "fresquinho": {
+        "title": "Свіжий",
+        "description": "Купив свою першу Заморозку серії."
+      },
+      "congelado": {
+        "title": "Заморожений",
+        "description": "Має 3 активні Заморозки."
+      },
+      "era-do-gelo": {
+        "title": "Льодовиковий період",
+        "description": "Має 5 активних Заморозок."
+      },
+      "vivo": {
+        "title": "Живий",
+        "description": "Має принаймні 1 серце."
+      },
+      "saudavel": {
+        "title": "Здоровий",
+        "description": "Має 3 або більше сердець."
+      },
+      "perfeito": {
+        "title": "Ідеальний",
+        "description": "Усі серця повні."
+      },
+      "nivel-1": {
+        "title": "Рівень 1",
+        "description": "Ти розпочав свою пригоду!"
+      },
+      "nivel-5": {
+        "title": "Рівень 5",
+        "description": "Ти вже ветеран."
+      },
+      "nivel-10": {
+        "title": "Рівень 10",
+        "description": "Двозначне число. Вражає!"
+      },
+      "nivel-20": {
+        "title": "Рівень 20",
+        "description": "Швидко ростеш."
+      },
+      "nivel-30": {
+        "title": "Рівень 30",
+        "description": "Пів шляху до вершини."
+      },
+      "nivel-40": {
+        "title": "Рівень 40",
+        "description": "Майже там. Не зупиняйся!"
+      },
+      "nivel-50": {
+        "title": "Рівень 50",
+        "description": "Екватор підкорено."
+      },
+      "nivel-60": {
+        "title": "Рівень 60",
+        "description": "Увійшов до еліти."
+      },
+      "nivel-70": {
+        "title": "Рівень 70",
+        "description": "Лише найкращі доходять сюди."
+      },
+      "nivel-80": {
+        "title": "Рівень 80",
+        "description": "Легендарний рівень близько."
+      },
+      "nivel-90": {
+        "title": "Рівень 90",
+        "description": "Крок до вершини!"
+      },
+      "nivel-100": {
+        "title": "Рівень 100",
+        "description": "Абсолютний максимум досягнуто!"
+      },
+      "via-lactea": {
+        "title": "Чумацький Шлях",
+        "description": "2 мільйони XP. Ти у космосі!"
+      },
+      "buraco-negro": {
+        "title": "Чорна Дира",
+        "description": "3 мільйони XP. Ніщо не втече."
+      },
+      "multiverso": {
+        "title": "Мультивсесвіт",
+        "description": "4 мільйони XP. Паралельні світи."
+      },
+      "numero-da-besta": {
+        "title": "Число Звіра",
+        "description": "666 днів серії. Жорочно."
+      },
+      "sorte-grande": {
+        "title": "Джекпот",
+        "description": "777 днів серії. Джекпот!"
+      },
+      "ano-novo": {
+        "title": "Новий рік",
+        "description": "Практикувався 1 січня."
+      },
+      "futurista": {
+        "title": "Футурист",
+        "description": "Практикувався 1 січня 2025 року."
+      },
+      "over-9000": {
+        "title": "Понад 9000!",
+        "description": "Понад 9 000 XP. ЦЕ ПОНАД 9000!"
+      },
+      "fim-de-semana": {
+        "title": "Вихідні",
+        "description": "Практикувався у суботу та неділю."
+      },
+      "mao-cheia": {
+        "title": "Повна рука",
+        "description": "5 днів серії."
+      },
+      "duas-maos": {
+        "title": "Дві руки",
+        "description": "10 днів серії."
+      },
+      "tres-semanas": {
+        "title": "Три тижні",
+        "description": "21 день серії."
+      },
+      "quaresma": {
+        "title": "Великий піст",
+        "description": "40 днів серії."
+      },
+      "rico": {
+        "title": "Багатий",
+        "description": "Накопичив 1 000 монет."
+      },
+      "milionario": {
+        "title": "Мільйонер",
+        "description": "Накопичив 10 000 монет."
+      },
+      "passo-1": {
+        "title": "Перший крок",
+        "description": "Завершив перший урок."
+      },
+      "passo-2": {
+        "title": "Другий крок",
+        "description": "Завершив 5 уроків."
+      },
+      "passo-3": {
+        "title": "Третій крок",
+        "description": "Завершив 10 уроків."
+      },
+      "passo-4": {
+        "title": "Четвертий крок",
+        "description": "Завершив 25 уроків."
+      },
+      "maratona": {
+        "title": "Марафон",
+        "description": "Завершив 50 уроків."
+      },
+      "monte-everest": {
+        "title": "Гора Еверест",
+        "description": "Завершив 100 уроків."
+      },
+      "profundezas": {
+        "title": "Глибини",
+        "description": "Природжений дослідник невідомого."
+      },
+      "agua": {
+        "title": "Вода",
+        "description": "Гнучкий та адаптивний, як океан."
+      },
+      "terra": {
+        "title": "Земля",
+        "description": "Міцний, стійкий та постійний."
+      },
+      "ar": {
+        "title": "Повітря",
+        "description": "Вільний, легкий та завжди в русі."
+      },
+      "fogo": {
+        "title": "Вогонь",
+        "description": "Інтенсивний, пристрасний та сповнений енергії."
+      },
+      "eter": {
+        "title": "Ефір",
+        "description": "Містичний, трансцендентний та чистий."
+      }
+    }
   },
   "providers": {
     "message_detected_log": "[GlobalPresence] Повідомлення виявлено у фоновому режимі! Оновлення бічної панелі...",
@@ -2182,7 +2537,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← Назад до налаштувань",
+      "title": "Підписка",
+      "admin_title": "Адмін PRO — Завжди Активно",
+      "admin_description": "Як адміністратор, ви маєте довічний PRO доступ безкоштовно.",
+      "pro_plan": "Faro PRO",
+      "free_plan": "Безкоштовний план",
+      "pro_description": "Ви маєте доступ до всіх функцій PRO.",
+      "free_description": "Оновіться для безлімітних сердець, AI-практики та іншого.",
+      "status_admin": "ДОВІЧНО",
+      "status_active": "АКТИВНО",
+      "status_inactive": "НЕАКТИВНО",
+      "status_past_due": "ПРОСТРОЧЕНО",
+      "status_canceling": "СКАСОВУЄТЬСЯ",
+      "status_unknown": "Невідомо",
+      "benefit_hearts": "Безлімітні серця",
+      "benefit_adfree": "Без реклами",
+      "benefit_ai": "Практика з AI",
+      "all_benefits_active": "Усі переваги PRO активні",
+      "details_title": "Деталі підписки",
+      "status": "Статус",
+      "next_billing": "Наступне списання",
+      "access_until": "Доступ до",
+      "payment_method": "Спосіб оплати",
+      "upgrade_title": "Стань PRO 🚀",
+      "upgrade_description": "Розблокуй безлімітні серця, AI-практику та відсутність реклами.",
+      "upgrade_button": "ПІДПИСАТИСЯ СРАЗУ",
+      "manage_title": "Управління підпискою",
+      "manage_description": "Змінюй план, оновлюй спосіб оплаты чи переглядай рахунки.",
+      "manage_description_canceled": "Ваша підписка буде скасована. Ви можете відновити її тут.",
+      "manage_button": "ВІДКРИТИ Портал STRIPE",
+      "admin_no_action": "Підписки адміна управляються автоматично.",
+      "loading": "ОБРОБКА...",
+      "error": "Сталася помилка під час обробки вашого запиту."
+    },
+    "help_center_title": "Центр допомоги та підтримки",
+    "help_center_desc": "Надсилайте запити на підтримку, повідомляйте про проблеми або ставте запитання нашій команді.",
+    "open_ticket": "Відкрити підтримку"
   },
   "settings_components": {
     "pin_min_length_error": "PIN-код має містити принаймні 4 символи.",

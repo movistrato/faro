@@ -86,10 +86,11 @@
     "continue_with_google": "Continue with Google",
     "carousel_1_title": "Learn a new language",
     "carousel_1_desc": "Master vocabulary with our gamified system.",
-    "carousel_2_title": "Maintain your Streak",
+    "carousel_2_title": "Keep your streak",
     "carousel_2_desc": "Practice every day to level up and earn rewards.",
     "carousel_3_title": "Challenge your friends",
-    "carousel_3_desc": "Compete in leagues and see who learns faster."
+    "carousel_3_desc": "Compete in leagues and see who learns faster.",
+    "loading_alt_text": "Loading..."
   },
   "Feed": {
     "image_size_error": "The image cannot be larger than 5MB.",
@@ -1649,7 +1650,361 @@
     "upload_error_general": "Error uploading the image.",
     "banner_alt": "Cover",
     "avatar_alt": "Avatar",
-    "member_since": "Member since {year}"
+    "member_since": "Member since {year}",
+    "items": {
+      "mente-curiosa": {
+        "title": "Curious Mind",
+        "description": "Earned your first 100 XP."
+      },
+      "estudante-dedicado": {
+        "title": "Dedicated Student",
+        "description": "Accumulated 500 XP."
+      },
+      "aspirante": {
+        "title": "Aspirant",
+        "description": "Earned 1,000 XP."
+      },
+      "aprendiz": {
+        "title": "Apprentice",
+        "description": "Reached 2,500 XP."
+      },
+      "erudito": {
+        "title": "Scholar",
+        "description": "Reached 5,000 XP."
+      },
+      "mestre": {
+        "title": "Master",
+        "description": "Earned 10,000 XP."
+      },
+      "grao-mestre": {
+        "title": "Grandmaster",
+        "description": "Reached 25,000 XP."
+      },
+      "sabio": {
+        "title": "Sage",
+        "description": "Earned 50,000 XP."
+      },
+      "iluminado": {
+        "title": "Enlightened",
+        "description": "Reached 100,000 XP."
+      },
+      "lendario": {
+        "title": "Legendary",
+        "description": "Reached 250,000 XP."
+      },
+      "mitico": {
+        "title": "Mythic",
+        "description": "Earned 500,000 XP."
+      },
+      "divino": {
+        "title": "Divine",
+        "description": "1 Million XP. Unbelievable."
+      },
+      "omnisciente": {
+        "title": "Omniscient",
+        "description": "5 Million XP. You are a legend."
+      },
+      "o-criador": {
+        "title": "The Creator",
+        "description": "10 Million XP. You transcended everything."
+      },
+      "aquecimento": {
+        "title": "Warmup",
+        "description": "3-day streak."
+      },
+      "faisca": {
+        "title": "Spark",
+        "description": "7-day streak."
+      },
+      "chama": {
+        "title": "Flame",
+        "description": "14-day streak."
+      },
+      "incendio": {
+        "title": "Wildfire",
+        "description": "30-day streak."
+      },
+      "inferno": {
+        "title": "Inferno",
+        "description": "60-day streak."
+      },
+      "centenario": {
+        "title": "Centennial",
+        "description": "100-day streak."
+      },
+      "obsessivo": {
+        "title": "Obsessive",
+        "description": "150-day streak."
+      },
+      "meio-ano": {
+        "title": "Half Year",
+        "description": "183-day streak."
+      },
+      "imparavel": {
+        "title": "Unstoppable",
+        "description": "250-day streak."
+      },
+      "volta-ao-sol": {
+        "title": "Around the Sun",
+        "description": "365-day streak."
+      },
+      "marciano": {
+        "title": "Martian",
+        "description": "687-day streak. A full year on Mars!"
+      },
+      "milenio": {
+        "title": "Millennium",
+        "description": "1,000-day streak."
+      },
+      "eterno": {
+        "title": "Eternal",
+        "description": "2,000-day streak."
+      },
+      "alfabetizado": {
+        "title": "Literate",
+        "description": "Earned your first 50 XP."
+      },
+      "tagarela": {
+        "title": "Chatterbox",
+        "description": "Accumulated 250 XP."
+      },
+      "poliglota-jr": {
+        "title": "Polyglot Jr.",
+        "description": "Reached 750 XP."
+      },
+      "tradutor": {
+        "title": "Translator",
+        "description": "Reached 1,500 XP."
+      },
+      "poeta": {
+        "title": "Poet",
+        "description": "Earned 3,000 XP."
+      },
+      "novelista": {
+        "title": "Novelist",
+        "description": "Reached 7,500 XP."
+      },
+      "enciclopedia": {
+        "title": "Encyclopedia",
+        "description": "Earned 15,000 XP."
+      },
+      "bibliotecario": {
+        "title": "Librarian",
+        "description": "Reached 35,000 XP."
+      },
+      "oraculo": {
+        "title": "Oracle",
+        "description": "Reached 75,000 XP."
+      },
+      "profeta": {
+        "title": "Prophet",
+        "description": "Earned 150,000 XP."
+      },
+      "preparado": {
+        "title": "Prepared",
+        "description": "Bought your first Shield."
+      },
+      "tanque": {
+        "title": "Tank",
+        "description": "Has 3 active Shields."
+      },
+      "intocavel": {
+        "title": "Untouchable",
+        "description": "Has 5 Shields (maximum!)."
+      },
+      "energizado": {
+        "title": "Energized",
+        "description": "Activated your first XP Boost."
+      },
+      "sobrecarga": {
+        "title": "Overcharge",
+        "description": "Used 5 XP Boosts."
+      },
+      "alta-tensao": {
+        "title": "High Voltage",
+        "description": "Used 10 XP Boosts."
+      },
+      "fresquinho": {
+        "title": "Fresh",
+        "description": "Bought your first Streak Freeze."
+      },
+      "congelado": {
+        "title": "Frozen",
+        "description": "Has 3 active Freezes."
+      },
+      "era-do-gelo": {
+        "title": "Ice Age",
+        "description": "Has 5 active Freezes."
+      },
+      "vivo": {
+        "title": "Alive",
+        "description": "Has at least 1 heart."
+      },
+      "saudavel": {
+        "title": "Healthy",
+        "description": "Has 3 or more hearts."
+      },
+      "perfeito": {
+        "title": "Perfect",
+        "description": "Has all hearts full."
+      },
+      "nivel-1": {
+        "title": "Level 1",
+        "description": "You started your adventure!"
+      },
+      "nivel-5": {
+        "title": "Level 5",
+        "description": "You are already a veteran."
+      },
+      "nivel-10": {
+        "title": "Level 10",
+        "description": "Double digits. Impressive!"
+      },
+      "nivel-20": {
+        "title": "Level 20",
+        "description": "Growing fast."
+      },
+      "nivel-30": {
+        "title": "Level 30",
+        "description": "Halfway to the top."
+      },
+      "nivel-40": {
+        "title": "Level 40",
+        "description": "Almost there. Don't stop!"
+      },
+      "nivel-50": {
+        "title": "Level 50",
+        "description": "Halfway point conquered."
+      },
+      "nivel-60": {
+        "title": "Level 60",
+        "description": "Entered the elite."
+      },
+      "nivel-70": {
+        "title": "Level 70",
+        "description": "Only the best make it here."
+      },
+      "nivel-80": {
+        "title": "Level 80",
+        "description": "Legendary is close."
+      },
+      "nivel-90": {
+        "title": "Level 90",
+        "description": "One step from the top!"
+      },
+      "nivel-100": {
+        "title": "Level 100",
+        "description": "Absolute maximum reached!"
+      },
+      "via-lactea": {
+        "title": "Milky Way",
+        "description": "2 Million XP. You are in space!"
+      },
+      "buraco-negro": {
+        "title": "Black Hole",
+        "description": "3 Million XP. Nothing escapes."
+      },
+      "multiverso": {
+        "title": "Multiverse",
+        "description": "4 Million XP. Parallel existences."
+      },
+      "numero-da-besta": {
+        "title": "Number of the Beast",
+        "description": "666-day streak. Chilling."
+      },
+      "sorte-grande": {
+        "title": "Jackpot",
+        "description": "777-day streak. Jackpot!"
+      },
+      "ano-novo": {
+        "title": "New Year",
+        "description": "Practiced on January 1st."
+      },
+      "futurista": {
+        "title": "Futurist",
+        "description": "Practiced on January 1st, 2025."
+      },
+      "over-9000": {
+        "title": "Over 9000!",
+        "description": "Over 9,000 XP. IT'S OVER 9000!"
+      },
+      "fim-de-semana": {
+        "title": "Weekend",
+        "description": "Practiced Saturday and Sunday."
+      },
+      "mao-cheia": {
+        "title": "Handful",
+        "description": "5-day streak."
+      },
+      "duas-maos": {
+        "title": "Two Hands",
+        "description": "10-day streak."
+      },
+      "tres-semanas": {
+        "title": "Three Weeks",
+        "description": "21-day streak."
+      },
+      "quaresma": {
+        "title": "Lent",
+        "description": "40-day streak."
+      },
+      "rico": {
+        "title": "Rich",
+        "description": "Accumulated 1,000 coins."
+      },
+      "milionario": {
+        "title": "Millionaire",
+        "description": "Accumulated 10,000 coins."
+      },
+      "passo-1": {
+        "title": "First Step",
+        "description": "Completed the first lesson."
+      },
+      "passo-2": {
+        "title": "Second Step",
+        "description": "Completed 5 lessons."
+      },
+      "passo-3": {
+        "title": "Third Step",
+        "description": "Completed 10 lessons."
+      },
+      "passo-4": {
+        "title": "Fourth Step",
+        "description": "Completed 25 lessons."
+      },
+      "maratona": {
+        "title": "Marathon",
+        "description": "Completed 50 lessons."
+      },
+      "monte-everest": {
+        "title": "Mount Everest",
+        "description": "Completed 100 lessons."
+      },
+      "profundezas": {
+        "title": "The Depths",
+        "description": "Born explorer of the unknown."
+      },
+      "agua": {
+        "title": "Water",
+        "description": "Fluid and adaptable like the ocean."
+      },
+      "terra": {
+        "title": "Earth",
+        "description": "Firm, resilient, and constant."
+      },
+      "ar": {
+        "title": "Air",
+        "description": "Free, light, and always in motion."
+      },
+      "fogo": {
+        "title": "Fire",
+        "description": "Intense, passionate, and full of energy."
+      },
+      "eter": {
+        "title": "Aether",
+        "description": "Mystic, transcendental, and pure."
+      }
+    }
   },
   "providers": {
     "message_detected_log": "[GlobalPresence] Message detected in the background! Updating sidebar...",
@@ -2187,7 +2542,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← Back to settings",
+      "title": "Subscription",
+      "admin_title": "Admin PRO — Always Active",
+      "admin_description": "As an administrator, you have lifetime PRO access at no cost.",
+      "pro_plan": "Faro PRO",
+      "free_plan": "Free Plan",
+      "pro_description": "You have access to all PRO features.",
+      "free_description": "Upgrade for unlimited hearts, AI practice, and more.",
+      "status_admin": "LIFETIME",
+      "status_active": "ACTIVE",
+      "status_inactive": "INACTIVE",
+      "status_past_due": "PAYMENT PAST DUE",
+      "status_canceling": "CANCELING",
+      "status_unknown": "Unknown",
+      "benefit_hearts": "Unlimited Hearts",
+      "benefit_adfree": "No Ads",
+      "benefit_ai": "AI Practice",
+      "all_benefits_active": "All PRO benefits are active",
+      "details_title": "Subscription Details",
+      "status": "Status",
+      "next_billing": "Next billing",
+      "access_until": "Access until",
+      "payment_method": "Payment method",
+      "upgrade_title": "Go PRO 🚀",
+      "upgrade_description": "Unlock unlimited hearts, AI practice, and an ad-free experience.",
+      "upgrade_button": "SUBSCRIBE NOW",
+      "manage_title": "Manage Subscription",
+      "manage_description": "Change your plan, update payment method, or view invoices.",
+      "manage_description_canceled": "Your subscription will cancel. You can reactivate it here.",
+      "manage_button": "OPEN STRIPE PORTAL",
+      "admin_no_action": "Admin subscriptions are managed automatically.",
+      "loading": "PROCESSING...",
+      "error": "An error occurred while processing your request."
+    },
+    "help_center_title": "Help & Support Center",
+    "help_center_desc": "Submit support requests, report issues, or ask questions to our team.",
+    "open_ticket": "Open Support"
   },
   "settings_components": {
     "pin_min_length_error": "The PIN must be at least 4 characters long.",

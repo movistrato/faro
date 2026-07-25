@@ -81,13 +81,14 @@
     "create_account_button": "खाता बनाएं",
     "already_have_account_question": "क्या आपके पास पहले से खाता है?",
     "login_link": "अभी लॉगिन करें",
+    "loading_alt_text": "लोड हो रहा है...",
     "sign_in_title": "साइन इन करें",
-    "sign_in_subtitle": "अपनी प्रगति को सहेजने के लिए साइन इन करें",
-    "continue_with_google": "गूगल के साथ जारी रखें",
+    "sign_in_subtitle": "अपनी प्रगति सहेजने के लिए साइन इन करें",
+    "continue_with_google": "Google के साथ आगे बढ़ें",
     "carousel_1_title": "एक नई भाषा सीखें",
-    "carousel_1_desc": "हमारे गेमिफाइड सिस्टम के साथ शब्दावली में महारत हासिल करें।",
+    "carousel_1_desc": "हमारे गेमिंग सिस्टम से शब्दावली में महारत हासिल करें।",
     "carousel_2_title": "अपनी लकीर बनाए रखें",
-    "carousel_2_desc": "स्तर बढ़ाने और पुरस्कार अर्जित करने के लिए हर दिन अभ्यास करें।",
+    "carousel_2_desc": "स्तर बढ़ाने और पुरस्कार पाने के लिए हर दिन अभ्यास करें।",
     "carousel_3_title": "अपने दोस्तों को चुनौती दें",
     "carousel_3_desc": "लीग में प्रतिस्पर्धा करें और देखें कि कौन तेज़ी से सीखता है।"
   },
@@ -1682,6 +1683,360 @@
     "vault": {
       "title": "Cofre de pontos",
       "visit_shop": "Visitar loja"
+    },
+    "items": {
+      "mente-curiosa": {
+        "title": "जिज्ञासु मन",
+        "description": "अपने पहले 100 XP अर्जित किए।"
+      },
+      "estudante-dedicado": {
+        "title": "समर्पित छात्र",
+        "description": "500 XP एकत्र किए।"
+      },
+      "aspirante": {
+        "title": "आकांक्षी",
+        "description": "1,000 XP हासिल किए।"
+      },
+      "aprendiz": {
+        "title": "शिक्षार्थी",
+        "description": "2,500 XP तक पहुंचे।"
+      },
+      "erudito": {
+        "title": "विद्वान",
+        "description": "5,000 XP तक पहुंचे।"
+      },
+      "mestre": {
+        "title": "मास्टर",
+        "description": "10,000 XP अर्जित किए।"
+      },
+      "grao-mestre": {
+        "title": "ग्रैंडमास्टर",
+        "description": "25,000 XP तक पहुंचे।"
+      },
+      "sabio": {
+        "title": "ऋषि",
+        "description": "50,000 XP हासिल किए।"
+      },
+      "iluminado": {
+        "title": "प्रबुद्ध",
+        "description": "100,000 XP तक पहुंचे।"
+      },
+      "lendario": {
+        "title": "महान",
+        "description": "250,000 XP तक पहुंचे।"
+      },
+      "mitico": {
+        "title": "पौराणिक",
+        "description": "500,000 XP अर्जित किए।"
+      },
+      "divino": {
+        "title": "दिव्य",
+        "description": "1 मिलियन XP। अविश्वसनीय।"
+      },
+      "omnisciente": {
+        "title": "सर्वज्ञ",
+        "description": "5 मिलियन XP। आप एक किंवदंती हैं।"
+      },
+      "o-criador": {
+        "title": "निर्माता",
+        "description": "10 मिलियन XP। आपने सब कुछ पार कर लिया।"
+      },
+      "aquecimento": {
+        "title": "वार्मअप",
+        "description": "3 दिन की लकीर।"
+      },
+      "faisca": {
+        "title": "चिनगारी",
+        "description": "7 दिन की लकीर।"
+      },
+      "chama": {
+        "title": "ज्वाला",
+        "description": "14 दिन की लकीर।"
+      },
+      "incendio": {
+        "title": "दावानल",
+        "description": "30 दिन की लकीर।"
+      },
+      "inferno": {
+        "title": "महाअग्नि",
+        "description": "60 दिन की लकीर।"
+      },
+      "centenario": {
+        "title": "शतकीय",
+        "description": "100 दिन की लकीर।"
+      },
+      "obsessivo": {
+        "title": "जुनूनी",
+        "description": "150 दिन की लकीर।"
+      },
+      "meio-ano": {
+        "title": "आधा साल",
+        "description": "183 दिन की लकीर।"
+      },
+      "imparavel": {
+        "title": "अजेय",
+        "description": "250 दिन की लकीर।"
+      },
+      "volta-ao-sol": {
+        "title": "सूर्य का चक्कर",
+        "description": "365 दिन की लकीर।"
+      },
+      "marciano": {
+        "title": "मंगलवासी",
+        "description": "687 दिन की लकीर। मंगल पर एक पूरा साल!"
+      },
+      "milenio": {
+        "title": "सहस्त्राब्दि",
+        "description": "1,000 दिन की लकीर।"
+      },
+      "eterno": {
+        "title": "शाश्वत",
+        "description": "2,000 दिन की लकीर।"
+      },
+      "alfabetizado": {
+        "title": "साक्षर",
+        "description": "अपने पहले 50 XP अर्जित किए।"
+      },
+      "tagarela": {
+        "title": "बातोनी",
+        "description": "250 XP एकत्र किए।"
+      },
+      "poliglota-jr": {
+        "title": "बहुभाषी जूनियर",
+        "description": "750 XP तक पहुंचे।"
+      },
+      "tradutor": {
+        "title": "अनुवादक",
+        "description": "1,500 XP तक पहुंचे।"
+      },
+      "poeta": {
+        "title": "कवि",
+        "description": "3,000 XP अर्जित किए।"
+      },
+      "novelista": {
+        "title": "उपन्यासकार",
+        "description": "7,500 XP तक पहुंचे।"
+      },
+      "enciclopedia": {
+        "title": "ज्ञानकोश",
+        "description": "15,000 XP अर्जित किए।"
+      },
+      "bibliotecario": {
+        "title": "पुस्तकाध्यक्ष",
+        "description": "35,000 XP तक पहुंचे।"
+      },
+      "oraculo": {
+        "title": "देववाणी",
+        "description": "75,000 XP तक पहुंचे।"
+      },
+      "profeta": {
+        "title": "पैगंबर",
+        "description": "150,000 XP अर्जित किए।"
+      },
+      "preparado": {
+        "title": "तैयार",
+        "description": "अपनी पहली शील्ड खरीदी।"
+      },
+      "tanque": {
+        "title": "टैंक",
+        "description": "3 सक्रिय शील्ड हैं।"
+      },
+      "intocavel": {
+        "title": "अछूत",
+        "description": "5 शील्ड हैं (अधिकतम!)।"
+      },
+      "energizado": {
+        "title": "ऊर्जावान",
+        "description": "अपना पहला XP बूस्ट सक्रिय किया।"
+      },
+      "sobrecarga": {
+        "title": "ओवरचार्ज",
+        "description": "5 XP बूस्ट का उपयोग किया।"
+      },
+      "alta-tensao": {
+        "title": "हाई वोल्टेज",
+        "description": "10 XP बूस्ट का उपयोग किया।"
+      },
+      "fresquinho": {
+        "title": "ताजा",
+        "description": "अपना पहला लकीर फ्रीज खरीदा।"
+      },
+      "congelado": {
+        "title": "जमा हुआ",
+        "description": "3 सक्रिय फ्रीज हैं।"
+      },
+      "era-do-gelo": {
+        "title": "हिमयुग",
+        "description": "5 सक्रिय फ्रीज हैं।"
+      },
+      "vivo": {
+        "title": "जीवित",
+        "description": "कम से कम 1 दिल है।"
+      },
+      "saudavel": {
+        "title": "स्वस्थ",
+        "description": "3 या अधिक दिल हैं।"
+      },
+      "perfeito": {
+        "title": "उत्कृष्ट",
+        "description": "सभी दिल भरे हुए हैं।"
+      },
+      "nivel-1": {
+        "title": "स्तर 1",
+        "description": "आपने अपना साहसिक कार्य शुरू किया!"
+      },
+      "nivel-5": {
+        "title": "स्तर 5",
+        "description": "आप पहले से ही एक अनुभवी हैं।"
+      },
+      "nivel-10": {
+        "title": "स्तर 10",
+        "description": "दोहरे अंक। प्रभावशाली!"
+      },
+      "nivel-20": {
+        "title": "स्तर 20",
+        "description": "आप तेज़ी से बढ़ रहे हैं।"
+      },
+      "nivel-30": {
+        "title": "स्तर 30",
+        "description": "शीर्ष के आधे रास्ते पर।"
+      },
+      "nivel-40": {
+        "title": "स्तर 40",
+        "description": "लगभग वहां तक पहुंच गए। रुकना मत!"
+      },
+      "nivel-50": {
+        "title": "स्तर 50",
+        "description": "मध्य बिंदु हासिल कर लिया।"
+      },
+      "nivel-60": {
+        "title": "स्तर 60",
+        "description": "अभिजात वर्ग में प्रवेश किया।"
+      },
+      "nivel-70": {
+        "title": "स्तर 70",
+        "description": "केवल सबसे अच्छे ही यहां तक पहुंचते हैं।"
+      },
+      "nivel-80": {
+        "title": "स्तर 80",
+        "description": "पौराणिक स्तर करीब है।"
+      },
+      "nivel-90": {
+        "title": "स्तर 90",
+        "description": "शीर्ष से एक कदम दूर!"
+      },
+      "nivel-100": {
+        "title": "स्तर 100",
+        "description": "परम अधिकतम तक पहुंच गए!"
+      },
+      "via-lactea": {
+        "title": "मिल्की वे",
+        "description": "2 मिलियन XP। आप अंतरिक्ष में हैं!"
+      },
+      "buraco-negro": {
+        "title": "ब्लैक होल",
+        "description": "3 मिलियन XP। कुछ भी नहीं बचता।"
+      },
+      "multiverso": {
+        "title": "मल्टीवर्स",
+        "description": "4 मिलियन XP। समानांतर अस्तित्व।"
+      },
+      "numero-da-besta": {
+        "title": "पशु का नंबर",
+        "description": "666 दिन की लकीर। डरावना।"
+      },
+      "sorte-grande": {
+        "title": "बड़ा जैकपॉट",
+        "description": "777 दिन की लकीर। जैकपॉट!"
+      },
+      "ano-novo": {
+        "title": "नया साल",
+        "description": "1 जनवरी को अभ्यास किया।"
+      },
+      "futurista": {
+        "title": "भविष्यवादी",
+        "description": "1 जनवरी 2025 को अभ्यास किया।"
+      },
+      "over-9000": {
+        "title": "9000 से अधिक!",
+        "description": "9,000 से अधिक XP। यह 9000 से अधिक है!"
+      },
+      "fim-de-semana": {
+        "title": "सप्ताहांत",
+        "description": "शनिवार और रविवार को अभ्यास किया।"
+      },
+      "mao-cheia": {
+        "title": "एक मुट्ठी",
+        "description": "5 दिन की लकीर।"
+      },
+      "duas-maos": {
+        "title": "दो हाथ",
+        "description": "10 दिन की लकीर।"
+      },
+      "tres-semanas": {
+        "title": "तीन सप्ताह",
+        "description": "21 दिन की लकीर।"
+      },
+      "quaresma": {
+        "title": "चालीस दिन",
+        "description": "40 दिन की लकीर।"
+      },
+      "rico": {
+        "title": "अमीर",
+        "description": "1,000 सिक्के एकत्र किए।"
+      },
+      "milionario": {
+        "title": "करोड़पति",
+        "description": "10,000 सिक्के एकत्र किए।"
+      },
+      "passo-1": {
+        "title": "पहला कदम",
+        "description": "पहला पाठ पूरा किया।"
+      },
+      "passo-2": {
+        "title": "दूसरा कदम",
+        "description": "5 पाठ पूरे किए।"
+      },
+      "passo-3": {
+        "title": "तीसरा कदम",
+        "description": "10 पाठ पूरे किए।"
+      },
+      "passo-4": {
+        "title": "चौथा कदम",
+        "description": "25 पाठ पूरे किए।"
+      },
+      "maratona": {
+        "title": "मैराथन",
+        "description": "50 पाठ पूरे किए।"
+      },
+      "monte-everest": {
+        "title": "माउंट एवरेस्ट",
+        "description": "100 पाठ पूरे किए।"
+      },
+      "profundezas": {
+        "title": "गहराइयां",
+        "description": "अज्ञात का जन्मजात खोजकर्ता।"
+      },
+      "agua": {
+        "title": "जल",
+        "description": "समुद्र की तरह तरल और अनुकूलनीय।"
+      },
+      "terra": {
+        "title": "पृथ्वी",
+        "description": "दृढ़, लचीला और स्थिर।"
+      },
+      "ar": {
+        "title": "वायु",
+        "description": "स्वतंत्र, हल्का और हमेशा गतिमान।"
+      },
+      "fogo": {
+        "title": "अग्नि",
+        "description": "तीव्र, भावुक और ऊर्जा से भरपूर।"
+      },
+      "eter": {
+        "title": "आकाश",
+        "description": "रहस्यमयी, अलौकिक और शुद्ध।"
+      }
     }
   },
   "providers": {
@@ -2222,7 +2577,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← सेटिंग्स पर वापस जाएं",
+      "title": "सदस्यता",
+      "admin_title": "एडमिन PRO — हमेशा सक्रिय",
+      "admin_description": "एक प्रशासक के रूप में, आपके पास बिना किसी शुल्क के आजीवन PRO पहुंच है।",
+      "pro_plan": "Faro PRO",
+      "free_plan": "निःशुल्क योजना",
+      "pro_description": "आपके पास सभी PRO सुविधाओं तक पहुंच है।",
+      "free_description": "असीमित दिल, AI अभ्यास और अधिक के लिए अपग्रेड करें।",
+      "status_admin": "आजीवन",
+      "status_active": "सक्रिय",
+      "status_inactive": "निष्क्रिय",
+      "status_past_due": "भुगतान बकाया",
+      "status_canceling": "रद्द किया जा रहा है",
+      "status_unknown": "अज्ञात",
+      "benefit_hearts": "असीमित दिल",
+      "benefit_adfree": "विज्ञापन-मुक्त",
+      "benefit_ai": "AI अभ्यास",
+      "all_benefits_active": "सभी PRO लाभ सक्रिय हैं",
+      "details_title": "सदस्यता विवरण",
+      "status": "स्थिति",
+      "next_billing": "अगला बिलिंग",
+      "access_until": "पहुंच की तारीख",
+      "payment_method": "भुगतान विधि",
+      "upgrade_title": "PRO बनें 🚀",
+      "upgrade_description": "असीमित दिल, AI अभ्यास और विज्ञापन-मुक्त अनुभव अनलॉक करें।",
+      "upgrade_button": "अभी सदस्यता लें",
+      "manage_title": "सदस्यता प्रबंधित करें",
+      "manage_description": "अपनी योजना बदलें, भुगतान विधि अपडेट करें या चालान देखें।",
+      "manage_description_canceled": "आपकी सदस्यता रद्द हो जाएगी। आप इसे यहां फिर से सक्रिय कर सकते हैं।",
+      "manage_button": "STRIPE पोर्टल खोलें",
+      "admin_no_action": "एडमिन सदस्यता स्वचालित रूप से प्रबंधित की जाती है।",
+      "loading": "प्रसंस्करित हो रहा है...",
+      "error": "आपके अनुरोध को संसाधित करते समय एक त्रुटि हुई।"
+    },
+    "help_center_title": "सहायता और सहायता केंद्र",
+    "help_center_desc": "सहायता अनुरोध भेजें, समस्याओं की रिपोर्ट करें या हमारी टीम से प्रश्न पूछें।",
+    "open_ticket": "सहायता खोलें"
   },
   "settings_components": {
     "pin_min_length_error": "पिन कम से कम 4 अक्षर लंबा होना चाहिए।",

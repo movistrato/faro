@@ -81,15 +81,16 @@
     "create_account_button": "CREAR CUENTA",
     "already_have_account_question": "¿Ya tienes una cuenta?",
     "login_link": "Inicia sesión ahora",
-    "sign_in_title": "Entrar",
+    "loading_alt_text": "Cargando...",
+    "sign_in_title": "Iniciar sesión",
     "sign_in_subtitle": "Inicia sesión para guardar tu progreso",
     "continue_with_google": "Continuar con Google",
     "carousel_1_title": "Aprende un nuevo idioma",
     "carousel_1_desc": "Domina el vocabulario con nuestro sistema gamificado.",
-    "carousel_2_title": "Mantén tu Racha",
+    "carousel_2_title": "Mantén tu racha",
     "carousel_2_desc": "Practica todos los días para subir de nivel y ganar recompensas.",
     "carousel_3_title": "Desafía a tus amigos",
-    "carousel_3_desc": "Compite en ligas y descubre quién aprende más rápido."
+    "carousel_3_desc": "Compite en las ligas y descubre quién aprende más rápido."
   },
   "Feed": {
     "image_size_error": "La imagen no puede tener más de 5MB.",
@@ -1644,7 +1645,361 @@
     "upload_error_general": "Error al subir la imagen.",
     "banner_alt": "Portada",
     "avatar_alt": "Avatar",
-    "member_since": "Miembro desde {year}"
+    "member_since": "Miembro desde {year}",
+    "items": {
+      "mente-curiosa": {
+        "title": "Mente Curiosa",
+        "description": "Ganaste tus primeros 100 XP."
+      },
+      "estudante-dedicado": {
+        "title": "Estudiante Dedicado",
+        "description": "Acumulaste 500 XP."
+      },
+      "aspirante": {
+        "title": "Aspirante",
+        "description": "Conquistaste 1.000 XP."
+      },
+      "aprendiz": {
+        "title": "Aprendiz",
+        "description": "Llegaste a los 2.500 XP."
+      },
+      "erudito": {
+        "title": "Erudito",
+        "description": "Alcanzaste 5.000 XP."
+      },
+      "mestre": {
+        "title": "Maestro",
+        "description": "Conquistaste 10.000 XP."
+      },
+      "grao-mestre": {
+        "title": "Gran Maestro",
+        "description": "Alcanzaste 25.000 XP."
+      },
+      "sabio": {
+        "title": "Sabio",
+        "description": "Conquistaste 50.000 XP."
+      },
+      "iluminado": {
+        "title": "Iluminado",
+        "description": "Alcanzaste 100.000 XP."
+      },
+      "lendario": {
+        "title": "Legendario",
+        "description": "Alcanzaste 250.000 XP."
+      },
+      "mitico": {
+        "title": "Mítico",
+        "description": "Conquistaste 500.000 XP."
+      },
+      "divino": {
+        "title": "Divino",
+        "description": "1 millón de XP. Increíble."
+      },
+      "omnisciente": {
+        "title": "Omnisciente",
+        "description": "5 millones de XP. Eres una leyenda."
+      },
+      "o-criador": {
+        "title": "El Creador",
+        "description": "10 millones de XP. Trascendiste todo."
+      },
+      "aquecimento": {
+        "title": "Calentamiento",
+        "description": "3 días de racha."
+      },
+      "faisca": {
+        "title": "Chispa",
+        "description": "7 días de racha."
+      },
+      "chama": {
+        "title": "Llama",
+        "description": "14 días de racha."
+      },
+      "incendio": {
+        "title": "Incendio",
+        "description": "30 días de racha."
+      },
+      "inferno": {
+        "title": "Infierno",
+        "description": "60 días de racha."
+      },
+      "centenario": {
+        "title": "Centenario",
+        "description": "100 días de racha."
+      },
+      "obsessivo": {
+        "title": "Obsesivo",
+        "description": "150 días de racha."
+      },
+      "meio-ano": {
+        "title": "Medio Año",
+        "description": "183 días de racha."
+      },
+      "imparavel": {
+        "title": "Imparable",
+        "description": "250 días de racha."
+      },
+      "volta-ao-sol": {
+        "title": "Vuelta al Sol",
+        "description": "365 días de racha."
+      },
+      "marciano": {
+        "title": "Marciano",
+        "description": "687 días de racha. ¡Un año en Marte!"
+      },
+      "milenio": {
+        "title": "Milenio",
+        "description": "1.000 días de racha."
+      },
+      "eterno": {
+        "title": "Eterno",
+        "description": "2.000 días de racha."
+      },
+      "alfabetizado": {
+        "title": "Alfabetizado",
+        "description": "Ganaste tus primeros 50 XP."
+      },
+      "tagarela": {
+        "title": "Hablador",
+        "description": "Acumulaste 250 XP."
+      },
+      "poliglota-jr": {
+        "title": "Políglota Jr.",
+        "description": "Llegaste a los 750 XP."
+      },
+      "tradutor": {
+        "title": "Traductor",
+        "description": "Alcanzaste 1.500 XP."
+      },
+      "poeta": {
+        "title": "Poeta",
+        "description": "Conquistaste 3.000 XP."
+      },
+      "novelista": {
+        "title": "Novelista",
+        "description": "Llegaste a los 7.500 XP."
+      },
+      "enciclopedia": {
+        "title": "Enciclopedia",
+        "description": "Conquistaste 15.000 XP."
+      },
+      "bibliotecario": {
+        "title": "Bibliotecario",
+        "description": "Alcanzaste 35.000 XP."
+      },
+      "oraculo": {
+        "title": "Oráculo",
+        "description": "Llegaste a los 75.000 XP."
+      },
+      "profeta": {
+        "title": "Profeta",
+        "description": "Conquistaste 150.000 XP."
+      },
+      "preparado": {
+        "title": "Preparado",
+        "description": "Compraste tu primer Escudo."
+      },
+      "tanque": {
+        "title": "Tanque",
+        "description": "Tienes 3 Escudos activos."
+      },
+      "intocavel": {
+        "title": "Intocable",
+        "description": "Tienes 5 Escudos (¡máximo!)."
+      },
+      "energizado": {
+        "title": "Energizado",
+        "description": "Activaste tu primer Boost de XP."
+      },
+      "sobrecarga": {
+        "title": "Sobrecarga",
+        "description": "Usaste 5 Boosts de XP."
+      },
+      "alta-tensao": {
+        "title": "Alta Tensión",
+        "description": "Usaste 10 Boosts de XP."
+      },
+      "fresquinho": {
+        "title": "Fresco",
+        "description": "Compraste tu primer Congelador de Racha."
+      },
+      "congelado": {
+        "title": "Congelado",
+        "description": "Tienes 3 Congeladores activos."
+      },
+      "era-do-gelo": {
+        "title": "Edad de Hielo",
+        "description": "Tienes 5 Congeladores activos."
+      },
+      "vivo": {
+        "title": "Vivo",
+        "description": "Tienes al menos 1 corazón."
+      },
+      "saudavel": {
+        "title": "Saludable",
+        "description": "Tienes 3 o más corazones."
+      },
+      "perfeito": {
+        "title": "Perfecto",
+        "description": "Tienes todos los corazones llenos."
+      },
+      "nivel-1": {
+        "title": "Nivel 1",
+        "description": "¡Comenzaste tu aventura!"
+      },
+      "nivel-5": {
+        "title": "Nivel 5",
+        "description": "Ya eres un veterano."
+      },
+      "nivel-10": {
+        "title": "Nivel 10",
+        "description": "Doble dígito. ¡Impresionante!"
+      },
+      "nivel-20": {
+        "title": "Nivel 20",
+        "description": "Estás creciendo rápido."
+      },
+      "nivel-30": {
+        "title": "Nivel 30",
+        "description": "A mitad de camino hacia la cima."
+      },
+      "nivel-40": {
+        "title": "Nivel 40",
+        "description": "Casi allí. ¡No pares!"
+      },
+      "nivel-50": {
+        "title": "Nivel 50",
+        "description": "Punto medio conquistado."
+      },
+      "nivel-60": {
+        "title": "Nivel 60",
+        "description": "Entraste a la élite."
+      },
+      "nivel-70": {
+        "title": "Nivel 70",
+        "description": "Solo los mejores llegan aquí."
+      },
+      "nivel-80": {
+        "title": "Nivel 80",
+        "description": "Legendario está cerca."
+      },
+      "nivel-90": {
+        "title": "Nivel 90",
+        "description": "¡A un paso de la cima!"
+      },
+      "nivel-100": {
+        "title": "Nivel 100",
+        "description": "¡Máximo absoluto alcanzado!"
+      },
+      "via-lactea": {
+        "title": "Vía Láctea",
+        "description": "2 millones de XP. ¡Estás en el espacio!"
+      },
+      "buraco-negro": {
+        "title": "Agujero Negro",
+        "description": "3 millones de XP. Nada escapa."
+      },
+      "multiverso": {
+        "title": "Multiverso",
+        "description": "4 millones de XP. Existencias paralelas."
+      },
+      "numero-da-besta": {
+        "title": "Número de la Bestia",
+        "description": "666 días de racha. Escalofriante."
+      },
+      "sorte-grande": {
+        "title": "Gran Suerte",
+        "description": "777 días de racha. ¡Jackpot!"
+      },
+      "ano-novo": {
+        "title": "Año Nuevo",
+        "description": "Practicó el 1 de enero."
+      },
+      "futurista": {
+        "title": "Futurista",
+        "description": "Practicó el 1 de enero de 2025."
+      },
+      "over-9000": {
+        "title": "Over 9000!",
+        "description": "Más de 9.000 XP. ¡IT'S OVER 9000!"
+      },
+      "fim-de-semana": {
+        "title": "Fin de Semana",
+        "description": "Practicó sábado y domingo."
+      },
+      "mao-cheia": {
+        "title": "Mano Llena",
+        "description": "5 días de racha."
+      },
+      "duas-maos": {
+        "title": "Dos Manos",
+        "description": "10 días de racha."
+      },
+      "tres-semanas": {
+        "title": "Tres Semanas",
+        "description": "21 días de racha."
+      },
+      "quaresma": {
+        "title": "Cuaresma",
+        "description": "40 días de racha."
+      },
+      "rico": {
+        "title": "Rico",
+        "description": "Acumuló 1.000 monedas."
+      },
+      "milionario": {
+        "title": "Millonario",
+        "description": "Acumuló 10.000 monedas."
+      },
+      "passo-1": {
+        "title": "Primer Paso",
+        "description": "Completó la primera lección."
+      },
+      "passo-2": {
+        "title": "Segundo Paso",
+        "description": "Completó 5 lecciones."
+      },
+      "passo-3": {
+        "title": "Tercer Paso",
+        "description": "Completó 10 lecciones."
+      },
+      "passo-4": {
+        "title": "Cuarto Paso",
+        "description": "Completó 25 lecciones."
+      },
+      "maratona": {
+        "title": "Maratón",
+        "description": "Completó 50 lecciones."
+      },
+      "monte-everest": {
+        "title": "Monte Everest",
+        "description": "Completó 100 lecciones."
+      },
+      "profundezas": {
+        "title": "Las Profundidades",
+        "description": "Explorador nato de lo desconocido."
+      },
+      "agua": {
+        "title": "Agua",
+        "description": "Fluido y adaptable como el océano."
+      },
+      "terra": {
+        "title": "Tierra",
+        "description": "Firme, resiliente y constante."
+      },
+      "ar": {
+        "title": "Aire",
+        "description": "Libre, ligero y siempre en movimiento."
+      },
+      "fogo": {
+        "title": "Fuego",
+        "description": "Intenso, apasionado y lleno de energía."
+      },
+      "eter": {
+        "title": "Éter",
+        "description": "Místico, trascendental y puro."
+      }
+    }
   },
   "providers": {
     "message_detected_log": "[GlobalPresence] ¡Mensaje detectado en segundo plano! Actualizando la barra lateral...",
@@ -2182,7 +2537,45 @@
       "confirm": "Sign Out",
       "cancel": "Cancel",
       "trigger_label": "Sign Out"
-    }
+    },
+    "subscription": {
+      "back": "← Volver a ajustes",
+      "title": "Suscripción",
+      "admin_title": "Admin PRO — Siempre Activo",
+      "admin_description": "Como administrador, tienes acceso PRO vitalicio sin costo.",
+      "pro_plan": "Faro PRO",
+      "free_plan": "Plan Gratuito",
+      "pro_description": "Tienes acceso a todas las funciones PRO.",
+      "free_description": "Haz upgrade para corazones ilimitados, práctica con IA y más.",
+      "status_admin": "VITALICIO",
+      "status_active": "ACTIVO",
+      "status_inactive": "INACTIVO",
+      "status_past_due": "PAGO PENDIENTE",
+      "status_canceling": "CANCELANDO",
+      "status_unknown": "Desconocido",
+      "benefit_hearts": "Corazones Ilimitados",
+      "benefit_adfree": "Sin Anuncios",
+      "benefit_ai": "Práctica con IA",
+      "all_benefits_active": "Todos los beneficios PRO están activos",
+      "details_title": "Detalles de la Suscripción",
+      "status": "Estado",
+      "next_billing": "Próximo cobro",
+      "access_until": "Acceso hasta",
+      "payment_method": "Método de pago",
+      "upgrade_title": "Hazte PRO 🚀",
+      "upgrade_description": "Desbloquea corazones ilimitados, práctica con IA y una experiencia sin anuncios.",
+      "upgrade_button": "SUSCRIBIRSE AHORA",
+      "manage_title": "Gestionar Suscripción",
+      "manage_description": "Cambia tu plan, actualiza método de pago o consulta facturas.",
+      "manage_description_canceled": "Tu suscripción se cancelará. Puedes reactivarla aquí.",
+      "manage_button": "ABRIR PORTAL STRIPE",
+      "admin_no_action": "Las suscripciones de admin se gestionan automáticamente.",
+      "loading": "PROCESANDO...",
+      "error": "Ocurrió un error al procesar tu solicitud."
+    },
+    "help_center_title": "Centro de Ayuda y Soporte",
+    "help_center_desc": "Envía solicitudes de soporte, reporta problemas o realiza preguntas a nuestro equipo.",
+    "open_ticket": "Abrir Soporte"
   },
   "settings_components": {
     "pin_min_length_error": "El PIN debe tener al menos 4 caracteres.",

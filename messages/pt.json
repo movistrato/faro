@@ -1631,13 +1631,22 @@
         "title": "Aprendiz",
         "description": "Chegou aos 2.500 XP."
       },
-      "erudito": { "title": "Erudito", "description": "Alcançou 5.000 XP." },
-      "mestre": { "title": "Mestre", "description": "Conquistou 10.000 XP." },
+      "erudito": {
+        "title": "Erudito",
+        "description": "Alcançou 5.000 XP."
+      },
+      "mestre": {
+        "title": "Mestre",
+        "description": "Conquistou 10.000 XP."
+      },
       "grao-mestre": {
         "title": "Grão-Mestre",
         "description": "Alcançou 25.000 XP."
       },
-      "sabio": { "title": "Sábio", "description": "Conquistou 50.000 XP." },
+      "sabio": {
+        "title": "Sábio",
+        "description": "Conquistou 50.000 XP."
+      },
       "iluminado": {
         "title": "Iluminado",
         "description": "Atingiu 100.000 XP."
@@ -1646,7 +1655,10 @@
         "title": "Lendário",
         "description": "Alcançou 250.000 XP."
       },
-      "mitico": { "title": "Mítico", "description": "Conquistou 500.000 XP." },
+      "mitico": {
+        "title": "Mítico",
+        "description": "Conquistou 500.000 XP."
+      },
       "divino": {
         "title": "Divino",
         "description": "1 milhão de XP. Inacreditável."
@@ -1663,13 +1675,22 @@
         "title": "Aquecimento",
         "description": "3 dias de ofensiva."
       },
-      "faisca": { "title": "Faísca", "description": "7 dias de ofensiva." },
-      "chama": { "title": "Chama", "description": "14 dias de ofensiva." },
+      "faisca": {
+        "title": "Faísca",
+        "description": "7 dias de ofensiva."
+      },
+      "chama": {
+        "title": "Chama",
+        "description": "14 dias de ofensiva."
+      },
       "incendio": {
         "title": "Incêndio",
         "description": "30 dias de ofensiva."
       },
-      "inferno": { "title": "Inferno", "description": "60 dias de ofensiva." },
+      "inferno": {
+        "title": "Inferno",
+        "description": "60 dias de ofensiva."
+      },
       "centenario": {
         "title": "Centenário",
         "description": "100 dias de ofensiva."
@@ -1698,18 +1719,30 @@
         "title": "Milénio",
         "description": "1.000 dias de ofensiva."
       },
-      "eterno": { "title": "Eterno", "description": "2.000 dias de ofensiva." },
+      "eterno": {
+        "title": "Eterno",
+        "description": "2.000 dias de ofensiva."
+      },
       "alfabetizado": {
         "title": "Alfabetizado",
         "description": "Ganhou os primeiros 50 XP."
       },
-      "tagarela": { "title": "Tagarela", "description": "Acumulou 250 XP." },
+      "tagarela": {
+        "title": "Tagarela",
+        "description": "Acumulou 250 XP."
+      },
       "poliglota-jr": {
         "title": "Políglota Jr.",
         "description": "Chegou aos 750 XP."
       },
-      "tradutor": { "title": "Tradutor", "description": "Alcançou 1.500 XP." },
-      "poeta": { "title": "Poeta", "description": "Conquistou 3.000 XP." },
+      "tradutor": {
+        "title": "Tradutor",
+        "description": "Alcançou 1.500 XP."
+      },
+      "poeta": {
+        "title": "Poeta",
+        "description": "Conquistou 3.000 XP."
+      },
       "novelista": {
         "title": "Novelista",
         "description": "Chegou aos 7.500 XP."
@@ -1722,7 +1755,10 @@
         "title": "Bibliotecário",
         "description": "Alcançou 35.000 XP."
       },
-      "oraculo": { "title": "Oráculo", "description": "Chegou aos 75.000 XP." },
+      "oraculo": {
+        "title": "Oráculo",
+        "description": "Chegou aos 75.000 XP."
+      },
       "profeta": {
         "title": "Profeta",
         "description": "Conquistou 150.000 XP."
@@ -1731,7 +1767,10 @@
         "title": "Preparado",
         "description": "Comprou o primeiro Escudo."
       },
-      "tanque": { "title": "Tanque", "description": "Tem 3 Escudos ativos." },
+      "tanque": {
+        "title": "Tanque",
+        "description": "Tem 3 Escudos ativos."
+      },
       "intocavel": {
         "title": "Intocável",
         "description": "Tem 5 Escudos (máximo!)."
@@ -1760,7 +1799,10 @@
         "title": "Era do Gelo",
         "description": "Tem 5 Freezes ativos."
       },
-      "vivo": { "title": "Vivo", "description": "Tem pelo menos 1 coração." },
+      "vivo": {
+        "title": "Vivo",
+        "description": "Tem pelo menos 1 coração."
+      },
       "saudavel": {
         "title": "Saudável",
         "description": "Tem 3 ou mais corações."
@@ -1773,7 +1815,10 @@
         "title": "Nível 1",
         "description": "Começaste a tua aventura!"
       },
-      "nivel-5": { "title": "Nível 5", "description": "Já és um veterano." },
+      "nivel-5": {
+        "title": "Nível 5",
+        "description": "Já és um veterano."
+      },
       "nivel-10": {
         "title": "Nível 10",
         "description": "Dois dígitos. Impressionante!"
@@ -1794,7 +1839,10 @@
         "title": "Nível 50",
         "description": "O meio-campo foi conquistado."
       },
-      "nivel-60": { "title": "Nível 60", "description": "Entraste na elite." },
+      "nivel-60": {
+        "title": "Nível 60",
+        "description": "Entraste na elite."
+      },
       "nivel-70": {
         "title": "Nível 70",
         "description": "Apenas os melhores chegam aqui."
@@ -1803,7 +1851,10 @@
         "title": "Nível 80",
         "description": "Lendário está perto."
       },
-      "nivel-90": { "title": "Nível 90", "description": "Um passo do topo!" },
+      "nivel-90": {
+        "title": "Nível 90",
+        "description": "Um passo do topo!"
+      },
       "nivel-100": {
         "title": "Nível 100",
         "description": "Máximo absoluto atingido!"
@@ -1860,7 +1911,10 @@
         "title": "Quaresma",
         "description": "40 dias de ofensiva."
       },
-      "rico": { "title": "Rico", "description": "Acumulou 1.000 moedas." },
+      "rico": {
+        "title": "Rico",
+        "description": "Acumulou 1.000 moedas."
+      },
       "milionario": {
         "title": "Milionário",
         "description": "Acumulou 10.000 moedas."
@@ -2494,7 +2548,45 @@
       "confirm": "Terminar Sessão",
       "cancel": "Cancelar",
       "trigger_label": "Terminar Sessão"
-    }
+    },
+    "subscription": {
+      "back": "← Voltar às definições",
+      "title": "Subscrição",
+      "admin_title": "Admin PRO — Sempre Ativo",
+      "admin_description": "Como administrador, tens acesso PRO vitalício sem custos.",
+      "pro_plan": "Faro PRO",
+      "free_plan": "Plano Gratuito",
+      "pro_description": "Tens acesso a todas as funcionalidades PRO.",
+      "free_description": "Faz upgrade para corações ilimitados, prática com IA e muito mais.",
+      "status_admin": "VITALÍCIO",
+      "status_active": "ATIVO",
+      "status_inactive": "INATIVO",
+      "status_past_due": "PAGAMENTO PENDENTE",
+      "status_canceling": "A CANCELAR",
+      "status_unknown": "Desconhecido",
+      "benefit_hearts": "Corações Ilimitados",
+      "benefit_adfree": "Sem Anúncios",
+      "benefit_ai": "Prática com IA",
+      "all_benefits_active": "Todos os benefícios PRO estão ativos",
+      "details_title": "Detalhes da Subscrição",
+      "status": "Estado",
+      "next_billing": "Próxima cobrança",
+      "access_until": "Acesso até",
+      "payment_method": "Método de pagamento",
+      "upgrade_title": "Torna-te PRO 🚀",
+      "upgrade_description": "Desbloqueia corações ilimitados, prática com IA e uma experiência sem anúncios.",
+      "upgrade_button": "SUBSCREVER AGORA",
+      "manage_title": "Gerir Subscrição",
+      "manage_description": "Altera o teu plano, atualiza o método de pagamento ou vê faturas.",
+      "manage_description_canceled": "A tua subscrição vai cancelar. Podes reativá-la aqui.",
+      "manage_button": "ABRIR PORTAL STRIPE",
+      "admin_no_action": "Subscrições de admin são geridas automaticamente.",
+      "loading": "A PROCESSAR...",
+      "error": "Ocorreu um erro ao processar o teu pedido."
+    },
+    "help_center_title": "Central de Ajuda e Suporte",
+    "help_center_desc": "Envia pedidos de suporte, reporta problemas ou tira dúvidas com a nossa equipa.",
+    "open_ticket": "Abrir Suporte"
   },
   "settings_components": {
     "pin_min_length_error": "O PIN deve ter pelo menos 4 caracteres.",

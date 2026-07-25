@@ -2,16 +2,14 @@
 
 import { useTranslations } from "next-intl";
 
-import { useTransition } from "react";
-import { createStripeUrl } from "@/actions/user-subscription";
-import { toast } from "sonner";
+import Link from "next/link";
 import {
   Crown,
   Settings,
-  Loader2,
   Infinity,
   Zap,
   Sparkles,
+  ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -22,25 +20,6 @@ type Props = {
 
 export const SubscriptionCard = ({ isPro }: Props) => {
   const t = useTranslations("settings");
-  const [isPending, startTransition] = useTransition();
-
-  const onClick = () => {
-    startTransition(() => {
-      createStripeUrl()
-        .then((response) => {
-          if ("data" in response && response.data) {
-            window.location.href = response.data;
-          } else if (
-            "success" in response &&
-            !response.success &&
-            "message" in response
-          ) {
-            toast.error(response.message);
-          }
-        })
-        .catch(() => toast.error(t("error_processing")));
-    });
-  };
 
   return (
     <div>
@@ -76,21 +55,18 @@ export const SubscriptionCard = ({ isPro }: Props) => {
             </ul>
           </div>
 
-          <Button
-            onClick={onClick}
-            disabled={isPending}
-            variant="super"
-            className={cn(
-              "group shrink-0 rounded-2xl px-6 py-4 font-black uppercase tracking-widest",
-            )}
-          >
-            {isPending ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : (
+          <Link href="/settings/subscription">
+            <Button
+              variant="super"
+              className={cn(
+                "group shrink-0 rounded-2xl px-6 py-4 font-black uppercase tracking-widest",
+              )}
+            >
               <Settings className="h-5 w-5 transition-transform group-hover:rotate-45" />
-            )}
-            {isPending ? t("loading") : t("manage_subscription")}
-          </Button>
+              {t("manage_subscription")}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
         </div>
       ) : (
         // FREE CARD
@@ -118,19 +94,16 @@ export const SubscriptionCard = ({ isPro }: Props) => {
             </ul>
           </div>
 
-          <Button
-            onClick={onClick}
-            disabled={isPending}
-            variant="super"
-            className="group shrink-0 rounded-2xl px-6 py-4 font-black uppercase tracking-widest"
-          >
-            {isPending ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : (
+          <Link href="/settings/subscription">
+            <Button
+              variant="super"
+              className="group shrink-0 rounded-2xl px-6 py-4 font-black uppercase tracking-widest"
+            >
               <Crown className="h-5 w-5 transition-transform group-hover:scale-110" />
-            )}
-            {isPending ? t("loading") : t("upgrade")}
-          </Button>
+              {t("upgrade")}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
         </div>
       )}
     </div>
