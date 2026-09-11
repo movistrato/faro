@@ -63,7 +63,7 @@
     "@privacyresearch/libsignal-protocol-typescript": "^0.0.16",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-slot": "^1.2.4",
-    "@sentry/nextjs": "^10.45.0",
+    "@sentry/nextjs": "^10.74.0",
     "@supabase/supabase-js": "^2.99.3",
     "@swc/core": "^1.15.43",
     "@tauri-apps/api": "^2.10.1",
@@ -80,7 +80,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
-    "dompurify": "^3.4.5",
+    "dompurify": "^3.4.13",
     "dotenv": "^17.4.2",
     "driver.js": "^1.6.0",
     "drizzle-orm": "^0.45.1",
@@ -92,7 +92,7 @@
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.562.0",
     "matter-js": "^0.20.0",
-    "next": "14.2.35",
+    "next": "16.3.4",
     "next-intl": "^4.13.0",
     "next-themes": "^0.4.6",
     "null": "^2.0.0",
@@ -140,7 +140,7 @@
     "tailwindcss": "^3.4.1",
     "tsx": "^4.21.0",
     "typescript": "^5",
-    "vite": "^6.4.3",
-    "vitest": "^4.1.6"
+    "vite": "^8.3.0",
+    "vitest": "^5.0.0"
   }
 }
