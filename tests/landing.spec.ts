@@ -13,17 +13,31 @@ test.describe('Sanity & Authentication Boundaries', () => {
   });
 
   test('Deve navegar para o onboarding ao clicar em Começar', async ({ page }) => {
+    // Dismiss the intro overlay so it doesn't intercept pointer events
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'myduolingo-preferences',
+        JSON.stringify({
+          state: { hasSeenIntroOverlay: true },
+          version: 0,
+        })
+      );
+    });
+
     await page.goto('/');
 
-    // Intro overlay (z-[9999]) blocks clicks on first visit. Use force to bypass it.
-    const comecarBtn = page.getByRole('link', { name: /Comece agora/i }).or(page.getByRole('button', { name: /Comece agora/i }));
-    await expect(comecarBtn.first()).toBeVisible({ timeout: 8000 });
+    // In case the overlay is still animating or visible, dismiss via Skip
+    const skipBtn = page.getByRole('button', { name: /Saltar|Skip/i });
+    if (await skipBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
+      await skipBtn.click();
+    }
 
-    // Force click bypasses the intro overlay's pointer-events interception
-    await comecarBtn.first().click({ force: true });
+    const comecarBtn = page.getByRole('link', { name: /Comece agora|Start now/i });
+    await expect(comecarBtn.first()).toBeVisible({ timeout: 8000 });
+    await comecarBtn.first().click();
 
     // Should navigate to onboarding (public route)
-    await expect(page).toHaveURL(/\/onboarding/);
+    await expect(page).toHaveURL(/\/onboarding/, { timeout: 10000 });
   });
 
 });

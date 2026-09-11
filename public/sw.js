@@ -125,9 +125,11 @@ async function cacheFirst(request, cacheName) {
   if (cached) return cached;
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.status === 200) {
       const cache = await caches.open(cacheName);
-      cache.put(request, response.clone());
+      try {
+        await cache.put(request, response.clone());
+      } catch {}
     }
     return response;
   } catch {
@@ -138,9 +140,11 @@ async function cacheFirst(request, cacheName) {
 async function networkFirst(request, cacheName) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    if (response.status === 200) {
       const cache = await caches.open(cacheName);
-      cache.put(request, response.clone());
+      try {
+        await cache.put(request, response.clone());
+      } catch {}
     }
     return response;
   } catch {
@@ -157,8 +161,12 @@ async function staleWhileRevalidate(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   const fetchPromise = fetch(request)
-    .then((response) => {
-      if (response.ok) cache.put(request, response.clone());
+    .then(async (response) => {
+      if (response.status === 200) {
+        try {
+          await cache.put(request, response.clone());
+        } catch {}
+      }
       return response;
     })
     .catch(() => cached);
