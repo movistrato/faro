@@ -37,9 +37,14 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto py-10 px-4 flex flex-col gap-8 pb-24">
-      <h1 className="text-3xl md:text-4xl font-black text-stone-800 dark:text-slate-100 tracking-tight animate-in fade-in duration-500">
-        {t("title")}
-      </h1>
+      <div>
+        <h1 className="text-3xl md:text-4xl font-black text-stone-800 dark:text-slate-100 tracking-tight animate-in fade-in duration-500">
+          {t("title")}
+        </h1>
+        <p className="text-sm font-bold text-slate-500 dark:text-slate-400 mt-1">
+          {t("description")}
+        </p>
+      </div>
 
       <Suspense fallback={<SettingsSkeleton />}>
         <SettingsData />

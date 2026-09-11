@@ -16,7 +16,7 @@ type Props = {
 export const EmptyState = ({
   title,
   description,
-  imageSrc = "/duo_crying.png",
+  imageSrc = "/mascot.svg",
   actionText,
   onAction,
 }: Props) => {

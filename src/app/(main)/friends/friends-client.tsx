@@ -19,6 +19,9 @@ import {
   Camera,
   BadgeCheck,
   X,
+  Users,
+  Activity,
+  UserPlus,
 } from "lucide-react";
 import { UserSearch } from "@/components/shared/user-search";
 import { FollowButton } from "@/components/shared/follow-button";
@@ -79,8 +82,8 @@ export const FriendsClient = ({
 }: Props) => {
   const t = useTranslations("friends");
   const [activeTab, setActiveTab] = useState<
-    "activities" | "friends" | "search"
-  >(query ? "search" : "activities");
+    "friends" | "activities" | "search"
+  >(query ? "search" : "friends");
   const [friendCode, setFriendCode] = useState("");
   const [isSubmittingCode, setIsSubmittingCode] = useState(false);
   const [openScannerId, setOpenScannerId] = useState<number | null>(null); // To manage high-five loading state
@@ -259,13 +262,13 @@ export const FriendsClient = ({
   ) => (
     <div
       key={user.userId}
-      className="bg-white dark:bg-slate-900 border-2 border-stone-200 dark:border-slate-800 border-b-6 rounded-2xl p-3 sm:p-4 flex items-center justify-between mb-4 hover:-translate-y-1 transition-transform"
+      className="bg-white dark:bg-slate-900 border-2 border-b-[5px] border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between mb-3.5 transition-all shadow-2xs hover:shadow-xs"
     >
       <Link
         href={`/profile/${user.userId}`}
-        className="flex-1 flex items-center gap-3 sm:gap-4 min-w-0 hover:opacity-80 transition pr-2 sm:pr-4"
+        className="flex-1 flex items-center gap-3.5 sm:gap-4 min-w-0 hover:opacity-90 transition pr-2 sm:pr-4 group"
       >
-        <div className="relative h-12 w-12 sm:h-16 sm:w-16 rounded-full border-4 border-amber-400 shrink-0 bg-stone-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden shadow-sm">
+        <div className="relative h-12 w-12 sm:h-14 sm:w-14 rounded-2xl border-2 border-amber-400 shrink-0 bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden shadow-2xs">
           {user.userImageSrc ? (
             <Image
               src={user.userImageSrc}
@@ -274,29 +277,29 @@ export const FriendsClient = ({
               className="object-cover"
             />
           ) : (
-            <span className="text-2xl sm:text-3xl font-black text-stone-300">
-              {user.userName[0]?.toUpperCase() || "👤"}
+            <span className="text-lg sm:text-xl font-black text-slate-400">
+              {user.userName[0]?.toUpperCase() || "A"}
             </span>
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-black text-stone-700 dark:text-slate-200 text-[1rem] sm:text-[1.1rem] line-clamp-2 leading-tight">
+          <p className="font-black text-slate-800 dark:text-slate-100 text-base sm:text-lg line-clamp-1 leading-snug group-hover:text-[#1cb0f6] transition-colors">
             {user.userName}
           </p>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mt-0.5 sm:mt-1">
-            <p className="font-bold text-stone-400 dark:text-slate-500 dark:text-slate-400 text-xs sm:text-sm truncate">
+          <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+            <p className="font-bold text-slate-400 dark:text-slate-500 text-xs truncate">
               @{user.userName.toLowerCase().replace(/\s/g, "")}
             </p>
             {amFollowingVal && isFollowerVal ? (
-              <span className="text-[10px] font-black bg-emerald-100 text-emerald-600 px-2 py-0.5 rounded-full w-fit">
+              <span className="text-[10px] font-black bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">
                 {t("status_friends")}
               </span>
             ) : isFollowerVal ? (
-              <span className="text-[10px] font-black bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full w-fit">
+              <span className="text-[10px] font-black bg-sky-100 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 px-2 py-0.5 rounded-full border border-sky-200 dark:border-sky-800">
                 {t("status_follows_you")}
               </span>
             ) : amFollowingVal ? (
-              <span className="text-[10px] font-black bg-stone-100 dark:bg-slate-800 text-stone-500 dark:text-slate-400 px-2 py-0.5 rounded-full w-fit">
+              <span className="text-[10px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">
                 {t("status_following")}
               </span>
             ) : null}
@@ -368,44 +371,113 @@ export const FriendsClient = ({
         )}
 
       {/* ── Header ── */}
-      <div className="flex items-center gap-4 mb-8">
-        <h1 className="text-4xl font-extrabold text-stone-800 dark:text-slate-100">
-          {t("title")}
-        </h1>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-sm border-2 border-b-4 border-blue-700 shrink-0">
+            <Users className="w-6 h-6" strokeWidth={2.5} />
+          </div>
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">
+              {t("title")}
+            </h1>
+            <p className="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400">
+              Acompanha as conquistas dos teus amigos e partilha momentos de
+              estudo
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-b-4 border-slate-200 dark:border-slate-700 text-xs font-black uppercase text-slate-600 dark:text-slate-300">
+            <Users className="w-3.5 h-3.5 text-sky-500" />
+            <span>{allFriends.length} Amigos</span>
+          </div>
+        </div>
       </div>
 
-      {/* ── Tactile Tab Switcher (Segmented Control) ── */}
-      <div className="bg-stone-200 dark:bg-slate-700 p-1.5 rounded-2xl flex items-center max-w-3xl w-full mx-auto mb-10 overflow-x-auto no-scrollbar shadow-inner">
+      {/* ── Tactile Tab Switcher (Segmented Control: Friends first, then Activities, then Add) ── */}
+      <div className="bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl flex items-center max-w-3xl w-full mx-auto mb-8 border border-slate-200/80 dark:border-slate-700/80 shadow-inner">
         {[
-          { id: "activities", label: t("tabs.activities") },
-          { id: "friends", label: t("tabs.friends") },
-          { id: "search", label: t("tabs.add") },
-        ].map((tab) => (
-          <Button
-            key={tab.id}
-            variant="ghost"
-            onClick={() =>
-              setActiveTab(tab.id as "activities" | "friends" | "search")
-            }
-            className={cn(
-              "flex-1 py-2 px-4 whitespace-nowrap rounded-xl",
-              activeTab === tab.id
-                ? "bg-white dark:bg-slate-900 shadow-[0_2px_10px_rgba(0,0,0,0.1)] font-black text-[#1CB0F6]"
-                : "font-bold text-stone-500 dark:text-slate-400 hover:text-stone-700 dark:text-slate-200",
-            )}
-          >
-            {tab.label}
-          </Button>
-        ))}
+          {
+            id: "friends",
+            label: t("tabs.friends"),
+            icon: Users,
+            count: allFriends.length,
+          },
+          {
+            id: "activities",
+            label: t("tabs.activities"),
+            icon: Activity,
+            count: localActivities.length,
+          },
+          { id: "search", label: t("tabs.add"), icon: UserPlus },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() =>
+                setActiveTab(tab.id as "friends" | "activities" | "search")
+              }
+              className={cn(
+                "flex-1 flex items-center justify-center gap-2 py-2.5 px-3 sm:px-4 rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-150 border-2 border-b-4",
+                isActive
+                  ? "bg-white dark:bg-slate-900 text-[#1cb0f6] border-slate-200 dark:border-slate-700 shadow-sm translate-y-0.5 border-b-2"
+                  : "bg-transparent text-slate-500 dark:text-slate-400 border-transparent hover:text-slate-700 dark:hover:text-slate-200",
+              )}
+            >
+              <Icon className="w-4 h-4 shrink-0" strokeWidth={2.5} />
+              <span>{tab.label}</span>
+              {typeof tab.count === "number" && tab.count > 0 && (
+                <span
+                  className={cn(
+                    "ml-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-black",
+                    isActive
+                      ? "bg-sky-100 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400"
+                      : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400",
+                  )}
+                >
+                  {tab.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
 
-      {/* ── Activities Tab ── */}
+      {/* ── Friends Tab (Active First) ── */}
+      {activeTab === "friends" && (
+        <div className="max-w-2xl mx-auto">
+          {allFriends.length === 0 ? (
+            <EmptyState
+              title={t("empty_friends.title")}
+              description={t("empty_friends.desc")}
+              imageSrc="/mascot.svg"
+              actionText={t("empty_friends.action")}
+              onAction={() => setActiveTab("search")}
+            />
+          ) : (
+            allFriends.map((user) =>
+              renderUser(
+                user,
+                amIFollowing(user.userId),
+                followerSet.has(user.userId),
+              ),
+            )
+          )}
+        </div>
+      )}
+
+      {/* ── Activities Tab (Second) ── */}
       {activeTab === "activities" && (
         <div className="space-y-4 max-w-3xl mx-auto">
           {localActivities.length === 0 ? (
             <EmptyState
               title={t("empty_activities.title")}
               description={t("empty_activities.desc")}
+              imageSrc="/mascot.svg"
               actionText={t("empty_activities.action")}
               onAction={() => setActiveTab("search")}
             />
@@ -481,28 +553,6 @@ export const FriendsClient = ({
               {t("recent_activities")}
             </p>
           </div>
-        </div>
-      )}
-
-      {/* ── Friends Tab (Combined) ── */}
-      {activeTab === "friends" && (
-        <div className="max-w-2xl mx-auto">
-          {allFriends.length === 0 ? (
-            <EmptyState
-              title={t("empty_friends.title")}
-              description={t("empty_friends.desc")}
-              actionText={t("empty_friends.action")}
-              onAction={() => setActiveTab("search")}
-            />
-          ) : (
-            allFriends.map((user) =>
-              renderUser(
-                user,
-                amIFollowing(user.userId),
-                followerSet.has(user.userId),
-              ),
-            )
-          )}
         </div>
       )}
 

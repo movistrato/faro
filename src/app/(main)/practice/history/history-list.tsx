@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
 import {
   MessageSquare,
   Mic,
@@ -13,142 +12,197 @@ import {
   Sparkles,
   Bot,
   ChevronRight,
+  CheckCircle2,
+  TrendingUp,
+  Award,
 } from "lucide-react";
 
-type Session = {
+interface CorrectionItem {
+  original: string;
+  correction: string;
+  explication?: string;
+}
+
+interface FeedbackData {
+  feedback?: string;
+  corrections?: CorrectionItem[];
+  pronunciationTips?: string;
+  strengths?: string[];
+  suggestions?: string[];
+}
+
+export type PracticeSession = {
   id: number;
   type: "writing" | "speaking" | "reading" | "listening";
   prompt: string;
   userInput: string | null;
-  feedback: unknown; // JSON string or object
+  feedback: unknown;
   score: number | null;
   createdAt: Date | null;
 };
 
-export const HistoryList = ({ history }: { history: Session[] }) => {
-  const t = useTranslations("practice");
-  const [filter, setFilter] = useState<
-    "all" | "writing" | "speaking" | "reading" | "listening"
-  >("all");
+type FilterType = "all" | "writing" | "speaking" | "reading" | "listening";
 
-  // Filter
+const parseFeedbackData = (raw: unknown): FeedbackData => {
+  if (!raw) return {};
+  if (typeof raw === "object") return raw as FeedbackData;
+  if (typeof raw === "string") {
+    try {
+      return JSON.parse(raw) as FeedbackData;
+    } catch {
+      return { feedback: raw };
+    }
+  }
+  return {};
+};
+
+export const HistoryList = ({ history }: { history: PracticeSession[] }) => {
+  const t = useTranslations("practice");
+  const [filter, setFilter] = useState<FilterType>("all");
+
   const filteredHistory = history.filter((session) => {
     if (filter === "all") return true;
     return session.type === filter;
   });
 
-  // Group by Date
-  const groupedHistory: { [date: string]: Session[] } = {};
+  // Group sessions by localized date
+  const groupedHistory: Record<string, PracticeSession[]> = {};
 
   filteredHistory.forEach((session) => {
-    const date = session.createdAt
+    const dateStr = session.createdAt
       ? new Date(session.createdAt).toLocaleDateString("pt-PT", {
           day: "2-digit",
           month: "long",
           year: "numeric",
         })
-      : t("unknown_date");
-    if (!groupedHistory[date]) {
-      groupedHistory[date] = [];
+      : "Data Recente";
+
+    if (!groupedHistory[dateStr]) {
+      groupedHistory[dateStr] = [];
     }
-    groupedHistory[date].push(session);
+    groupedHistory[dateStr].push(session);
   });
 
+  const getFilterCount = (type: FilterType) => {
+    if (type === "all") return history.length;
+    return history.filter((s) => s.type === type).length;
+  };
+
+  const filterOptions: Array<{
+    id: FilterType;
+    label: string;
+    icon: typeof MessageSquare | null;
+    activeClass: string;
+    badgeClass: string;
+  }> = [
+    {
+      id: "all",
+      label: "Todos",
+      icon: null,
+      activeClass:
+        "bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-950 dark:border-white shadow-slate-900/20",
+      badgeClass: "bg-white/20 dark:bg-slate-900/20 text-current",
+    },
+    {
+      id: "writing",
+      label: "Escrita",
+      icon: MessageSquare,
+      activeClass: "bg-sky-500 text-white border-sky-600 shadow-sky-500/25",
+      badgeClass: "bg-white/25 text-white",
+    },
+    {
+      id: "speaking",
+      label: "Fala",
+      icon: Mic,
+      activeClass: "bg-rose-500 text-white border-rose-600 shadow-rose-500/25",
+      badgeClass: "bg-white/25 text-white",
+    },
+    {
+      id: "reading",
+      label: "Leitura",
+      icon: BookOpen,
+      activeClass:
+        "bg-emerald-500 text-white border-emerald-600 shadow-emerald-500/25",
+      badgeClass: "bg-white/25 text-white",
+    },
+    {
+      id: "listening",
+      label: "Audição",
+      icon: Headphones,
+      activeClass:
+        "bg-purple-500 text-white border-purple-600 shadow-purple-500/25",
+      badgeClass: "bg-white/25 text-white",
+    },
+  ];
+
   return (
-    <div className="space-y-8 pb-10">
-      {/* ── Juicy Filters ── */}
-      <div className="flex flex-wrap items-center gap-3 pb-4">
-        <Button variant="ghost"
-          onClick={() => setFilter("all")}
-          className={cn(
-            "px-5 py-3 rounded-2xl font-black uppercase tracking-widest text-[11px] sm:text-xs transition-all border-2 border-b-4",
-            filter === "all"
-              ? "bg-slate-700 text-white border-slate-800 translate-y-0.5 border-b-2"
-              : "bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:bg-slate-950 hover:-translate-y-0.5",
-          )}
-        >
-          {t("filter_all")}
-        </Button>
-        <Button variant="ghost"
-          onClick={() => setFilter("writing")}
-          className={cn(
-            "flex items-center gap-2 px-5 py-3 rounded-2xl font-black uppercase tracking-widest text-[11px] sm:text-xs transition-all border-2 border-b-4",
-            filter === "writing"
-              ? "bg-sky-500 text-white border-sky-600 translate-y-0.5 border-b-2"
-              : "bg-white dark:bg-slate-900 text-sky-500 border-sky-200 hover:bg-sky-50 hover:-translate-y-0.5",
-          )}
-        >
-          <MessageSquare className="h-4 w-4" strokeWidth={2.5} />
-          {t("filter_writing")}
-        </Button>
-        <Button variant="ghost"
-          onClick={() => setFilter("speaking")}
-          className={cn(
-            "flex items-center gap-2 px-5 py-3 rounded-2xl font-black uppercase tracking-widest text-[11px] sm:text-xs transition-all border-2 border-b-4",
-            filter === "speaking"
-              ? "bg-rose-500 text-white border-rose-600 translate-y-0.5 border-b-2"
-              : "bg-white dark:bg-slate-900 text-rose-500 border-rose-200 hover:bg-rose-50 hover:-translate-y-0.5",
-          )}
-        >
-          <Mic className="h-4 w-4" strokeWidth={2.5} />
-          {t("filter_speaking")}
-        </Button>
-        <Button variant="ghost"
-          onClick={() => setFilter("reading")}
-          className={cn(
-            "flex items-center gap-2 px-5 py-3 rounded-2xl font-black uppercase tracking-widest text-[11px] sm:text-xs transition-all border-2 border-b-4",
-            filter === "reading"
-              ? "bg-emerald-500 text-white border-emerald-600 translate-y-0.5 border-b-2"
-              : "bg-white dark:bg-slate-900 text-emerald-500 border-emerald-200 hover:bg-emerald-50 hover:-translate-y-0.5",
-          )}
-        >
-          <BookOpen className="h-4 w-4" strokeWidth={2.5} />
-          {t("filter_reading")}
-        </Button>
-        <Button variant="ghost"
-          onClick={() => setFilter("listening")}
-          className={cn(
-            "flex items-center gap-2 px-5 py-3 rounded-2xl font-black uppercase tracking-widest text-[11px] sm:text-xs transition-all border-2 border-b-4",
-            filter === "listening"
-              ? "bg-indigo-500 text-white border-indigo-600 translate-y-0.5 border-b-2"
-              : "bg-white dark:bg-slate-900 text-indigo-500 border-indigo-200 hover:bg-indigo-50 hover:-translate-y-0.5",
-          )}
-        >
-          <Headphones className="h-4 w-4" strokeWidth={2.5} />
-          {t("filter_listening")}
-        </Button>
+    <div className="space-y-8 pb-12">
+      {/* ── Filter Pills Bar ── */}
+      <div className="flex flex-wrap items-center gap-2.5 py-2 overflow-x-auto no-scrollbar">
+        {filterOptions.map((opt) => {
+          const Icon = opt.icon;
+          const isActive = filter === opt.id;
+          const count = getFilterCount(opt.id);
+
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setFilter(opt.id)}
+              className={cn(
+                "inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-black uppercase tracking-wider text-xs transition-all duration-150 border-2 border-b-4 active:border-b-2 active:translate-y-0.5",
+                isActive
+                  ? opt.activeClass
+                  : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/60",
+              )}
+            >
+              {Icon && <Icon className="w-4 h-4 shrink-0" strokeWidth={2.5} />}
+              <span>{opt.label}</span>
+              <span
+                className={cn(
+                  "ml-0.5 px-2 py-0.5 rounded-full text-[10px] font-black",
+                  isActive
+                    ? opt.badgeClass
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400",
+                )}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* ── List ── */}
+      {/* ── Sessions Grouped by Date ── */}
       {Object.keys(groupedHistory).length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <div className="w-24 h-24 bg-stone-200/50 rounded-[2.5rem] flex items-center justify-center mb-6">
-            <Sparkles className="w-10 h-10 text-stone-400 dark:text-slate-500 dark:text-slate-400" />
+        <div className="flex flex-col items-center justify-center py-16 text-center bg-white dark:bg-slate-900/60 rounded-3xl border-2 border-dashed border-slate-200 dark:border-slate-800 p-8">
+          <div className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-4 text-slate-400">
+            <Sparkles className="w-8 h-8" />
           </div>
-          <p className="text-xl font-bold text-stone-400 dark:text-slate-500 dark:text-slate-400">
-            {t("no_sessions")}
+          <h3 className="text-base font-black uppercase text-slate-700 dark:text-slate-200 tracking-tight">
+            Nenhuma sessão encontrada
+          </h3>
+          <p className="text-xs font-bold text-slate-400 dark:text-slate-500 mt-1 max-w-xs">
+            Ainda não realizaste práticas com este filtro específico.
           </p>
         </div>
       ) : (
         Object.entries(groupedHistory).map(([date, sessions]) => (
-          <div
-            key={date}
-            className="animate-in fade-in slide-in-from-bottom-4 duration-500"
-          >
-            <div className="flex items-center gap-3 mb-6 ml-2">
-              <div className="w-10 h-10 bg-stone-200 dark:bg-slate-700 rounded-xl flex items-center justify-center border-b-4 border-stone-300 dark:border-slate-700 shrink-0">
+          <div key={date} className="space-y-4">
+            <div className="flex items-center gap-3 ml-1">
+              <div className="w-8 h-8 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center border-b-2 border-slate-300 dark:border-slate-700 shrink-0">
                 <Calendar
-                  className="h-5 w-5 text-stone-500 dark:text-slate-400"
+                  className="h-4 w-4 text-slate-500 dark:text-slate-400"
                   strokeWidth={2.5}
                 />
               </div>
-              <h2 className="text-lg font-black uppercase text-stone-500 dark:text-slate-400 tracking-wider">
+              <h2 className="text-xs font-black uppercase text-slate-500 dark:text-slate-400 tracking-wider">
                 {date}
               </h2>
-              <div className="h-1 flex-1 bg-stone-200 dark:bg-slate-700 rounded-full ml-4 hidden sm:block"></div>
+              <div className="h-0.5 flex-1 bg-slate-200 dark:bg-slate-800 rounded-full ml-2 hidden sm:block" />
             </div>
 
-            <div className="grid gap-6">
+            <div className="grid gap-5">
               {sessions.map((session) => (
                 <HistoryCard key={session.id} session={session} />
               ))}
@@ -160,163 +214,196 @@ export const HistoryList = ({ history }: { history: Session[] }) => {
   );
 };
 
-const HistoryCard = ({ session }: { session: Session }) => {
-  const t = useTranslations("practice");
-  const feedbackData: any =
-    typeof session.feedback === "string"
-      ? JSON.parse(session.feedback as string)
-      : session.feedback;
+const HistoryCard = ({ session }: { session: PracticeSession }) => {
+  const feedbackData = parseFeedbackData(session.feedback);
+
+  const getThemeConfig = () => {
+    switch (session.type) {
+      case "writing":
+        return {
+          label: "Prática de Escrita",
+          icon: MessageSquare,
+          badgeBg: "bg-sky-500",
+          borderB: "border-sky-600",
+          badgeLight:
+            "bg-sky-100 dark:bg-sky-950/50 text-sky-600 dark:text-sky-300 border-sky-200 dark:border-sky-800",
+        };
+      case "speaking":
+        return {
+          label: "Prática de Fala",
+          icon: Mic,
+          badgeBg: "bg-rose-500",
+          borderB: "border-rose-600",
+          badgeLight:
+            "bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border-rose-200 dark:border-rose-800",
+        };
+      case "reading":
+        return {
+          label: "Prática de Leitura",
+          icon: BookOpen,
+          badgeBg: "bg-emerald-500",
+          borderB: "border-emerald-600",
+          badgeLight:
+            "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+        };
+      case "listening":
+        return {
+          label: "Prática de Audição",
+          icon: Headphones,
+          badgeBg: "bg-purple-500",
+          borderB: "border-purple-600",
+          badgeLight:
+            "bg-purple-100 dark:bg-purple-950/50 text-purple-600 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+        };
+    }
+  };
+
+  const theme = getThemeConfig();
+  const Icon = theme.icon;
+
+  const getScoreBadge = (score: number | null) => {
+    if (score === null) return null;
+
+    const isHigh = score >= 80;
+    const isMedium = score >= 60;
+
+    return (
+      <div
+        className={cn(
+          "flex items-center gap-2 px-3.5 py-1.5 rounded-2xl border-2 border-b-4 shrink-0 shadow-sm transition-transform group-hover:scale-105",
+          isHigh
+            ? "bg-emerald-500 border-emerald-600 text-white"
+            : isMedium
+              ? "bg-amber-500 border-amber-600 text-white"
+              : "bg-rose-500 border-rose-600 text-white",
+        )}
+      >
+        <Award className="w-4 h-4 shrink-0" />
+        <div className="flex flex-col leading-none">
+          <span className="text-[9px] uppercase font-black opacity-90 tracking-wider">
+            Precisão
+          </span>
+          <span className="text-base font-black tracking-tight mt-0.5">
+            {score}%
+          </span>
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <div className="group relative rounded-[2rem] border-2 border-stone-200 dark:border-slate-800 border-b-8 bg-white dark:bg-slate-900 p-6 sm:p-8 hover:-translate-y-1 hover:border-b-[10px] hover:mb-[-2px] hover:border-stone-300 dark:border-slate-700 transition-all shadow-sm">
-      {/* ── Header ── */}
-      <div className="flex items-start justify-between mb-8">
-        <div className="flex items-center gap-4">
+    <article className="group relative rounded-3xl border-2 border-b-[6px] border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 bg-white dark:bg-slate-900 p-5 sm:p-7 transition-all duration-200 shadow-sm hover:shadow-md">
+      {/* ── Top Header ── */}
+      <div className="flex items-start justify-between gap-4 mb-6">
+        <div className="flex items-center gap-3.5">
           <div
             className={cn(
-              "p-4 rounded-2xl border-2 border-b-4 flex items-center justify-center shrink-0",
-              session.type === "writing"
-                ? "bg-sky-100 text-sky-500 border-sky-200"
-                : session.type === "speaking"
-                  ? "bg-rose-100 text-rose-500 border-rose-200"
-                  : session.type === "reading"
-                    ? "bg-emerald-100 text-emerald-500 border-emerald-200"
-                    : "bg-indigo-100 text-indigo-500 border-indigo-200",
+              "w-12 h-12 rounded-2xl flex items-center justify-center text-white border-2 border-b-4 shrink-0 shadow-sm",
+              theme.badgeBg,
+              theme.borderB,
             )}
           >
-            {session.type === "writing" && (
-              <MessageSquare className="h-7 w-7" strokeWidth={2.5} />
-            )}
-            {session.type === "speaking" && (
-              <Mic className="h-7 w-7" strokeWidth={2.5} />
-            )}
-            {session.type === "reading" && (
-              <BookOpen className="h-7 w-7" strokeWidth={2.5} />
-            )}
-            {session.type === "listening" && (
-              <Headphones className="h-7 w-7" strokeWidth={2.5} />
-            )}
+            <Icon className="w-6 h-6" strokeWidth={2.5} />
           </div>
           <div>
-            <h3 className="font-black text-xl text-stone-700 dark:text-slate-200 capitalize tracking-tight">
-              {session.type === "writing"
-                ? t("practice_writing")
-                : session.type === "speaking"
-                  ? t("practice_speaking")
-                  : session.type === "reading"
-                    ? t("practice_reading")
-                    : t("practice_listening")}
-            </h3>
-            <p className="text-stone-500 dark:text-slate-400 font-bold mt-1 line-clamp-1 sm:line-clamp-none">
-              <span className="opacity-70 font-medium">
-                {t("label_theme")}:
-              </span>{" "}
-              {session.prompt}
-            </p>
-          </div>
-        </div>
-
-        {/* Floating Score Badge */}
-        {session.score !== null && (
-          <div
-            className={cn(
-              "flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 shrink-0 shadow-lg rotate-12 transition-transform group-hover:scale-110 group-hover:rotate-[15deg]",
-              session.score >= 80
-                ? "border-green-400 bg-green-100 text-green-600"
-                : session.score >= 50
-                  ? "border-amber-400 bg-amber-100 text-amber-600"
-                  : "border-red-400 bg-red-100 text-red-600",
-            )}
-          >
-            <span className="text-xl sm:text-2xl font-black tracking-tighter -mb-1">
-              {session.score}
-            </span>
-            <span className="text-[9px] sm:text-[10px] uppercase font-black opacity-80 tracking-widest">
-              {t("label_score")}
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-6 pl-4 sm:pl-8 border-l-4 border-stone-100">
-        {/* ── User Input (Chat Bubble) ── */}
-        <div className="flex items-end gap-3 relative">
-          <div className="flex-1 bg-stone-100 dark:bg-slate-800 rounded-2xl rounded-bl-sm p-4 sm:p-5 relative">
-            <p className="text-stone-700 dark:text-slate-200 font-medium leading-relaxed">
-              {session.userInput}
-            </p>
-          </div>
-          <div className="w-10 h-10 rounded-full bg-stone-200 dark:bg-slate-700 border-2 border-white shrink-0 shadow-sm overflow-hidden flex items-center justify-center">
-            <span className="font-bold text-stone-400 dark:text-slate-500 dark:text-slate-400 text-xs">
-              {t("label_you")}
-            </span>
-          </div>
-        </div>
-
-        {/* ── AI Feedback (Chat Bubble) ── */}
-        <div className="flex items-start gap-3 relative mt-2">
-          <div className="w-12 h-12 rounded-xl bg-indigo-100 border-2 border-indigo-200 shrink-0 shadow-sm flex items-center justify-center relative z-10 -ml-10">
-            <Bot className="w-6 h-6 text-indigo-500" strokeWidth={2.5} />
-          </div>
-
-          <div className="flex-1 bg-indigo-50/50 rounded-2xl rounded-tl-sm p-4 sm:p-5 border-2 border-indigo-100/50">
-            <div className="flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
-              <span className="font-black text-indigo-600 uppercase text-xs tracking-widest">
-                {t("label_ai_feedback")}
+            <div className="flex items-center gap-2">
+              <span
+                className={cn(
+                  "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider border",
+                  theme.badgeLight,
+                )}
+              >
+                {theme.label}
               </span>
             </div>
-            <p className="text-stone-600 dark:text-slate-300 font-medium leading-relaxed">
-              {feedbackData.feedback}
-            </p>
+            <h3 className="font-bold text-sm sm:text-base text-slate-800 dark:text-slate-100 mt-1 line-clamp-2">
+              {session.prompt}
+            </h3>
+          </div>
+        </div>
 
-            {/* Key Corrections/Tips Showcase */}
+        {getScoreBadge(session.score)}
+      </div>
+
+      {/* ── Content Exchange (User Input + AI Feedback) ── */}
+      <div className="space-y-4 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+        {/* User Response */}
+        {session.userInput && (
+          <div className="flex items-start gap-3 mt-3">
+            <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center shrink-0 mt-0.5 text-slate-500 dark:text-slate-400 font-black text-[11px] uppercase">
+              Tu
+            </div>
+            <div className="flex-1 bg-slate-50 dark:bg-slate-800/60 rounded-2xl rounded-tl-sm p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-700/80">
+              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+                {session.userInput}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* AI Feedback Bubble */}
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shrink-0 mt-0.5 text-white shadow-sm border-2 border-indigo-400">
+            <Bot className="w-4 h-4" />
+          </div>
+
+          <div className="flex-1 bg-gradient-to-br from-indigo-50/70 via-purple-50/40 to-sky-50/30 dark:from-indigo-950/30 dark:via-purple-950/20 dark:to-slate-900 rounded-2xl rounded-tl-sm p-4 sm:p-5 border-2 border-indigo-100 dark:border-indigo-900/50">
+            <div className="flex items-center gap-2 mb-2.5">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-wider">
+                <Sparkles className="w-3 h-3" /> Faro Max AI
+              </span>
+            </div>
+
+            {feedbackData.feedback ? (
+              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+                {feedbackData.feedback}
+              </p>
+            ) : (
+              <p className="text-xs text-slate-500 dark:text-slate-400 italic">
+                Sessão concluída com sucesso.
+              </p>
+            )}
+
+            {/* Writing Corrections */}
             {session.type === "writing" &&
               feedbackData.corrections &&
               feedbackData.corrections.length > 0 && (
-                <div className="mt-5 space-y-3">
-                  <span className="font-black text-stone-500 dark:text-slate-400 uppercase text-[10px] tracking-widest block">
-                    {t("label_suggested_corrections")}
+                <div className="mt-4 pt-3 border-t border-indigo-100 dark:border-indigo-900/40 space-y-2.5">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-indigo-700 dark:text-indigo-300 block">
+                    Correções Sugeridas
                   </span>
-                  <div className="flex flex-col gap-2">
-                    {feedbackData.corrections.map(
-                      (
-                        c: { original: string; correction: string },
-                        i: number,
-                      ) => (
-                        <div
-                          key={i}
-                          className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 p-3 bg-white dark:bg-slate-900 rounded-xl border-2 border-stone-100"
-                        >
-                          <div className="flex items-center gap-2 flex-1 line-through decoration-rose-400 decoration-2 text-stone-400 dark:text-slate-500 dark:text-slate-400 font-medium">
-                            <div className="w-2 h-2 rounded-full bg-rose-400 shrink-0"></div>
-                            {c.original}
-                          </div>
-                          <ChevronRight
-                            className="w-4 h-4 text-stone-300 hidden sm:block shrink-0"
-                            strokeWidth={3}
-                          />
-                          <div className="flex items-center gap-2 flex-1 text-emerald-600 font-bold bg-emerald-50/50 p-2 rounded-lg">
-                            <div className="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></div>
-                            {c.correction}
-                          </div>
+                  <div className="grid gap-2">
+                    {feedbackData.corrections.map((corr, idx) => (
+                      <div
+                        key={idx}
+                        className="flex flex-col sm:flex-row sm:items-center gap-2 p-3 bg-white dark:bg-slate-900 rounded-xl border border-indigo-100 dark:border-indigo-950 shadow-2xs"
+                      >
+                        <div className="flex items-center gap-2 flex-1 text-xs text-rose-600 dark:text-rose-400 font-medium line-through">
+                          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
+                          {corr.original}
                         </div>
-                      ),
-                    )}
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-300 hidden sm:block shrink-0" />
+                        <div className="flex items-center gap-2 flex-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1.5 rounded-lg">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                          {corr.correction}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
 
+            {/* Speaking Pronunciation Tip */}
             {session.type === "speaking" && feedbackData.pronunciationTips && (
-              <div className="mt-5 bg-white dark:bg-slate-900 p-4 rounded-xl border-2 border-indigo-100/50 flex gap-4 items-start">
-                <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center shrink-0">
-                  <Mic className="w-4 h-4 text-indigo-500" />
+              <div className="mt-4 pt-3 border-t border-indigo-100 dark:border-indigo-900/40 flex items-start gap-3 bg-white/80 dark:bg-slate-900/80 p-3.5 rounded-xl border border-indigo-100 dark:border-indigo-950">
+                <div className="w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                  <Mic className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <span className="font-black text-indigo-600 uppercase text-[10px] tracking-widest block mb-1">
-                    {t("label_pronunciation_tip")}
+                  <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-300 block mb-0.5">
+                    Dica de Pronúncia
                   </span>
-                  <p className="text-stone-600 dark:text-slate-300 font-medium text-sm leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
                     {feedbackData.pronunciationTips}
                   </p>
                 </div>
@@ -325,6 +412,6 @@ const HistoryCard = ({ session }: { session: Session }) => {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 };

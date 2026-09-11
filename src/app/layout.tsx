@@ -5,7 +5,7 @@ import { Toaster } from "sonner";
 import { OneSignalProvider } from "@/components/shared/OneSignalProvider";
 import { LoadingScreen } from "@/components/ui/loading-screen";
 import { CustomToastProvider } from "@/components/ui/custom-toast";
-import { FloatingMarco } from "@/components/shared/floating-marco";
+import { FloatingFaroAI } from "@/components/faro-ai/floating-faro-ai";
 import { TTSUnlocker } from "@/components/shared/tts-unlocker";
 import { ReviewModal } from "@/components/modals/review-modal";
 import { GlobalPresenceProvider } from "@/components/providers/global-presence-provider";
@@ -43,7 +43,9 @@ export async function generateMetadata(): Promise<Metadata> {
       default: t("title"),
     },
     description: t("description"),
-    keywords: t("keywords").split(",").map((k: string) => k.trim()),
+    keywords: t("keywords")
+      .split(",")
+      .map((k: string) => k.trim()),
     authors: [{ name: "Faro" }],
     openGraph: {
       type: "website",
@@ -86,9 +88,18 @@ import { UISoundsProvider } from "@/components/providers/ui-sound-provider";
 export const dynamic = "force-dynamic";
 
 import { Analytics } from "@vercel/analytics/react";
-import { ptPT, enUS, esES, frFR, deDE, itIT, jaJP, ukUA, arSA } from "@clerk/localizations";
+import {
+  ptPT,
+  enUS,
+  esES,
+  frFR,
+  deDE,
+  itIT,
+  jaJP,
+  ukUA,
+  arSA,
+} from "@clerk/localizations";
 import { NextIntlClientProvider } from "next-intl";
-
 
 export default async function RootLayout({
   children,
@@ -164,7 +175,7 @@ export default async function RootLayout({
                       <OfflineBanner />
                       <PwaWrapper />
                       {children}
-                      <FloatingMarco />
+                      <FloatingFaroAI />
                     </GlobalPresenceProvider>
                   </ClerkLoaded>
                 </UISoundsProvider>
@@ -177,4 +188,3 @@ export default async function RootLayout({
     </ClerkProvider>
   );
 }
- 

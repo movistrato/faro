@@ -24,7 +24,7 @@ export const SubscriptionCard = ({ isPro }: Props) => {
   return (
     <div>
       <h3 className="text-xl font-black text-stone-800 dark:text-slate-100 mb-4">
-        {t("title")}
+        {t("subscription_title")}
       </h3>
 
       {isPro ? (
