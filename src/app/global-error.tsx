@@ -1,6 +1,5 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -71,8 +70,14 @@ export default function GlobalError({
   const [locale, setLocale] = useState("pt");
 
   useEffect(() => {
-    // Log the error to Sentry
-    Sentry.captureException(error);
+    // Log the error to Sentry in production
+    if (process.env.NODE_ENV === "production") {
+      import("@sentry/nextjs").then((Sentry) => {
+        Sentry.captureException(error);
+      });
+    } else {
+      console.error("[Dev Global Error]:", error);
+    }
 
     // Detect locale from cookie or browser
     const match = document.cookie.match(/(?:^|;) *NEXT_LOCALE=([^;]*)/);

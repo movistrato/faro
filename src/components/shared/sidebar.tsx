@@ -204,13 +204,6 @@ export const Sidebar = ({
           iconSrc={<BookOpen className="w-6 h-6 lg:w-7 lg:h-7 shrink-0" />}
         />
         <SidebarItem
-          label={t("feed")}
-          href="/feed"
-          isActive={pathname === "/feed"}
-          isCollapsed={isCollapsed}
-          iconSrc={<Compass className="w-6 h-6 lg:w-7 lg:h-7 shrink-0" />}
-        />
-        <SidebarItem
           id="tour-practice"
           label={t("practice_ai")}
           href="/practice"

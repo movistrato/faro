@@ -39,6 +39,7 @@ export default function ProfilePage() {
 
 async function ProfileData() {
   const t = await getTranslations("profile");
+  const tAchievements = await getTranslations("achievements");
   const user = await currentUser();
   const userProgress = await getUserProgress();
   const completedLessons = await getCompletedLessonsCount();
@@ -82,12 +83,14 @@ async function ProfileData() {
     },
   ];
 
-  const achievements = getAchievements(t).map((achievement: Achievement) => ({
-    title: achievement.title,
-    description: achievement.description,
-    icon: achievement.icon,
-    unlocked: achievement.condition(userProgress),
-  }));
+  const achievements = getAchievements(tAchievements).map(
+    (achievement: Achievement) => ({
+      title: achievement.title,
+      description: achievement.description,
+      icon: achievement.icon,
+      unlocked: achievement.condition(userProgress),
+    }),
+  );
 
   return (
     <>

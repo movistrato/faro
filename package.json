@@ -18,6 +18,8 @@
   },
   "scripts": {
     "dev": "next dev",
+    "dev:turbo": "next dev --turbo",
+    "clean": "node -e \"const fs = require('fs'); if (fs.existsSync('.next')) fs.rmSync('.next', { recursive: true, force: true }); console.log('Cleaned .next');\"",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

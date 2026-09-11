@@ -12,7 +12,7 @@ type CallRoomClientProps = {
 };
 
 export function CallRoomClient({ activeLanguage }: CallRoomClientProps) {
-  const t = useTranslations("Onboarding");
+  const t = useTranslations("conversation");
   const router = useRouter();
   const {
     isRecording,

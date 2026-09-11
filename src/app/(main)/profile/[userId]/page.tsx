@@ -26,6 +26,7 @@ interface Props {
 
 export default async function PublicProfilePage({ params }: Props) {
   const t = await getTranslations("profile");
+  const tAchievements = await getTranslations("achievements");
   const userProgress = await getUserProgressById(params.userId);
   const completedLessons = await getCompletedLessonsCount(params.userId);
   const isFollowing = await isFollowingUser(params.userId);
@@ -71,12 +72,14 @@ export default async function PublicProfilePage({ params }: Props) {
     },
   ];
 
-  const achievements = getAchievements(t).map((achievement: Achievement) => ({
-    title: achievement.title,
-    description: achievement.description,
-    icon: achievement.icon,
-    unlocked: achievement.condition(userProgress),
-  }));
+  const achievements = getAchievements(tAchievements).map(
+    (achievement: Achievement) => ({
+      title: achievement.title,
+      description: achievement.description,
+      icon: achievement.icon,
+      unlocked: achievement.condition(userProgress),
+    }),
+  );
 
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 pb-32 font-sans">
@@ -104,7 +107,10 @@ export default async function PublicProfilePage({ params }: Props) {
                   href={`/messages?userId=${params.userId}`}
                   className="w-full block h-full"
                 >
-                  <Button variant="outline" className="w-full h-full flex items-center justify-center gap-2 rounded-[1.2rem] sm:rounded-[1.5rem] px-4 sm:px-6 text-[#1CB0F6] text-[12px] sm:text-sm shadow-sm">
+                  <Button
+                    variant="outline"
+                    className="w-full h-full flex items-center justify-center gap-2 rounded-[1.2rem] sm:rounded-[1.5rem] px-4 sm:px-6 text-[#1CB0F6] text-[12px] sm:text-sm shadow-sm"
+                  >
                     <MessageSquareText className="h-5 w-5 sm:h-6 sm:w-6" />
                     <span>{t("message_button")}</span>
                   </Button>

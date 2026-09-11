@@ -16,22 +16,22 @@ interface FlashcardProps {
 }
 
 const useStrengthLabels = () => {
-  const t = useTranslations("flashcard.strengths");
+  const tStrengths = useTranslations("ui.flashcard.strengths");
   return {
     1: {
-      label: t("seed"),
+      label: tStrengths("seed"),
       color: "text-amber-600 bg-amber-50 border-amber-200",
     },
     2: {
-      label: t("sprout"),
+      label: tStrengths("sprout"),
       color: "text-lime-600 bg-lime-50 border-lime-200",
     },
     3: {
-      label: t("tree"),
+      label: tStrengths("tree"),
       color: "text-emerald-600 bg-emerald-50 border-emerald-200",
     },
     4: {
-      label: t("master"),
+      label: tStrengths("master"),
       color: "text-indigo-600 bg-indigo-50 border-indigo-200",
     },
   };
@@ -45,7 +45,7 @@ export const Flashcard = ({
   language,
   strength,
 }: FlashcardProps) => {
-  const t = useTranslations("ui");
+  const t = useTranslations("ui.flashcard");
   const [isFlipped, setIsFlipped] = useState(false);
 
   const clozedSentence = contextSentence

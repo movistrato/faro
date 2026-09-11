@@ -38,7 +38,7 @@ export default function PracticePage() {
 
 async function PracticeData() {
   const { getTranslations } = await import("next-intl/server");
-  const t = await getTranslations("practice_page");
+  const t = await getTranslations("practice");
   const userProgress = await getUserProgress();
   const hasFullHearts = userProgress?.hearts === 5;
   const isPro = await checkSubscription();

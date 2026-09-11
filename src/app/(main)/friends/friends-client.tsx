@@ -78,9 +78,9 @@ export const FriendsClient = ({
   feedActivities,
 }: Props) => {
   const t = useTranslations("friends");
-  const [activeTab, setActiveTab] = useState<"feed" | "friends" | "search">(
-    query ? "search" : "feed",
-  );
+  const [activeTab, setActiveTab] = useState<
+    "activities" | "friends" | "search"
+  >(query ? "search" : "activities");
   const [friendCode, setFriendCode] = useState("");
   const [isSubmittingCode, setIsSubmittingCode] = useState(false);
   const [openScannerId, setOpenScannerId] = useState<number | null>(null); // To manage high-five loading state
@@ -377,7 +377,7 @@ export const FriendsClient = ({
       {/* ── Tactile Tab Switcher (Segmented Control) ── */}
       <div className="bg-stone-200 dark:bg-slate-700 p-1.5 rounded-2xl flex items-center max-w-3xl w-full mx-auto mb-10 overflow-x-auto no-scrollbar shadow-inner">
         {[
-          { id: "feed", label: t("tabs.feed") },
+          { id: "activities", label: t("tabs.activities") },
           { id: "friends", label: t("tabs.friends") },
           { id: "search", label: t("tabs.add") },
         ].map((tab) => (
@@ -385,7 +385,7 @@ export const FriendsClient = ({
             key={tab.id}
             variant="ghost"
             onClick={() =>
-              setActiveTab(tab.id as "feed" | "friends" | "search")
+              setActiveTab(tab.id as "activities" | "friends" | "search")
             }
             className={cn(
               "flex-1 py-2 px-4 whitespace-nowrap rounded-xl",
@@ -399,14 +399,14 @@ export const FriendsClient = ({
         ))}
       </div>
 
-      {/* ── Feed Tab (Activity) ── */}
-      {activeTab === "feed" && (
+      {/* ── Activities Tab ── */}
+      {activeTab === "activities" && (
         <div className="space-y-4 max-w-3xl mx-auto">
           {localActivities.length === 0 ? (
             <EmptyState
-              title={t("empty_feed.title")}
-              description={t("empty_feed.desc")}
-              actionText={t("empty_feed.action")}
+              title={t("empty_activities.title")}
+              description={t("empty_activities.desc")}
+              actionText={t("empty_activities.action")}
               onAction={() => setActiveTab("search")}
             />
           ) : (
