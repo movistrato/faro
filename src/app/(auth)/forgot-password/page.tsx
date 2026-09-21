@@ -151,7 +151,7 @@ export default function ForgotPasswordPage() {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 120, damping: 20 }}
-        className="w-full bg-white dark:bg-[#18272e] rounded-3xl p-6 sm:p-10 shadow-sm border-2 border-slate-200 dark:border-slate-800 relative z-10"
+        className="w-full bg-white dark:bg-slate-850 rounded-3xl p-6 sm:p-10 shadow-sm border-2 border-slate-200 dark:border-slate-700 relative z-10"
       >
         {/* Back Button */}
         <Button
@@ -161,7 +161,7 @@ export default function ForgotPasswordPage() {
             setError("");
           }}
           variant="ghost"
-          className="absolute top-6 left-6 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl z-20 group h-auto"
+          className="absolute top-6 left-6 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white dark:hover:bg-slate-800 rounded-xl z-20 group h-auto"
         >
           <ArrowLeft
             size={22}
@@ -190,7 +190,7 @@ export default function ForgotPasswordPage() {
                   <h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                     {t("forgot_pwd_title")}
                   </h1>
-                  <p className="text-slate-400 font-bold text-sm">
+                  <p className="text-slate-400 dark:text-slate-400 font-bold text-sm">
                     {t("forgot_pwd_email_desc")}
                   </p>
                 </motion.div>
@@ -203,7 +203,7 @@ export default function ForgotPasswordPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold"
                     />
                   </motion.div>
 
@@ -284,7 +284,7 @@ export default function ForgotPasswordPage() {
                       }
                       required
                       maxLength={6}
-                      className="w-full h-18 text-center text-4xl tracking-[0.4em] font-black bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] outline-none transition-all text-slate-800 dark:text-white"
+                      className="w-full h-18 text-center text-4xl tracking-[0.4em] font-black bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 rounded-2xl focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] outline-none transition-all text-slate-800 dark:text-white"
                     />
                   </motion.div>
 
@@ -383,13 +383,13 @@ export default function ForgotPasswordPage() {
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         autoFocus
-                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold pr-14"
+                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold pr-14"
                       />
                       <Button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         variant="ghost"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 h-auto rounded-xl"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 h-auto rounded-xl"
                       >
                         {showPassword ? (
                           <EyeOff size={20} />
@@ -405,7 +405,7 @@ export default function ForgotPasswordPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
-                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold"
                     />
                   </motion.div>
 

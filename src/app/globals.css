@@ -95,14 +95,15 @@ label {
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Duolingo Feather Dark Mode Palette */
+    --background: 198 31% 10.8%; /* #131f24 canvas */
+    --foreground: 0 0% 100%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 199 31% 13.7%; /* #18272e elevated card surface */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 199 31% 13.7%;
+    --popover-foreground: 0 0% 100%;
 
     --primary: 115 83% 40%;
     --primary-foreground: 0 0% 100%;
@@ -110,17 +111,17 @@ label {
     --secondary: 199 89% 48%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 200 26% 16.9%; /* #202f36 secondary container */
+    --muted-foreground: 201 16% 65%; /* #8ea1ab readable high-contrast muted text */
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 200 26% 16.9%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 100% 64%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 199 27% 22.5%; /* #2a3f49 crisp defined border */
+    --input: 199 27% 22.5%;
     --ring: 115 83% 40%;
   }
 }

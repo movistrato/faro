@@ -41,6 +41,22 @@ const config: Config = {
           gold: "#f5b800",
           purple: "#8b5cf6",
         },
+        // Authentic Duolingo Dark Theme System (Feather palette)
+        // Systematically replaces cold #0f172a with Duolingo warm teal-charcoal (#131f24) and high-contrast readable text
+        slate: {
+          50: "#f8fafc",
+          100: "#f1f5f9",
+          200: "#e2e8f0",
+          300: "#cbd5e1",
+          400: "#a2b4bf", // High-contrast secondary text
+          500: "#8ea1ab", // Readable muted text (fixes unreadable dark:text-slate-500)
+          600: "#52656d", // Duolingo dark muted icons & subtle accents
+          700: "#37464f", // Duolingo dark borders & active states
+          800: "#202f36", // Duolingo elevated cards / secondary containers
+          850: "#18272e", // Duolingo primary card / surface
+          900: "#131f24", // Duolingo dark background canvas (replaces #0f172a)
+          950: "#0f171b", // Deepest contrast backdrop / modal wells
+        },
         // Shadcn theme
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

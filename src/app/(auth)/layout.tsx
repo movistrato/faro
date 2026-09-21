@@ -61,7 +61,7 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-screen flex-col bg-white dark:bg-[#131f24] text-slate-700 dark:text-slate-200 overflow-hidden font-nunito">
+    <div className="relative flex min-h-screen flex-col bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-100 overflow-hidden font-nunito transition-colors duration-300">
       <style>{`
         @keyframes floatBubble {
           0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
@@ -69,8 +69,8 @@ export default function AuthLayout({
         }
       `}</style>
 
-      {/* Atmospheric Neutral Dot Matrix Pattern - Clean with NO green leaks */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1.5px,transparent_1.5px)] dark:bg-[radial-gradient(#1e293b_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
+      {/* Atmospheric Neutral Dot Matrix Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1.5px,transparent_1.5px)] dark:bg-[radial-gradient(#202f36_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
 
       {/* Floating Language Translation Speech Bubbles (Desktop & Tablet) */}
       <div className="absolute inset-0 pointer-events-none hidden md:block overflow-hidden">
@@ -83,7 +83,7 @@ export default function AuthLayout({
               animationDelay: `${bubble.delay}s`,
             }}
           >
-            <div className="relative flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#18272e]/95 border-2 border-slate-200/90 dark:border-slate-800 shadow-[0_10px_25px_rgba(0,0,0,0.04)] dark:shadow-[0_10px_25px_rgba(0,0,0,0.35)] backdrop-blur-md">
+            <div className="relative flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-850 border-2 border-slate-200 dark:border-slate-700 shadow-sm dark:shadow-xl backdrop-blur-md">
               <span
                 className="text-xl shrink-0"
                 role="img"
@@ -92,22 +92,22 @@ export default function AuthLayout({
                 {bubble.flag}
               </span>
               <div className="flex flex-col">
-                <span className="text-xs font-black text-slate-800 dark:text-slate-100 tracking-tight leading-snug">
+                <span className="text-xs font-black text-slate-800 dark:text-white tracking-tight leading-snug">
                   {bubble.phrase}
                 </span>
-                <span className="text-[11px] font-bold text-slate-400 dark:text-slate-400 leading-none mt-0.5">
+                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 leading-none mt-0.5">
                   {bubble.translation}
                 </span>
               </div>
               {/* Authentic speech bubble tail */}
-              <div className="absolute -bottom-1.5 left-5 w-2.5 h-2.5 bg-white dark:bg-[#18272e] border-r-2 border-b-2 border-slate-200/90 dark:border-slate-800 rotate-45" />
+              <div className="absolute -bottom-1.5 left-5 w-2.5 h-2.5 bg-white dark:bg-slate-850 border-r-2 border-b-2 border-slate-200 dark:border-slate-700 rotate-45" />
             </div>
           </div>
         ))}
       </div>
 
       {/* Top Navbar */}
-      <header className="relative z-20 w-full flex items-center justify-between px-6 sm:px-12 py-4 border-b-2 border-slate-100 dark:border-slate-800/80 bg-white/80 dark:bg-[#131f24]/80 backdrop-blur-md">
+      <header className="relative z-20 w-full flex items-center justify-between px-6 sm:px-12 py-4 border-b-2 border-slate-100 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
         <Link
           href="/"
           className="flex items-center gap-2.5 group transition-transform active:scale-95"
@@ -127,7 +127,7 @@ export default function AuthLayout({
 
         <Link
           href="/"
-          className="p-2 rounded-2xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors"
+          className="p-2 rounded-2xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           aria-label="Voltar"
         >
           <X className="w-6 h-6" strokeWidth={3} />

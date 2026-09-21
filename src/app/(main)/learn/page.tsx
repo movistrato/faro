@@ -93,11 +93,14 @@ async function LearnData() {
     redirect("/courses");
   }
 
-  const units = await getUnits();
-  if (!units || units.length === 0) redirect("/courses");
+  const [units, courses, isPro, userCertificates] = await Promise.all([
+    getUnits(),
+    getCourses(),
+    checkSubscription(),
+    getUserCertificates(userProgress.userId),
+  ]);
 
-  const courses = await getCourses();
-  const isPro = await checkSubscription();
+  if (!units || units.length === 0) redirect("/courses");
 
   const activeCourse = courses.find(
     (c) => c.id === userProgress.activeCourseId,
@@ -143,7 +146,6 @@ async function LearnData() {
     order: u.order,
   }));
 
-  const userCertificates = await getUserCertificates(userProgress.userId);
   const hasClaimedCertificate = userCertificates.some(
     (c) => c.courseId === userProgress.activeCourseId,
   );

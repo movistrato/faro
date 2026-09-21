@@ -25,14 +25,17 @@ export const HeaderActions = () => {
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  
+
   const locale = useLocale();
   const router = useRouter();
 
   useEffect(() => {
     setMounted(true);
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
@@ -49,22 +52,29 @@ export const HeaderActions = () => {
       setIsOpen(false);
       return;
     }
-    document.cookie = `NEXT_LOCALE=${langCode}; path=/; max-age=31536000`;
+    document.cookie = `NEXT_LOCALE=${langCode}; path=/; max-age=31536000; SameSite=Lax`;
     setIsOpen(false);
-    router.refresh();
+    window.location.reload();
   };
 
-  if (!mounted) return <div className="flex items-center gap-2 h-11 w-24"></div>;
+  if (!mounted)
+    return <div className="flex items-center gap-2 h-11 w-24"></div>;
 
   return (
     <div className="flex items-center gap-3">
       {/* Theme Toggle */}
       <Button
         variant="outline"
+        size="icon"
         onClick={toggleTheme}
-        className="flex h-11 w-11 items-center justify-center rounded-xl"
+        className="h-11 w-11 rounded-xl"
+        aria-label="Alternar tema"
       >
-        {resolvedTheme === "dark" ? <Moon size={22} /> : <Sun size={22} />}
+        {resolvedTheme === "dark" ? (
+          <Moon size={22} className="shrink-0" />
+        ) : (
+          <Sun size={22} className="shrink-0" />
+        )}
       </Button>
 
       {/* Language Selector */}
@@ -74,7 +84,7 @@ export const HeaderActions = () => {
           onClick={() => setIsOpen(!isOpen)}
           className="flex h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold uppercase tracking-wide"
         >
-          <Languages size={20} />
+          <Languages size={20} className="shrink-0" />
           {locale}
         </Button>
 

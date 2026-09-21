@@ -245,7 +245,7 @@ export default function CustomSignIn() {
         variants={cardVariants}
         initial="hidden"
         animate={isShaking ? { x: [-10, 10, -10, 10, -5, 5, 0] } : "visible"}
-        className="w-full max-w-[420px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 sm:p-10 relative z-20 shadow-xl dark:shadow-2xl dark:shadow-black/50"
+        className="w-full max-w-[420px] bg-white dark:bg-slate-850 border-2 border-slate-200/80 dark:border-slate-700 rounded-3xl p-8 sm:p-10 relative z-20 shadow-xl dark:shadow-2xl"
       >
         <AnimatePresence mode="wait">
           {step === "login" ? (
@@ -265,7 +265,7 @@ export default function CustomSignIn() {
                 <h1 className="text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                   {t("sign_in_title")}
                 </h1>
-                <p className="text-slate-400 font-bold text-sm">
+                <p className="text-slate-400 dark:text-slate-400 font-bold text-sm">
                   {t("sign_in_subtitle")}
                 </p>
               </motion.div>
@@ -278,7 +278,7 @@ export default function CustomSignIn() {
                   onClick={handleGoogleSignIn}
                   disabled={isLoading}
                   variant="outline"
-                  className="w-full h-13 rounded-2xl gap-3 border-2 border-slate-200 dark:border-slate-700 border-b-4 hover:bg-slate-50 dark:hover:bg-slate-800/80"
+                  className="w-full h-13 rounded-2xl gap-3 border-2 border-slate-200 dark:border-slate-700 border-b-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white"
                 >
                   {isLoading ? (
                     <div className="w-5 h-5 border-2 border-slate-300 border-t-[#58cc02] rounded-full animate-spin" />
@@ -326,7 +326,7 @@ export default function CustomSignIn() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold"
                     />
                   </motion.div>
 
@@ -339,13 +339,13 @@ export default function CustomSignIn() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold pr-14"
+                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold pr-14"
                       />
                       <Button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         variant="ghost"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 h-auto rounded-xl"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 h-auto rounded-xl"
                       >
                         {showPassword ? (
                           <EyeOff size={20} />
@@ -464,7 +464,7 @@ export default function CustomSignIn() {
                     onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                     required
                     autoFocus
-                    className={`w-full h-20 text-center text-4xl tracking-[0.3em] font-black bg-slate-100 dark:bg-slate-900 border-2 rounded-2xl focus:bg-white dark:focus:bg-slate-800 focus:ring-0 outline-none transition-all text-slate-800 dark:text-white ${isEmailMfa ? "border-amber-200 focus:border-amber-400" : "border-slate-200 focus:border-[#1cb0f6]"}`}
+                    className={`w-full h-20 text-center text-4xl tracking-[0.3em] font-black bg-slate-100 dark:bg-slate-900 border-2 rounded-2xl focus:bg-white dark:focus:bg-slate-900 focus:ring-0 outline-none transition-all text-slate-800 dark:text-white ${isEmailMfa ? "border-amber-200 dark:border-amber-700 focus:border-amber-400" : "border-slate-200 dark:border-slate-700 focus:border-[#1cb0f6]"}`}
                   />
                 </motion.div>
 
@@ -476,7 +476,7 @@ export default function CustomSignIn() {
                       exit={{ opacity: 0, height: 0 }}
                     >
                       <p
-                        className={`text-sm font-black text-center p-4 rounded-2xl border-2 ${error.includes("enviado") || error.includes("sent") ? "text-green-500 bg-green-50 border-green-200" : "text-rose-500 bg-rose-50 border-rose-200"}`}
+                        className={`text-sm font-black text-center p-4 rounded-2xl border-2 ${error.includes("enviado") || error.includes("sent") ? "text-green-500 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800" : "text-rose-500 bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800"}`}
                       >
                         {error}
                       </p>
@@ -488,8 +488,8 @@ export default function CustomSignIn() {
                   <Button
                     type="submit"
                     disabled={isLoading || code.length < 6}
-                    variant={isEmailMfa ? "super" : "secondary"}
-                    className="w-full h-14 rounded-2xl"
+                    variant="default"
+                    className="w-full h-14 rounded-2xl text-sm font-black uppercase tracking-widest"
                   >
                     {isLoading ? (
                       <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
@@ -503,7 +503,7 @@ export default function CustomSignIn() {
                       type="button"
                       onClick={handleResendCode}
                       variant="ghost"
-                      className="w-full text-[#1cb0f6] hover:text-sky-400"
+                      className="w-full text-[#1cb0f6] hover:text-sky-400 font-bold"
                     >
                       {t("resend_code_prompt")}
                     </Button>
@@ -513,7 +513,7 @@ export default function CustomSignIn() {
                     type="button"
                     onClick={() => setStep("login")}
                     variant="ghost"
-                    className="w-full text-slate-400 hover:text-slate-600"
+                    className="w-full text-slate-400 hover:text-slate-600 dark:text-slate-400 dark:hover:text-white font-bold"
                   >
                     {t("forgot_pwd_back")}
                   </Button>

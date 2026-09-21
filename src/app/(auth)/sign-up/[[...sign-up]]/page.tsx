@@ -252,15 +252,12 @@ export default function CustomSignUp() {
 
   return (
     <div className="w-full max-w-[420px] relative select-none">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#1cb0f6_1.5px,transparent_1.5px)] [background-size:32px_32px] opacity-[0.15] dark:opacity-[0.05] pointer-events-none z-0"></div>
-
       {/* Main Form Container */}
       <motion.div
         variants={cardVariants}
         initial="hidden"
         animate={isShaking ? { x: [-10, 10, -10, 10, -5, 5, 0] } : "visible"}
-        className="w-full max-w-[420px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 sm:p-10 relative z-20 shadow-xl dark:shadow-2xl dark:shadow-black/50"
+        className="w-full max-w-[420px] bg-white dark:bg-slate-850 border-2 border-slate-200/80 dark:border-slate-700 rounded-3xl p-8 sm:p-10 relative z-20 shadow-xl dark:shadow-2xl"
       >
         <AnimatePresence mode="wait">
           {step === "login" ? (
@@ -280,7 +277,7 @@ export default function CustomSignUp() {
                 <h1 className="text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                   {t("create_account_title")}
                 </h1>
-                <p className="text-slate-400 font-bold text-sm">
+                <p className="text-slate-400 dark:text-slate-400 font-bold text-sm">
                   {t("start_journey_today_subtitle")}
                 </p>
               </motion.div>
@@ -293,7 +290,7 @@ export default function CustomSignUp() {
                   onClick={handleGoogleSignUp}
                   disabled={isLoading}
                   variant="outline"
-                  className="w-full h-13 rounded-2xl gap-3 border-2 border-slate-200 dark:border-slate-700 border-b-4 hover:bg-slate-50 dark:hover:bg-slate-800/80"
+                  className="w-full h-13 rounded-2xl gap-3 border-2 border-slate-200 dark:border-slate-700 border-b-4 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-white"
                 >
                   {isLoading ? (
                     <div className="w-5 h-5 border-2 border-slate-300 border-t-[#58cc02] rounded-full animate-spin" />
@@ -341,7 +338,7 @@ export default function CustomSignUp() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold"
                     />
                   </motion.div>
 
@@ -354,13 +351,13 @@ export default function CustomSignUp() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold pr-14"
+                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-bold pr-14"
                       />
                       <Button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         variant="ghost"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 h-auto rounded-xl"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 h-auto rounded-xl"
                       >
                         {showPassword ? (
                           <EyeOff size={20} />

@@ -128,7 +128,7 @@ export default async function RootLayout({
         <body
           className={`${nunito.className} bg-slate-50 dark:bg-slate-950 transition-colors duration-300`}
         >
-          <NextIntlClientProvider messages={messages}>
+          <NextIntlClientProvider locale={locale} messages={messages}>
             <ThemeProvider
               attribute="class"
               defaultTheme="system"

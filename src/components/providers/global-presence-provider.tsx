@@ -47,6 +47,14 @@ export const GlobalPresenceProvider = ({
 
     let activeChannel: RealtimeChannel;
     let isStopped = false;
+    let refreshTimeout: NodeJS.Timeout | null = null;
+
+    const debouncedRefresh = () => {
+      if (refreshTimeout) clearTimeout(refreshTimeout);
+      refreshTimeout = setTimeout(() => {
+        if (!isStopped) router.refresh();
+      }, 1000);
+    };
 
     const connectAndSync = async () => {
       try {
@@ -74,8 +82,8 @@ export const GlobalPresenceProvider = ({
           { event: "*", schema: "public", table: "messages" },
           (payload) => {
             console.log(t("message_detected_log"), payload);
-            // Let Next.js re-fetch the layout props like getUnreadMessageCount()
-            if (!isStopped) router.refresh();
+            // Coalesce rapid incoming messages into a single throttled refresh
+            debouncedRefresh();
           },
         );
 
@@ -84,7 +92,8 @@ export const GlobalPresenceProvider = ({
           { event: "*", schema: "public", table: "notifications" },
           (payload) => {
             console.log(t("notification_detected_log"), payload);
-            if (!isStopped) router.refresh();
+            // Coalesce rapid notifications into a single throttled refresh
+            debouncedRefresh();
           },
         );
 
@@ -142,6 +151,7 @@ export const GlobalPresenceProvider = ({
 
     return () => {
       isStopped = true;
+      if (refreshTimeout) clearTimeout(refreshTimeout);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (activeChannel) {
         if (process.env.NODE_ENV !== "production")

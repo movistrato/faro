@@ -1,68 +1,24 @@
-"use client";
+import { memo } from "react";
 
-import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
-
-export const LivingBackground = () => {
-  const t = useTranslations("learn_components");
-
+/**
+ * High-performance atmospheric background.
+ * Optimized with pure CSS hardware-accelerated radial gradients to eliminate
+ * Framer Motion main-thread overhead, heavy runtime blur convolutions, and external network requests.
+ */
+export const LivingBackground = memo(function LivingBackground() {
   return (
-    <div className="fixed inset-0 pointer-events-none -z-20 overflow-hidden bg-white dark:bg-slate-900">
-      {/* 
-                Performance Note: Large blurs are expensive on mobile GPUs.
-                We use CSS variables to scale down effects on smaller screens.
-            */}
-      <style jsx>{`
-        .glow-orb {
-          will-change: transform, opacity;
-          filter: blur(var(--blur-radius, 120px));
-        }
-        @media (max-width: 768px) {
-          .glow-orb {
-            --blur-radius: 40px;
-          }
-        }
-      `}</style>
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none -z-20 overflow-hidden bg-white dark:bg-slate-900 transition-colors duration-300"
+    >
+      {/* Top-left ambient glow (pure CSS gradient, 0ms compute) */}
+      <div className="absolute -top-[15%] -left-[10%] w-[55vw] h-[55vw] max-w-[650px] max-h-[650px] rounded-full bg-[radial-gradient(circle,rgba(88,204,2,0.05)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(88,204,2,0.035)_0%,transparent_70%)] will-change-transform" />
 
-      {/* Soft Glowing Orbs */}
-      <motion.div
-        animate={{
-          x: [0, 50, -30, 0],
-          y: [0, -100, 50, 0],
-          scale: [1, 1.2, 0.9, 1],
-        }}
-        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-        className="glow-orb absolute top-[10%] left-[10%] w-[500px] h-[500px] bg-emerald-100/30 dark:bg-emerald-900/20 rounded-full"
-      />
-      <motion.div
-        animate={{
-          x: [0, -80, 40, 0],
-          y: [0, 120, -60, 0],
-          scale: [1, 0.8, 1.1, 1],
-        }}
-        transition={{
-          duration: 30,
-          repeat: Infinity,
-          ease: "linear",
-          delay: 2,
-        }}
-        className="glow-orb absolute bottom-[15%] right-[5%] w-[600px] h-[600px] bg-blue-100/20 dark:bg-blue-900/10 rounded-full"
-      />
-      <motion.div
-        animate={{
-          x: [0, 100, -50, 0],
-          y: [0, 50, 100, 0],
-          opacity: [0.3, 0.6, 0.3],
-        }}
-        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        className="glow-orb absolute top-[40%] right-[20%] w-[400px] h-[400px] bg-amber-100/10 dark:bg-amber-900/5 rounded-full"
-      />
+      {/* Bottom-right ambient glow */}
+      <div className="absolute -bottom-[15%] -right-[10%] w-[60vw] h-[60vw] max-w-[700px] max-h-[700px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.05)_0%,transparent_70%)] dark:bg-[radial-gradient(circle,rgba(14,165,233,0.03)_0%,transparent_70%)] will-change-transform" />
 
-      {/* Subtle Gradient Meshes */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-white dark:from-slate-900 via-transparent to-transparent opacity-80" />
-
-      {/* Grain Overlay - optimized with low opacity */}
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+      {/* Subtle Dot Matrix Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1.5px,transparent_1.5px)] dark:bg-[radial-gradient(#202f36_1.5px,transparent_1.5px)] [background-size:28px_28px] opacity-40 pointer-events-none" />
     </div>
   );
-};
+});
