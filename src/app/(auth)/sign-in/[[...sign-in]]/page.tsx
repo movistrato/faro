@@ -107,34 +107,18 @@ export default function CustomSignIn() {
 
   if (!isLoaded || isSignedIn) {
     return (
-      <div className="w-full flex flex-col items-center justify-center">
+      <div className="w-full flex flex-col items-center justify-center p-8">
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center gap-6"
+          className="flex flex-col items-center gap-4"
         >
-          <motion.div
-            className="w-32 h-32 relative"
-            animate={{ y: [-5, 5, -5] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          >
-            <Image
-              src="/marco.png"
-              alt={t("loading")}
-              fill
-              className="object-contain"
-            />
-          </motion.div>
-          <div className="flex gap-2">
-            {[0, 1, 2].map((i) => (
-              <motion.div
-                key={i}
-                animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-                transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
-                className="w-3 h-3 bg-[#58cc02] rounded-full"
-              />
-            ))}
+          <div className="relative w-10 h-10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full border-2 border-slate-200 dark:border-slate-800 border-t-rose-500 animate-spin" />
           </div>
+          <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+            {t("loading")}
+          </p>
         </motion.div>
       </div>
     );
@@ -261,23 +245,8 @@ export default function CustomSignIn() {
         variants={cardVariants}
         initial="hidden"
         animate={isShaking ? { x: [-10, 10, -10, 10, -5, 5, 0] } : "visible"}
-        className="w-full max-w-[420px] bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 border-b-[8px] rounded-[2.5rem] p-8 sm:p-10 relative z-20 shadow-2xl shadow-sky-900/5"
+        className="w-full max-w-[420px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-8 sm:p-10 relative z-20 shadow-xl dark:shadow-2xl dark:shadow-black/50"
       >
-        {/* Playful Mascot Top */}
-        <motion.div
-          className="w-32 h-32 absolute -top-[70px] left-1/2 -translate-x-1/2 z-30 pointer-events-none"
-          animate={{ y: [-4, 4, -4], rotate: [-2, 2, -2] }}
-          transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-        >
-          <Image
-            src="/marco.png"
-            alt="Mascote Marco"
-            fill
-            priority
-            className="object-contain"
-          />
-        </motion.div>
-
         <AnimatePresence mode="wait">
           {step === "login" ? (
             <motion.div
@@ -286,14 +255,14 @@ export default function CustomSignIn() {
               initial="hidden"
               animate="visible"
               exit={{ opacity: 0, y: -20 }}
-              className="space-y-6 pt-8"
+              className="space-y-6 pt-2"
             >
               {/* Header Title */}
               <motion.div
                 variants={itemVariants}
                 className="text-center space-y-2"
               >
-                <h1 className="text-3xl font-black text-slate-800 dark:text-white tracking-wide">
+                <h1 className="text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                   {t("sign_in_title")}
                 </h1>
                 <p className="text-slate-400 font-bold text-sm">
@@ -303,19 +272,19 @@ export default function CustomSignIn() {
 
               {/* Form Content */}
               <motion.div variants={itemVariants} className="space-y-4">
-                {/* Google Button - Gamified 3D */}
+                {/* Google Button - Duolingo 3D Outline */}
                 <Button
                   type="button"
                   onClick={handleGoogleSignIn}
                   disabled={isLoading}
                   variant="outline"
-                  className="w-full h-14 rounded-2xl gap-3"
+                  className="w-full h-13 rounded-2xl gap-3 border-2 border-slate-200 dark:border-slate-700 border-b-4 hover:bg-slate-50 dark:hover:bg-slate-800/80"
                 >
                   {isLoading ? (
-                    <div className="w-6 h-6 border-4 border-sky-400/30 border-t-sky-400 rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-slate-300 border-t-[#58cc02] rounded-full animate-spin" />
                   ) : (
                     <>
-                      <svg className="w-6 h-6" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5" viewBox="0 0 24 24">
                         <path
                           fill="#4285F4"
                           d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -333,7 +302,7 @@ export default function CustomSignIn() {
                           d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                         />
                       </svg>
-                      <span className="uppercase tracking-widest">
+                      <span className="font-extrabold text-sm uppercase tracking-wider text-slate-700 dark:text-slate-200">
                         {t("sign_in_google")}
                       </span>
                     </>
@@ -341,11 +310,11 @@ export default function CustomSignIn() {
                 </Button>
 
                 <div className="flex items-center gap-4 my-2">
-                  <div className="flex-1 h-[2px] bg-slate-100 dark:bg-slate-700 rounded-full"></div>
+                  <div className="flex-1 h-[2px] bg-slate-100 dark:bg-slate-800 rounded-full"></div>
                   <span className="text-xs font-black text-slate-300 dark:text-slate-500 uppercase tracking-widest">
                     {t("or_separator")}
                   </span>
-                  <div className="flex-1 h-[2px] bg-slate-100 dark:bg-slate-700 rounded-full"></div>
+                  <div className="flex-1 h-[2px] bg-slate-100 dark:bg-slate-800 rounded-full"></div>
                 </div>
 
                 <form onSubmit={handleEmailSignIn} className="space-y-4">
@@ -357,7 +326,7 @@ export default function CustomSignIn() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full h-14 px-5 bg-slate-100 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-700 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
                     />
                   </motion.div>
 
@@ -370,25 +339,25 @@ export default function CustomSignIn() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        className="w-full h-14 px-5 bg-slate-100 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-700 focus:bg-white dark:focus:bg-slate-800 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-700 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold pr-14"
+                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold pr-14"
                       />
                       <Button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         variant="ghost"
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 h-auto rounded-xl"
                       >
                         {showPassword ? (
-                          <EyeOff size={22} />
+                          <EyeOff size={20} />
                         ) : (
-                          <Eye size={22} />
+                          <Eye size={20} />
                         )}
                       </Button>
                     </div>
                     <div className="flex justify-end pt-1">
                       <Link
                         href="/forgot-password"
-                        className="text-xs font-black text-[#1cb0f6] hover:text-[#1899d6] transition-colors"
+                        className="text-xs font-black uppercase tracking-wider text-[#1cb0f6] hover:text-[#1899d6] transition-colors"
                       >
                         {t("forgot_password")}
                       </Link>
@@ -398,9 +367,9 @@ export default function CustomSignIn() {
                   <AnimatePresence>
                     {error && (
                       <motion.div
-                        initial={{ opacity: 0, height: 0, scale: 0.9 }}
+                        initial={{ opacity: 0, height: 0, scale: 0.95 }}
                         animate={{ opacity: 1, height: "auto", scale: 1 }}
-                        exit={{ opacity: 0, height: 0, scale: 0.9 }}
+                        exit={{ opacity: 0, height: 0, scale: 0.95 }}
                         className="overflow-hidden"
                       >
                         <div className="bg-rose-100 dark:bg-rose-500/10 border-2 border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex items-center justify-center">
@@ -412,13 +381,13 @@ export default function CustomSignIn() {
                     )}
                   </AnimatePresence>
 
-                  {/* Primary Submit Button - Gamified Green */}
+                  {/* Primary Submit Button - Gamified Duolingo Green */}
                   <motion.div variants={itemVariants}>
                     <Button
                       type="submit"
                       disabled={isLoading || !email || !password}
                       variant="default"
-                      className="w-full h-14 rounded-2xl mt-4"
+                      className="w-full h-13 rounded-2xl mt-4 font-black uppercase tracking-widest text-sm"
                     >
                       {isLoading ? t("signing_in_button") : t("sign_in_button")}
                     </Button>

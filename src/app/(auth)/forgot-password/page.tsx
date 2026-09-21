@@ -146,36 +146,13 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="w-full max-w-[420px] relative select-none font-nunito">
-      {/* Background Animated Blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ x: [-50, 50, -50], y: [-50, 50, -50] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute top-10 -left-20 w-[400px] h-[400px] bg-sky-300/40 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{ x: [50, -50, 50], y: [50, -50, 50] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-10 -right-20 w-[500px] h-[500px] bg-[#58cc02]/20 rounded-full blur-[120px]"
-        />
-      </div>
-
+    <div className="w-full max-w-[440px] relative select-none font-nunito">
       <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 40 }}
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 100, damping: 20 }}
-        className="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-[2.5rem] lg:rounded-[3rem] p-6 sm:p-12 lg:p-14 shadow-[0_32px_64px_-12px_rgba(0,0,0,0.1)] border-b-[8px] border-slate-200 dark:border-slate-800 z-10 mt-24"
+        transition={{ type: "spring", stiffness: 120, damping: 20 }}
+        className="w-full bg-white dark:bg-[#18272e] rounded-3xl p-6 sm:p-10 shadow-sm border-2 border-slate-200 dark:border-slate-800 relative z-10"
       >
-        {/* Floating Mascot */}
-        <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-[120px] lg:-top-[140px] left-1/2 -translate-x-1/2 w-48 h-48 lg:w-56 lg:h-56 z-20 pointer-events-none"
-        >
-          <Image src="/marco.png" alt="Marco" fill className="object-contain" />
-        </motion.div>
-
         {/* Back Button */}
         <Button
           onClick={() => {
@@ -184,10 +161,10 @@ export default function ForgotPasswordPage() {
             setError("");
           }}
           variant="ghost"
-          className="absolute top-6 left-6 p-3 text-slate-400 hover:text-slate-600 dark:bg-slate-800 rounded-2xl z-20 group"
+          className="absolute top-6 left-6 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-xl z-20 group h-auto"
         >
           <ArrowLeft
-            size={24}
+            size={22}
             className="group-hover:-translate-x-1 transition-transform"
           />
         </Button>
@@ -201,56 +178,61 @@ export default function ForgotPasswordPage() {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-8"
+                className="space-y-6"
               >
                 <motion.div
                   variants={itemVariants}
-                  className="text-center space-y-3"
+                  className="text-center space-y-2 pt-2"
                 >
-                  <div className="w-16 h-16 bg-sky-100 text-[#1cb0f6] rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-inner">
-                    <Mail size={32} />
+                  <div className="w-14 h-14 bg-sky-100 text-[#1cb0f6] rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <Mail size={28} />
                   </div>
-                  <h1 className="text-3xl font-black text-[#042c60]">
+                  <h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                     {t("forgot_pwd_title")}
                   </h1>
-                  <p className="text-slate-400 font-bold text-base">
+                  <p className="text-slate-400 font-bold text-sm">
                     {t("forgot_pwd_email_desc")}
                   </p>
                 </motion.div>
 
-                <form onSubmit={handleRequestCode} className="space-y-6">
-                  <motion.div variants={itemVariants} className="relative">
+                <form onSubmit={handleRequestCode} className="space-y-4">
+                  <motion.div variants={itemVariants} className="space-y-2">
                     <input
                       type="email"
                       placeholder={t("email_placeholder")}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="w-full h-16 px-6 bg-slate-100 dark:bg-slate-800 border-2 border-transparent rounded-2xl font-bold text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#1cb0f6] focus:bg-white focus:dark:bg-slate-900 transition-all text-lg"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
                     />
                   </motion.div>
 
                   <AnimatePresence>
                     {error && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10, height: 0 }}
-                        animate={{ opacity: 1, y: 0, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="text-rose-500 text-sm font-bold text-center bg-rose-50 p-3 rounded-xl border border-rose-100"
+                      <motion.div
+                        initial={{ opacity: 0, height: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, height: "auto", scale: 1 }}
+                        exit={{ opacity: 0, height: 0, scale: 0.95 }}
+                        className="overflow-hidden"
                       >
-                        {error}
-                      </motion.p>
+                        <div className="bg-rose-100 dark:bg-rose-500/10 border-2 border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex items-center justify-center">
+                          <p className="text-rose-500 dark:text-rose-400 text-sm font-black text-center">
+                            {error}
+                          </p>
+                        </div>
+                      </motion.div>
                     )}
                   </AnimatePresence>
 
                   <motion.div variants={itemVariants}>
                     <Button
+                      type="submit"
                       disabled={isLoading || !email}
-                      variant="secondary"
-                      className="w-full h-16 rounded-2xl text-lg"
+                      variant="default"
+                      className="w-full h-13 rounded-2xl mt-4 font-black uppercase tracking-widest text-sm"
                     >
                       {isLoading ? (
-                        <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       ) : (
                         t("send_code_button")
                       )}
@@ -267,29 +249,31 @@ export default function ForgotPasswordPage() {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-8"
+                className="space-y-6"
               >
                 <motion.div
                   variants={itemVariants}
-                  className="text-center space-y-3"
+                  className="text-center space-y-2 pt-2"
                 >
-                  <div className="w-16 h-16 bg-amber-100 text-amber-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-inner">
-                    <Key size={32} />
+                  <div className="w-14 h-14 bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <Key size={28} />
                   </div>
-                  <h1 className="text-3xl font-black text-[#042c60]">
+                  <h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                     {t("forgot_pwd_code_title")}
                   </h1>
-                  <p className="text-slate-400 font-bold text-base">
+                  <p className="text-slate-400 font-bold text-sm">
                     {t.rich("forgot_pwd_code_desc_rich", {
                       email: email,
                       highlight: (chunks: React.ReactNode) => (
-                        <span className="text-[#1cb0f6]">{chunks}</span>
+                        <span className="text-[#1cb0f6] font-black">
+                          {chunks}
+                        </span>
                       ),
                     })}
                   </p>
                 </motion.div>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
                   <motion.div variants={itemVariants}>
                     <input
                       type="text"
@@ -300,20 +284,24 @@ export default function ForgotPasswordPage() {
                       }
                       required
                       maxLength={6}
-                      className="w-full h-24 text-center text-5xl tracking-[0.5em] font-black bg-slate-100 dark:bg-slate-800 border-2 border-transparent rounded-2xl focus:bg-white focus:dark:bg-slate-900 focus:ring-0 outline-none transition-all text-slate-700 dark:text-slate-200 focus:border-amber-400"
+                      className="w-full h-18 text-center text-4xl tracking-[0.4em] font-black bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-2xl focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] outline-none transition-all text-slate-800 dark:text-white"
                     />
                   </motion.div>
 
                   <AnimatePresence>
                     {error && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10, height: 0 }}
-                        animate={{ opacity: 1, y: 0, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="text-rose-500 text-sm font-bold text-center bg-rose-50 p-3 rounded-xl border border-rose-100"
+                      <motion.div
+                        initial={{ opacity: 0, height: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, height: "auto", scale: 1 }}
+                        exit={{ opacity: 0, height: 0, scale: 0.95 }}
+                        className="overflow-hidden"
                       >
-                        {error}
-                      </motion.p>
+                        <div className="bg-rose-100 dark:bg-rose-500/10 border-2 border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex items-center justify-center">
+                          <p className="text-rose-500 dark:text-rose-400 text-sm font-black text-center">
+                            {error}
+                          </p>
+                        </div>
+                      </motion.div>
                     )}
                   </AnimatePresence>
 
@@ -326,8 +314,8 @@ export default function ForgotPasswordPage() {
                         }
                       }}
                       disabled={isLoading || code.length !== 6}
-                      variant="super"
-                      className="w-full h-16 rounded-2xl text-lg"
+                      variant="default"
+                      className="w-full h-13 rounded-2xl font-black uppercase tracking-widest text-sm"
                     >
                       {isLoading
                         ? t("verifying_button")
@@ -336,12 +324,12 @@ export default function ForgotPasswordPage() {
                   </motion.div>
 
                   <motion.div variants={itemVariants}>
-                    <p className="text-center text-sm font-bold text-slate-400 pt-2">
+                    <p className="text-center text-sm font-bold text-slate-400 pt-1">
                       {t("resend_code_prompt")}{" "}
                       <Button
                         onClick={handleRequestCode}
                         variant="link"
-                        className="text-[#1cb0f6]"
+                        className="text-[#1cb0f6] font-black uppercase tracking-wider text-xs p-0 h-auto"
                       >
                         {t("resend_code")}
                       </Button>
@@ -358,19 +346,19 @@ export default function ForgotPasswordPage() {
                 initial="initial"
                 animate="animate"
                 exit="exit"
-                className="space-y-8"
+                className="space-y-6"
               >
                 <motion.div
                   variants={itemVariants}
-                  className="text-center space-y-3"
+                  className="text-center space-y-2 pt-2"
                 >
-                  <div className="w-16 h-16 bg-green-100 text-[#58cc02] rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-inner">
-                    <ShieldCheck size={32} />
+                  <div className="w-14 h-14 bg-green-100 text-[#58cc02] rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <ShieldCheck size={28} />
                   </div>
-                  <h1 className="text-3xl font-black text-[#042c60]">
+                  <h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white tracking-normal">
                     {t("forgot_pwd_new_title")}
                   </h1>
-                  <p className="text-slate-400 font-bold text-base">
+                  <p className="text-slate-400 font-bold text-sm">
                     {t("forgot_pwd_new_desc")}
                   </p>
                 </motion.div>
@@ -384,9 +372,9 @@ export default function ForgotPasswordPage() {
                     }
                     handleResetPassword(e);
                   }}
-                  className="space-y-6"
+                  className="space-y-4"
                 >
-                  <motion.div variants={itemVariants} className="space-y-4">
+                  <motion.div variants={itemVariants} className="space-y-3">
                     <div className="relative">
                       <input
                         type={showPassword ? "text" : "password"}
@@ -395,18 +383,18 @@ export default function ForgotPasswordPage() {
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         autoFocus
-                        className="w-full h-16 px-6 bg-slate-100 dark:bg-slate-800 border-2 border-transparent rounded-2xl font-bold text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#58cc02] focus:bg-white focus:dark:bg-slate-900 transition-all text-lg pr-14"
+                        className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold pr-14"
                       />
                       <Button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         variant="ghost"
-                        className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 h-auto rounded-xl"
                       >
                         {showPassword ? (
-                          <EyeOff size={24} />
+                          <EyeOff size={20} />
                         ) : (
-                          <Eye size={24} />
+                          <Eye size={20} />
                         )}
                       </Button>
                     </div>
@@ -417,33 +405,38 @@ export default function ForgotPasswordPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
-                      className="w-full h-16 px-6 bg-slate-100 dark:bg-slate-800 border-2 border-transparent rounded-2xl font-bold text-slate-700 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#58cc02] focus:bg-white focus:dark:bg-slate-900 transition-all text-lg"
+                      className="w-full h-13 px-5 bg-slate-100/80 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:bg-white dark:focus:bg-slate-900 focus:border-[#1cb0f6] rounded-2xl font-bold text-slate-800 dark:text-white text-base outline-none transition-all placeholder:text-slate-400 placeholder:font-bold"
                     />
                   </motion.div>
 
                   <AnimatePresence>
                     {error && (
-                      <motion.p
-                        initial={{ opacity: 0, y: -10, height: 0 }}
-                        animate={{ opacity: 1, y: 0, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="text-rose-500 text-sm font-bold text-center bg-rose-50 p-3 rounded-xl border border-rose-100"
+                      <motion.div
+                        initial={{ opacity: 0, height: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, height: "auto", scale: 1 }}
+                        exit={{ opacity: 0, height: 0, scale: 0.95 }}
+                        className="overflow-hidden"
                       >
-                        {error}
-                      </motion.p>
+                        <div className="bg-rose-100 dark:bg-rose-500/10 border-2 border-rose-200 dark:border-rose-500/20 rounded-2xl p-4 flex items-center justify-center">
+                          <p className="text-rose-500 dark:text-rose-400 text-sm font-black text-center">
+                            {error}
+                          </p>
+                        </div>
+                      </motion.div>
                     )}
                   </AnimatePresence>
 
                   <motion.div variants={itemVariants}>
                     <Button
+                      type="submit"
                       disabled={
                         isLoading || password.length < 8 || !confirmPassword
                       }
                       variant="default"
-                      className="w-full h-16 rounded-2xl text-lg"
+                      className="w-full h-13 rounded-2xl mt-4 font-black uppercase tracking-widest text-sm"
                     >
                       {isLoading ? (
-                        <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                       ) : (
                         t("reset_password_button")
                       )}

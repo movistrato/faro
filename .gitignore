@@ -9,6 +9,10 @@
 # testing
 /coverage
 
+#.agents
+.agents
+/docs
+
 # next.js
 /.next/
 /out/
