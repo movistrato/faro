@@ -60,6 +60,10 @@ vi.mock("@/lib/notifications", () => ({
   createNotification: mocks.createNotification,
 }));
 
+vi.mock("@/lib/daily-stats", () => ({
+  recordDailyStats: vi.fn(),
+}));
+
 vi.mock("@/lib/subscription", () => ({
   checkSubscription: mocks.checkSubscription,
 }));

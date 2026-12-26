@@ -25,7 +25,7 @@ import {
   resolveMistake,
   completeClinicLesson,
 } from "@/db/queries";
-import { recordDailyStatsAction } from "@/actions/daily-stats";
+import { recordDailyStats } from "@/lib/daily-stats";
 import { z } from "zod";
 import { db } from "@/db/drizzle";
 import { challenges, userProgress, userDailyStats } from "@/db/schema";
@@ -154,7 +154,7 @@ export const onChallengeComplete = async (challengeId: number) => {
   await addPoints(xpAmount);
 
   // Log XP for daily stats
-  await recordDailyStatsAction(xpAmount, 0);
+  await recordDailyStats(userId, xpAmount, 0);
 
   // Update streak (once per day)
   await updateStreak();
@@ -197,7 +197,7 @@ export const onLessonComplete = async () => {
   }
 
   // Log lesson completion for daily stats
-  await recordDailyStatsAction(0, 1);
+  await recordDailyStats(userId, 0, 1);
 
   // Update streak (ensure it counts only if not already updated today)
   // Actually, onChallengeComplete calls it too? check line 39.
@@ -801,7 +801,7 @@ export const addArcadePoints = async (amount: number) => {
   await addPoints(amount);
 
   // Log XP for daily stats
-  await recordDailyStatsAction(amount, 0);
+  await recordDailyStats(userId, amount, 0);
 
   // We don't strictly revalidate leaderboards on every single point to save server load,
   // it will eventually be fresh when they visit the page, but let's revalidate profile/header.
