@@ -4,30 +4,36 @@ import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { db } from "@/db/drizzle";
-import { userSubscriptions } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { stripeWebhookEvents, userSubscriptions } from "@/db/schema";
+import { and, eq, isNull, lt } from "drizzle-orm";
 
 export const dynamic = "force-dynamic";
 
-/*
- * WARNING: In-memory dedup is lost on cold start / redeploy.
- * For production with >1 instance, use a persistent store (Redis, DB).
- */
-const processedEvents = new Map<string, number>();
-const EVENT_CACHE_TTL = 5 * 60 * 1000;
+async function claimEvent(eventId: string): Promise<boolean> {
+  const [inserted] = await db
+    .insert(stripeWebhookEvents)
+    .values({ eventId })
+    .onConflictDoNothing()
+    .returning({ eventId: stripeWebhookEvents.eventId });
 
-function isEventProcessed(eventId: string): boolean {
-  const cached = processedEvents.get(eventId);
-  if (!cached) return false;
-  if (Date.now() - cached > EVENT_CACHE_TTL) {
-    processedEvents.delete(eventId);
-    return false;
-  }
-  return true;
-}
+  if (inserted) return true;
 
-function markEventProcessed(eventId: string) {
-  processedEvents.set(eventId, Date.now());
+  const [reclaimed] = await db
+    .update(stripeWebhookEvents)
+    .set({ attemptedAt: new Date() })
+    .where(
+      and(
+        eq(stripeWebhookEvents.eventId, eventId),
+        isNull(stripeWebhookEvents.processedAt),
+        lt(
+          stripeWebhookEvents.attemptedAt,
+          new Date(Date.now() - 5 * 60 * 1000),
+        ),
+      ),
+    )
+    .returning({ eventId: stripeWebhookEvents.eventId });
+
+  return Boolean(reclaimed);
 }
 
 function getCurrentPeriodEnd(sub: Stripe.Subscription): Date {
@@ -71,11 +77,19 @@ export async function POST(req: Request) {
     return new NextResponse("Webhook Error", { status: 400 });
   }
 
-  if (!event.id || isEventProcessed(event.id)) {
-    return new NextResponse(null, { status: 200 });
+  if (!event.id) {
+    return new NextResponse("Missing event ID", { status: 400 });
   }
 
-  markEventProcessed(event.id);
+  try {
+    if (!(await claimEvent(event.id))) {
+      return new NextResponse(null, { status: 200 });
+    }
+  } catch (error) {
+    Sentry.captureException(error);
+    console.error("Could not claim Stripe webhook event:", error);
+    return new NextResponse("Webhook Handler Error", { status: 500 });
+  }
 
   try {
     switch (event.type) {
@@ -84,10 +98,16 @@ export async function POST(req: Request) {
         const session = event.data.object as Stripe.Checkout.Session;
 
         if (!session?.metadata?.userId) {
+          await db
+            .delete(stripeWebhookEvents)
+            .where(eq(stripeWebhookEvents.eventId, event.id));
           return new NextResponse("Missing user ID", { status: 400 });
         }
 
         if (!session.subscription) {
+          await db
+            .delete(stripeWebhookEvents)
+            .where(eq(stripeWebhookEvents.eventId, event.id));
           return new NextResponse("No subscription ID", { status: 400 });
         }
 
@@ -95,13 +115,16 @@ export async function POST(req: Request) {
           session.subscription as string,
         );
 
-        await db.insert(userSubscriptions).values({
-          userId: session.metadata.userId,
-          stripeSubscriptionId: subscription.id,
-          stripeCustomerId: subscription.customer as string,
-          stripePriceId: getPriceId(subscription),
-          stripeCurrentPeriodEnd: getCurrentPeriodEnd(subscription),
-        });
+        await db
+          .insert(userSubscriptions)
+          .values({
+            userId: session.metadata.userId,
+            stripeSubscriptionId: subscription.id,
+            stripeCustomerId: subscription.customer as string,
+            stripePriceId: getPriceId(subscription),
+            stripeCurrentPeriodEnd: getCurrentPeriodEnd(subscription),
+          })
+          .onConflictDoNothing();
 
         break;
       }
@@ -115,6 +138,9 @@ export async function POST(req: Request) {
           typeof subField === "string" ? subField : subField?.id;
 
         if (!subscriptionId) {
+          await db
+            .delete(stripeWebhookEvents)
+            .where(eq(stripeWebhookEvents.eventId, event.id));
           return new NextResponse("No subscription ID", { status: 400 });
         }
 
@@ -157,7 +183,24 @@ export async function POST(req: Request) {
       default:
         console.log(`Unhandled event type: ${event.type}`);
     }
+
+    await db
+      .update(stripeWebhookEvents)
+      .set({ processedAt: new Date() })
+      .where(eq(stripeWebhookEvents.eventId, event.id));
   } catch (error) {
+    try {
+      await db
+        .delete(stripeWebhookEvents)
+        .where(eq(stripeWebhookEvents.eventId, event.id));
+    } catch (cleanupError) {
+      Sentry.captureException(cleanupError);
+      console.error(
+        "Could not release failed Stripe webhook event:",
+        cleanupError,
+      );
+    }
+
     Sentry.captureException(error);
     console.error(`Webhook handler error for ${event.type}:`, error);
     return new NextResponse("Webhook Handler Error", { status: 500 });

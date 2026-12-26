@@ -608,6 +608,12 @@ export const userSubscriptions = pgTable("user_subscriptions", {
   stripeCurrentPeriodEnd: timestamp("stripe_current_period_end"),
 });
 
+export const stripeWebhookEvents = pgTable("stripe_webhook_events", {
+  eventId: text("event_id").primaryKey(),
+  attemptedAt: timestamp("attempted_at").notNull().defaultNow(),
+  processedAt: timestamp("processed_at"),
+});
+
 export const userSubscriptionsRelations = relations(
   userSubscriptions,
   ({ one }) => ({

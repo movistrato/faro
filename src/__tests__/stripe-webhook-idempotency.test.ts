@@ -40,7 +40,9 @@ vi.mock("@/lib/stripe", () => ({
 
 vi.mock("@/db/drizzle", () => ({
   db: {
+    insert: vi.fn(),
     update: vi.fn(),
+    delete: vi.fn(),
   },
 }));
 
@@ -52,12 +54,28 @@ describe("Stripe webhook idempotency", () => {
     vi.clearAllMocks();
     process.env.STRIPE_WEBHOOK_SECRET = "test-webhook-secret";
 
-    const where = vi
+    const updateWhere = vi
       .fn()
       .mockRejectedValueOnce(new Error("temporary database failure"))
-      .mockResolvedValue([]);
+      .mockImplementation(() => ({
+        returning: vi.fn().mockResolvedValue([]),
+      }));
     vi.mocked(db.update).mockReturnValue({
-      set: vi.fn().mockReturnValue({ where }),
+      set: vi.fn().mockReturnValue({
+        where: updateWhere,
+      }),
+    } as never);
+
+    vi.mocked(db.insert).mockReturnValue({
+      values: vi.fn().mockReturnValue({
+        onConflictDoNothing: vi.fn().mockReturnValue({
+          returning: vi.fn().mockResolvedValue([{ eventId: event.id }]),
+        }),
+      }),
+    } as never);
+
+    vi.mocked(db.delete).mockReturnValue({
+      where: vi.fn().mockResolvedValue([]),
     } as never);
   });
 
@@ -73,6 +91,42 @@ describe("Stripe webhook idempotency", () => {
 
     expect(firstResponse.status).toBe(500);
     expect(retryResponse.status).toBe(200);
-    expect(db.update).toHaveBeenCalledTimes(2);
+    expect(db.insert).toHaveBeenCalledTimes(2);
+    expect(db.delete).toHaveBeenCalledTimes(1);
+    expect(db.update).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not process an event that was already completed", async () => {
+    vi.mocked(db.update).mockReturnValue({
+      set: vi.fn().mockReturnValue({
+        where: vi.fn().mockReturnValue({
+          returning: vi.fn().mockResolvedValue([]),
+        }),
+      }),
+    } as never);
+
+    const returning = vi
+      .fn()
+      .mockResolvedValueOnce([{ eventId: event.id }])
+      .mockResolvedValueOnce([]);
+
+    vi.mocked(db.insert).mockReturnValue({
+      values: vi.fn().mockReturnValue({
+        onConflictDoNothing: vi.fn().mockReturnValue({ returning }),
+      }),
+    } as never);
+
+    const request = () =>
+      new Request("http://localhost/api/webhooks/stripe", {
+        method: "POST",
+        body: "signed payload",
+      });
+
+    const firstResponse = await POST(request());
+    const duplicateResponse = await POST(request());
+
+    expect(firstResponse.status).toBe(200);
+    expect(duplicateResponse.status).toBe(200);
+    expect(db.update).toHaveBeenCalledTimes(3);
   });
 });
