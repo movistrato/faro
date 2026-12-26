@@ -14,6 +14,7 @@ describe("rate limit configuration", () => {
     ["missing token", "https://redis.example", ""],
     ["missing URL", "", "redis-token"],
   ])("blocks requests when Redis has %s", async (_description, url, token) => {
+    vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("UPSTASH_REDIS_REST_URL", url);
     vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", token);
 
@@ -31,6 +32,18 @@ describe("rate limit configuration", () => {
     });
     await expect(gameplayRateLimit.limit("user")).resolves.toMatchObject({
       success: false,
+    });
+  });
+
+  it("allows local development when Redis is not configured", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
+    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
+
+    const { gameplayRateLimit } = await import("@/lib/ratelimit");
+
+    await expect(gameplayRateLimit.limit("user")).resolves.toMatchObject({
+      success: true,
     });
   });
 });
