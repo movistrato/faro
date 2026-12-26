@@ -21,6 +21,21 @@ import type {
   ConversationWithDetails,
 } from "@/types";
 
+const requireConversationParticipant = async (
+  conversationId: string,
+  userId: string,
+) => {
+  const participation = await db.query.conversationParticipants.findFirst({
+    where: and(
+      eq(conversationParticipants.conversationId, conversationId),
+      eq(conversationParticipants.userId, userId),
+    ),
+  });
+
+  if (!participation) throw new Error("Forbidden");
+  return participation;
+};
+
 /**
  * Fetches the current user's inbox list.
  * Includes latest message and participant profiles.
@@ -221,14 +236,7 @@ export const sendMessage = async (
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
-  const participation = await db.query.conversationParticipants.findFirst({
-    where: and(
-      eq(conversationParticipants.conversationId, conversationId),
-      eq(conversationParticipants.userId, userId),
-    ),
-    columns: { userId: true },
-  });
-  if (!participation) throw new Error("Forbidden");
+  await requireConversationParticipant(conversationId, userId);
 
   const [msg] = await db
     .insert(messages)
@@ -281,6 +289,13 @@ export const toggleReaction = async (messageId: number, emoji: string) => {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
+  const message = await db.query.messages.findFirst({
+    where: eq(messages.id, messageId),
+    columns: { conversationId: true },
+  });
+  if (!message) throw new Error("Forbidden");
+  await requireConversationParticipant(message.conversationId, userId);
+
   // Check if reaction already exists
   const existing = await db.query.messageReactions.findFirst({
     where: and(
@@ -313,6 +328,8 @@ export const markAsRead = async (conversationId: string) => {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
+  await requireConversationParticipant(conversationId, userId);
+
   await db
     .update(messages)
     .set({ read: true })
@@ -336,14 +353,10 @@ export const getMessages = async (conversationId: string) => {
   if (!userId) throw new Error("Unauthorized");
 
   // Security: Check if user is a participant
-  const participation = await db.query.conversationParticipants.findFirst({
-    where: and(
-      eq(conversationParticipants.conversationId, conversationId),
-      eq(conversationParticipants.userId, userId),
-    ),
-  });
-
-  if (!participation) throw new Error("Forbidden");
+  const participation = await requireConversationParticipant(
+    conversationId,
+    userId,
+  );
 
   const conditions = [eq(messages.conversationId, conversationId)];
   if (participation.clearedAt) {
@@ -382,6 +395,8 @@ export const getMessages = async (conversationId: string) => {
 export const clearHistory = async (conversationId: string) => {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
+
+  await requireConversationParticipant(conversationId, userId);
 
   await db
     .update(conversationParticipants)

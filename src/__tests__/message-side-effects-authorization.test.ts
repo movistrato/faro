@@ -70,6 +70,18 @@ describe("message side-effect authorization", () => {
     expect(db.delete).not.toHaveBeenCalled();
   });
 
+  it("allows a participant to react to a message", async () => {
+    vi.mocked(db.query.conversationParticipants.findFirst).mockResolvedValue({
+      userId: "user-outsider",
+    } as never);
+
+    await expect(toggleReaction(15, "like")).resolves.toEqual({
+      success: true,
+    });
+
+    expect(db.insert).toHaveBeenCalledOnce();
+  });
+
   it("does not allow a non-participant to change read status", async () => {
     await expect(markAsRead("private-conversation")).rejects.toThrow(
       "Forbidden",
@@ -78,11 +90,35 @@ describe("message side-effect authorization", () => {
     expect(db.update).not.toHaveBeenCalled();
   });
 
+  it("allows a participant to change read status", async () => {
+    vi.mocked(db.query.conversationParticipants.findFirst).mockResolvedValue({
+      userId: "user-outsider",
+    } as never);
+
+    await expect(markAsRead("private-conversation")).resolves.toEqual({
+      success: true,
+    });
+
+    expect(db.update).toHaveBeenCalledOnce();
+  });
+
   it("does not allow a non-participant to clear conversation history", async () => {
     await expect(clearHistory("private-conversation")).rejects.toThrow(
       "Forbidden",
     );
 
     expect(db.update).not.toHaveBeenCalled();
+  });
+
+  it("allows a participant to clear conversation history", async () => {
+    vi.mocked(db.query.conversationParticipants.findFirst).mockResolvedValue({
+      userId: "user-outsider",
+    } as never);
+
+    await expect(clearHistory("private-conversation")).resolves.toEqual({
+      success: true,
+    });
+
+    expect(db.update).toHaveBeenCalledOnce();
   });
 });
