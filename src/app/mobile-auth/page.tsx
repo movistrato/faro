@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useSignIn, useSignUp, useUser } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
+import { isValidDesktopAuthChallenge } from "@/lib/desktop-auth-pkce";
 
 export default function MobileAuthPage() {
   const t = useTranslations("MobileAuth");
@@ -17,17 +18,35 @@ export default function MobileAuthPage() {
       const searchParams = new URLSearchParams(window.location.search);
       const isSignUp = searchParams.get("mode") === "sign-up";
       const isDesktop = searchParams.get("desktop") === "true";
+      const codeChallenge = searchParams.get("code_challenge");
+
+      if (
+        isDesktop &&
+        (!codeChallenge || !isValidDesktopAuthChallenge(codeChallenge))
+      ) {
+        window.location.href = "/sign-in";
+        return;
+      }
 
       // If already signed in (Chrome has an active session), skip OAuth and get token
       if (isSignedIn && isDesktop) {
-        window.location.href = `${window.location.origin}/mobile-auth-complete?desktop=true`;
+        const completeParams = new URLSearchParams({
+          desktop: "true",
+          code_challenge: codeChallenge!,
+        });
+        window.location.href = `${window.location.origin}/mobile-auth-complete?${completeParams}`;
         return;
       }
 
       // Chrome will process the OAuth normally at /sso-callback.
-      // We pass ?desktop=true so sso-callback knows to route to mobile-auth-complete.
-      const redirectUrl = `${window.location.origin}/sso-callback${isDesktop ? "?desktop=true" : ""}`;
-      const completeUrl = `${window.location.origin}/mobile-auth-complete${isDesktop ? "?desktop=true" : ""}`;
+      const desktopParams = new URLSearchParams();
+      if (isDesktop) {
+        desktopParams.set("desktop", "true");
+        desktopParams.set("code_challenge", codeChallenge!);
+      }
+      const desktopQuery = isDesktop ? `?${desktopParams}` : "";
+      const redirectUrl = `${window.location.origin}/sso-callback${desktopQuery}`;
+      const completeUrl = `${window.location.origin}/mobile-auth-complete${desktopQuery}`;
 
       try {
         if (isSignUp) {

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
 import { useTranslations } from "next-intl";
 import { Loader2, Check } from "lucide-react";
+import { isValidDesktopAuthChallenge } from "@/lib/desktop-auth-pkce";
 
 /**
  * MobileAuthComplete — Landing page after successful Google OAuth in Chrome (desktop flow).
@@ -10,9 +11,9 @@ import { Loader2, Check } from "lucide-react";
  * Flow:
  * 1. Chrome finishes OAuth → Clerk redirects here (redirectUrlComplete)
  * 2. User is now signed in within Chrome
- * 3. We call our API to get a short-lived Clerk sign-in ticket
- * 4. We bounce to Tauri via deep link: myduolingo://desktop-auth?token=xxx
- * 5. Tauri WebView uses the ticket to create its own session
+ * 3. We request a PKCE-bound handoff code from the server
+ * 4. We bounce to Tauri via deep link with the non-bearer code
+ * 5. Tauri redeems the code with its stored PKCE verifier
  */
 export default function MobileAuthCompletePage() {
   const t = useTranslations("MobileAuthComplete");
@@ -24,9 +25,15 @@ export default function MobileAuthCompletePage() {
 
     const params = new URLSearchParams(window.location.search);
     const isDesktop = params.get("desktop") === "true";
+    const codeChallenge = params.get("code_challenge");
 
     if (!isDesktop) {
       window.location.href = "/learn";
+      return;
+    }
+
+    if (!codeChallenge || !isValidDesktopAuthChallenge(codeChallenge)) {
+      window.location.href = "/sign-in";
       return;
     }
 
@@ -39,13 +46,16 @@ export default function MobileAuthCompletePage() {
       try {
         const res = await fetch("/api/auth/desktop-token", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ codeChallenge }),
         });
 
-        if (!res.ok) throw new Error("Failed to get desktop token");
+        if (!res.ok) throw new Error("Failed to create desktop handoff");
 
-        const { token } = await res.json();
-        window.location.href = `myduolingo://desktop-auth?token=${token}`;
+        const { code } = await res.json();
+        window.location.href = `myduolingo://desktop-auth?code=${encodeURIComponent(code)}`;
         setBounced(true);
       } catch (err) {
         console.error("[MobileAuthComplete] Token error:", err);

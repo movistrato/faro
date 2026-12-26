@@ -8,11 +8,15 @@ import { Capacitor } from "@capacitor/core";
 import { syncNativeLanguage } from "@/actions/user-progress";
 import { useTranslations } from "next-intl";
 import { usePreferencesStore } from "@/store/use-preferences-store";
+import {
+  createTauriDeepLinkHandler,
+  registerTauriDeepLinkHandler,
+} from "@/lib/tauri-deep-link";
 
 /**
- * NativeBridge — Handles Android-specific behaviors:
+ * NativeBridge — Handles native-app behaviors:
  * 1. Deep Links: Intercepts custom scheme URLs (myduolingo://) from OAuth bounce
- * 2. Back Button: Maps hardware back button to browser history
+ * 2. Back Button: Maps Android's hardware back button to browser history
  *
  * KEY INSIGHT: We use window.location.href (full page reload) instead of
  * router.push (SPA navigation) for OAuth callbacks. This forces the Clerk SDK
@@ -59,6 +63,9 @@ export function NativeBridge() {
 
     if (!isCapacitor && !isTauri) return;
 
+    let disposed = false;
+    let unlistenTauri: (() => void) | undefined;
+
     // ── Deep Link Handler ────────────────────────────────────────────
     const setupDeepLinks = async () => {
       // --- Tauri Desktop Handler ---
@@ -66,45 +73,40 @@ export function NativeBridge() {
         if (process.env.NODE_ENV !== "production")
           console.log(t("tauri_env_detected"));
 
-        // Listen for deep link events (single instance intercept)
         const { listen } = await import("@tauri-apps/api/event");
-        const { onOpenUrl: onOpenUrlTauri } =
+        const { getCurrent, onOpenUrl } =
           await import("@tauri-apps/plugin-deep-link");
+        const handleDeepLinks = createTauriDeepLinkHandler(
+          window.location.origin,
+          (targetUrl) => {
+            if (window.location.href !== targetUrl) {
+              if (process.env.NODE_ENV !== "production")
+                console.log(t("tauri_deep_link_received"));
+              window.location.href = targetUrl;
+            }
+          },
+        );
+        const unlistenInstance = await listen<string[]>(
+          "app-instance-opened",
+          (event) => handleDeepLinks(event.payload),
+        );
 
-        listen<string[]>("app-instance-opened", (event) => {
-          const urlArg = event.payload.find((arg) =>
-            arg.startsWith("myduolingo://"),
+        try {
+          const unlistenUrl = await registerTauriDeepLinkHandler(
+            { getCurrent, onOpenUrl },
+            handleDeepLinks,
           );
-          if (urlArg) {
-            const currentOrigin = window.location.origin;
-            const pathAndSearch = urlArg.replace("myduolingo://", "");
-            const targetUrl = `${currentOrigin}/${pathAndSearch}`;
+          const cleanup = () => {
+            unlistenInstance();
+            unlistenUrl();
+          };
 
-            if (window.location.href !== targetUrl) {
-              if (process.env.NODE_ENV !== "production")
-                console.log(t("tauri_bounce_to"), targetUrl);
-              window.location.href = targetUrl;
-            }
-          }
-        });
-
-        // Listen for direct deep link opens
-        onOpenUrlTauri((urls) => {
-          if (process.env.NODE_ENV !== "production")
-            console.log(t("tauri_deep_link_received"), urls);
-          const url = urls.find((u) => u.startsWith("myduolingo://"));
-          if (url) {
-            const currentOrigin = window.location.origin;
-            const pathAndSearch = url.replace("myduolingo://", "");
-            const targetUrl = `${currentOrigin}/${pathAndSearch}`;
-
-            if (window.location.href !== targetUrl) {
-              if (process.env.NODE_ENV !== "production")
-                console.log(t("tauri_bounce_to"), targetUrl);
-              window.location.href = targetUrl;
-            }
-          }
-        });
+          if (disposed) cleanup();
+          else unlistenTauri = cleanup;
+        } catch (error) {
+          unlistenInstance();
+          throw error;
+        }
       }
 
       // --- Capacitor Mobile Handler ---
@@ -154,10 +156,17 @@ export function NativeBridge() {
       });
     };
 
-    setupDeepLinks();
+    setupDeepLinks().catch((error) => {
+      console.error(
+        "[NativeBridge] Failed to register Tauri deep links",
+        error,
+      );
+    });
     setupBackButton();
 
     return () => {
+      disposed = true;
+      unlistenTauri?.();
       if (isCapacitor) {
         App.removeAllListeners();
       }

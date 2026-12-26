@@ -15,11 +15,21 @@ Faro uses two types of server-side endpoints:
 
 #### `POST /api/auth/desktop-token`
 
-Generates a JWT token for desktop (Tauri) authentication.
+Creates an encrypted, short-lived desktop handoff code bound to the Tauri
+app's PKCE challenge.
 
 - **Auth**: Clerk session
-- **Response**: `{ token: string }`
-- **Used by**: Tauri app to authenticate against Clerk
+- **Body**: `{ codeChallenge: string }`
+- **Response**: `{ code: string }`
+
+#### `POST /api/auth/desktop-token/redeem`
+
+Redeems a desktop handoff code using the PKCE verifier held by the Tauri app.
+
+- **Auth**: Short-lived handoff code + matching PKCE verifier
+- **Body**: `{ code: string, verifier: string }`
+- **Response**: `{ token: string }` with `Cache-Control: no-store`
+- **Used by**: Tauri WebView to obtain a one-time Clerk sign-in ticket
 
 #### `POST /api/auth/native-google`
 

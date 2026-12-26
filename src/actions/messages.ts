@@ -221,6 +221,15 @@ export const sendMessage = async (
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
+  const participation = await db.query.conversationParticipants.findFirst({
+    where: and(
+      eq(conversationParticipants.conversationId, conversationId),
+      eq(conversationParticipants.userId, userId),
+    ),
+    columns: { userId: true },
+  });
+  if (!participation) throw new Error("Forbidden");
+
   const [msg] = await db
     .insert(messages)
     .values({
@@ -250,7 +259,7 @@ export const sendMessage = async (
           "message",
           `Nova mensagem de ${userName}`,
           `/messages?conversationId=${conversationId}`,
-          currentUser?.userImageSrc
+          currentUser?.userImageSrc,
         );
       }
     }

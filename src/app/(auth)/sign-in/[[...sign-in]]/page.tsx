@@ -9,6 +9,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Eye, EyeOff, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import {
+  createDesktopAuthPkcePair,
+  DESKTOP_AUTH_VERIFIER_SESSION_KEY,
+  storeDesktopAuthVerifier,
+} from "@/lib/desktop-auth-pkce";
 
 // Animation configuration for staggered children entry
 const containerVariants = {
@@ -127,6 +132,7 @@ export default function CustomSignIn() {
   const handleGoogleSignIn = async () => {
     if (!isLoaded) return;
     setIsLoading(true);
+    let desktopVerifierStored = false;
     try {
       const isTauriEnv =
         typeof window !== "undefined" &&
@@ -136,15 +142,27 @@ export default function CustomSignIn() {
         typeof window !== "undefined" &&
         ((window as any).Capacitor?.isNativePlatform() || isTauriEnv)
       ) {
-        const authUrl = `${window.location.origin}/mobile-auth?mode=sign-in${isTauriEnv ? "&desktop=true" : ""}`;
+        const authUrl = new URL("/mobile-auth", window.location.origin);
+        authUrl.searchParams.set("mode", "sign-in");
+
+        if (isTauriEnv) {
+          const { verifier, challenge } = await createDesktopAuthPkcePair();
+          storeDesktopAuthVerifier(verifier);
+          desktopVerifierStored = true;
+          authUrl.searchParams.set("desktop", "true");
+          authUrl.searchParams.set("code_challenge", challenge);
+        }
 
         if ((window as any).Capacitor?.isNativePlatform()) {
           const { Browser } = await import("@capacitor/browser");
-          await Browser.open({ url: authUrl, windowName: "_system" });
+          await Browser.open({
+            url: authUrl.toString(),
+            windowName: "_system",
+          });
           setTimeout(() => setIsLoading(false), 3000);
         } else if (isTauriEnv) {
           const { openUrl } = await import("@tauri-apps/plugin-opener");
-          await openUrl(authUrl);
+          await openUrl(authUrl.toString());
           setTimeout(() => setIsLoading(false), 3000);
         }
       } else {
@@ -155,6 +173,9 @@ export default function CustomSignIn() {
         });
       }
     } catch (err) {
+      if (desktopVerifierStored) {
+        sessionStorage.removeItem(DESKTOP_AUTH_VERIFIER_SESSION_KEY);
+      }
       console.error("Erro na autenticação com Google:", err);
       setIsLoading(false);
     }

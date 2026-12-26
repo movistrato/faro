@@ -14,11 +14,18 @@ import { useTranslations } from "next-intl";
 export default function SSOCallbackPage() {
   const t = useTranslations("SsoCallback");
   const [mounted, setMounted] = useState(false);
-  const [isDesktopBounce, setIsDesktopBounce] = useState(false);
+  const [targetUrl, setTargetUrl] = useState("/learn");
 
   useEffect(() => {
-    const search = window.location.search;
-    setIsDesktopBounce(search.includes("desktop=true"));
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("desktop") === "true") {
+      const completeParams = new URLSearchParams({ desktop: "true" });
+      const codeChallenge = params.get("code_challenge");
+      if (codeChallenge) {
+        completeParams.set("code_challenge", codeChallenge);
+      }
+      setTargetUrl(`/mobile-auth-complete?${completeParams}`);
+    }
     setMounted(true);
   }, []);
 
@@ -32,12 +39,6 @@ export default function SSOCallbackPage() {
       </div>
     );
   }
-
-  // If this was initiated from Tauri, we must go to mobile-auth-complete to get the ticket.
-  // Otherwise, it's a normal web or mobile login, so we go to /learn.
-  const targetUrl = isDesktopBounce
-    ? "/mobile-auth-complete?desktop=true"
-    : "/learn";
 
   return (
     <div className="flex h-full w-full min-h-screen flex-col items-center justify-center bg-white dark:bg-slate-900 z-50 fixed inset-0">
