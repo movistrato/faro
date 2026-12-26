@@ -80,4 +80,43 @@ describe("heart purchases are guarded atomically", () => {
     expect(query.sql).toContain('"hearts" =');
     expect(query.sql).toContain('"points" >=');
   });
+
+  it("reports the new heart cap after a competing purchase wins", async () => {
+    mocks.findProgress
+      .mockResolvedValueOnce({
+        userId: "user-1",
+        hearts: 4,
+        points: 20,
+        lastHeartChange: null,
+      })
+      .mockResolvedValueOnce({
+        hearts: 5,
+        points: 0,
+      });
+    mocks.updateReturning.mockResolvedValueOnce([]);
+
+    const result = await buyOneHeart();
+
+    expect(result).toEqual({ error: "hearts_full", hearts: 5 });
+  });
+
+  it("reports a completed refill instead of charging again after a race", async () => {
+    mocks.findProgress
+      .mockResolvedValueOnce({
+        userId: "user-1",
+        hearts: 0,
+        points: 100,
+        lastHeartChange: null,
+      })
+      .mockResolvedValueOnce({
+        hearts: 5,
+        points: 0,
+      });
+    mocks.updateReturning.mockResolvedValueOnce([]);
+
+    const result = await refillHearts();
+
+    expect(result).toEqual({ error: "has_hearts", hearts: 5 });
+    expect(mocks.createNotification).not.toHaveBeenCalled();
+  });
 });

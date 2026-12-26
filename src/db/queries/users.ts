@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { auth } from "@clerk/nextjs/server";
-import { eq, and, inArray, sql, gte } from "drizzle-orm";
+import { eq, and, inArray, sql, gte, lt } from "drizzle-orm";
 import { db } from "../drizzle";
 import {
   userProgress,
@@ -310,8 +310,31 @@ export const refillHearts = async () => {
   const [updatedProgress] = await db
     .update(userProgress)
     .set({ hearts: 5, points: sql`${userProgress.points} - ${cost}` })
-    .where(eq(userProgress.userId, userId))
+    .where(
+      and(
+        eq(userProgress.userId, userId),
+        eq(userProgress.hearts, 0),
+        gte(userProgress.points, cost),
+      ),
+    )
     .returning({ hearts: userProgress.hearts, points: userProgress.points });
+
+  if (!updatedProgress) {
+    const latestProgress = await db.query.userProgress.findFirst({
+      where: eq(userProgress.userId, userId),
+      columns: { hearts: true, points: true },
+    });
+
+    if (!latestProgress) return { error: "User progress not found" };
+    if (latestProgress.hearts > 0) {
+      return { error: "has_hearts", hearts: latestProgress.hearts };
+    }
+    return {
+      error: "not_enough_xp",
+      required: cost,
+      current: latestProgress.points,
+    };
+  }
 
   createNotification(
     userId,
@@ -344,8 +367,32 @@ export const buyOneHeart = async () => {
       hearts: sql`${userProgress.hearts} + 1`,
       points: sql`${userProgress.points} - ${cost}`,
     })
-    .where(eq(userProgress.userId, userId))
+    .where(
+      and(
+        eq(userProgress.userId, userId),
+        lt(userProgress.hearts, 5),
+        gte(userProgress.points, cost),
+      ),
+    )
     .returning({ hearts: userProgress.hearts, points: userProgress.points });
+
+  if (!updatedProgress) {
+    const latestProgress = await db.query.userProgress.findFirst({
+      where: eq(userProgress.userId, userId),
+      columns: { hearts: true, points: true },
+    });
+
+    if (!latestProgress) return { error: "User progress not found" };
+    if (latestProgress.hearts >= 5) {
+      return { error: "hearts_full", hearts: latestProgress.hearts };
+    }
+    return {
+      error: "not_enough_xp",
+      required: cost,
+      current: latestProgress.points,
+    };
+  }
+
   return { hearts: updatedProgress.hearts, points: updatedProgress.points };
 };
 
