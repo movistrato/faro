@@ -158,6 +158,9 @@ describe("claimDailyChestReward atomicity", () => {
     ]);
 
     expect(results.filter((result) => result.success)).toHaveLength(1);
+    expect(results.filter((result) => !result.success)).toMatchObject([
+      { success: false, code: "CONFLICT" },
+    ]);
     expect(points).toBe(70);
     expect(totalXpEarned).toBe(120);
     expect(mocks.addPoints).not.toHaveBeenCalled();

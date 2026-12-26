@@ -29,7 +29,7 @@ import { recordDailyStatsAction } from "@/actions/daily-stats";
 import { z } from "zod";
 import { db } from "@/db/drizzle";
 import { challenges, userProgress, userDailyStats } from "@/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, sql } from "drizzle-orm";
 import { gameplayRateLimit } from "@/lib/ratelimit";
 import { getDailyQuests, getQuestProgress } from "@/lib/quests";
 
@@ -724,14 +724,41 @@ export const claimDailyChestReward = async () => {
     );
   }
 
-  // Mark as claimed
-  await db
-    .update(userDailyStats)
-    .set({ chestClaimed: true })
-    .where(eq(userDailyStats.id, todayStats.id));
+  const claimed = await db.transaction(async (tx) => {
+    const [claimedStats] = await tx
+      .update(userDailyStats)
+      .set({ chestClaimed: true })
+      .where(
+        and(
+          eq(userDailyStats.id, todayStats.id),
+          eq(userDailyStats.userId, userId),
+          eq(userDailyStats.date, todayStr),
+          eq(userDailyStats.chestClaimed, false),
+        ),
+      )
+      .returning({ id: userDailyStats.id });
 
-  // Award 50 XP
-  await addPoints(50);
+    if (!claimedStats) return false;
+
+    const [updatedProgress] = await tx
+      .update(userProgress)
+      .set({
+        points: sql`${userProgress.points} + 50`,
+        totalXpEarned: sql`${userProgress.totalXpEarned} + 50`,
+      })
+      .where(eq(userProgress.userId, userId))
+      .returning({ points: userProgress.points });
+
+    if (!updatedProgress) {
+      throw new Error("User progress not found while claiming daily chest.");
+    }
+
+    return true;
+  });
+
+  if (!claimed) {
+    return actionError("CONFLICT", "O Baú Diário já foi aberto hoje.");
+  }
 
   createNotification(
     userId,
