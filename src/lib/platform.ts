@@ -1,3 +1,5 @@
+import { Capacitor } from "@capacitor/core";
+
 export type Platform =
   | "tauri"
   | "capacitor"
@@ -30,6 +32,14 @@ export function detectPlatform(): Platform {
   if (/linux/i.test(ua)) return "linux";
 
   return "pwa";
+}
+
+export function isNativeAndroidPlatform(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    Capacitor.isNativePlatform() &&
+    Capacitor.getPlatform() === "android"
+  );
 }
 
 export function isRunningAsPWA(): boolean {

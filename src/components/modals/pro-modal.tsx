@@ -3,12 +3,13 @@
 import { useTranslations } from "next-intl";
 
 import Image from "next/image";
-import { useTransition } from "react";
+import React, { useTransition } from "react";
 import { X, Heart, Sparkles, BadgeCheck, Crown, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useProModalStore } from "@/store/use-pro-modal-store";
 import { cn } from "@/lib/utils";
+import { isNativeAndroidPlatform } from "@/lib/platform";
 import { createStripeUrl } from "@/actions/user-subscription";
 
 const getBenefits = (t: any) => [
@@ -36,6 +37,7 @@ export const ProModal = () => {
   const t = useTranslations("modals");
   const { isOpen, closeModal } = useProModalStore();
   const [isPending, startTransition] = useTransition();
+  const isAndroidNative = isNativeAndroidPlatform();
 
   if (!isOpen) return null;
 
@@ -165,19 +167,28 @@ export const ProModal = () => {
 
           {/* ===== Sticky Footer Action Area ===== */}
           <div className="border-t border-stone-100 bg-white dark:bg-slate-900 px-6 pb-6 pt-4">
-            <Button
-              onClick={onClickSubscribe}
-              disabled={isPending}
-              variant="super"
-              className="group relative w-full rounded-2xl py-4 text-lg md:text-xl"
-            >
-              {isPending ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : (
-                <Crown className="h-6 w-6 fill-amber-400 text-amber-500 transition-transform group-hover:rotate-12" />
-              )}
-              {isPending ? t("button_loading") : t("button_subscribe")}
-            </Button>
+            {isAndroidNative ? (
+              <p
+                role="status"
+                className="text-center text-sm font-medium text-stone-600 dark:text-slate-300"
+              >
+                {t("android_purchase_unavailable")}
+              </p>
+            ) : (
+              <Button
+                onClick={onClickSubscribe}
+                disabled={isPending}
+                variant="super"
+                className="group relative w-full rounded-2xl py-4 text-lg md:text-xl"
+              >
+                {isPending ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <Crown className="h-6 w-6 fill-amber-400 text-amber-500 transition-transform group-hover:rotate-12" />
+                )}
+                {isPending ? t("button_loading") : t("button_subscribe")}
+              </Button>
+            )}
 
             {/* Dismiss */}
             <Button

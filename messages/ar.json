@@ -1359,6 +1359,7 @@
     "error_message": "حدث خطأ أثناء المعالجة. يرجى المحاولة لاحقاً.",
     "button_loading": "جاري التحميل...",
     "button_subscribe": "اشترك في PRO",
+    "android_purchase_unavailable": "شراء PRO غير متاح في تطبيق Android. اشترك عبر موقع Faro.",
     "maybe_later": "ربما لاحقاً",
     "inventory_updated": "تم تحديث المخزون!",
     "heading": "هل تستمتع بالرحلة؟",
@@ -2754,6 +2755,7 @@
       "manage_description": "غير خطتك أو حدث طريقة الدفع أو اعرض الفواتير.",
       "manage_description_canceled": "سيتم إلغاء اشتراكك. يمكنك إعادة تنشيطه هنا.",
       "manage_button": "فتح بوابة STRIPE",
+      "android_subscription_unavailable": "لا يمكنك شراء الاشتراك أو إدارته من تطبيق Android. استخدم موقع Faro.",
       "admin_no_action": "يتم إدارة اشتراكات المسؤولين تلقائيًا.",
       "loading": "جاري المعالجة...",
       "error": "حدث خطأ أثناء معالجة طلبك."

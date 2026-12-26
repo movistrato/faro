@@ -1359,6 +1359,7 @@
     "error_message": "Se produjo un error al procesar. Inténtalo de nuevo más tarde.",
     "button_loading": "CARGANDO...",
     "button_subscribe": "SUSCRIBIRSE A PRO",
+    "android_purchase_unavailable": "Las compras PRO no están disponibles en la app de Android. Suscríbete desde el sitio web de Faro.",
     "maybe_later": "Tal vez más tarde",
     "inventory_updated": "¡Inventario actualizado!",
     "heading": "¿Te está gustando el viaje?",
@@ -2754,6 +2755,7 @@
       "manage_description": "Cambia tu plan, actualiza método de pago o consulta facturas.",
       "manage_description_canceled": "Tu suscripción se cancelará. Puedes reactivarla aquí.",
       "manage_button": "ABRIR PORTAL STRIPE",
+      "android_subscription_unavailable": "No puedes comprar ni gestionar una suscripción en la app de Android. Usa el sitio web de Faro.",
       "admin_no_action": "Las suscripciones de admin se gestionan automáticamente.",
       "loading": "PROCESANDO...",
       "error": "Ocurrió un error al procesar tu solicitud."

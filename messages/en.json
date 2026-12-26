@@ -1370,6 +1370,7 @@
     "error_message": "An error occurred while processing. Please try again later.",
     "button_loading": "LOADING...",
     "button_subscribe": "SUBSCRIBE TO PRO",
+    "android_purchase_unavailable": "PRO purchases aren't available in the Android app. Visit the Faro website to subscribe.",
     "maybe_later": "Maybe later",
     "inventory_updated": "Inventory Updated!",
     "heading": "Are you enjoying the journey?",
@@ -2766,6 +2767,7 @@
       "manage_description": "Change your plan, update payment method, or view invoices.",
       "manage_description_canceled": "Your subscription will cancel. You can reactivate it here.",
       "manage_button": "OPEN STRIPE PORTAL",
+      "android_subscription_unavailable": "You can't purchase or manage a subscription in the Android app. Use the Faro website.",
       "admin_no_action": "Admin subscriptions are managed automatically.",
       "loading": "PROCESSING...",
       "error": "An error occurred while processing your request."

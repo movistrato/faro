@@ -1359,6 +1359,7 @@
     "error_message": "処理中にエラーが発生しました。後でもう一度やり直してください。",
     "button_loading": "読み込み中...",
     "button_subscribe": "PROに登録",
+    "android_purchase_unavailable": "AndroidアプリではPROを購入できません。Faroのウェブサイトから登録してください。",
     "maybe_later": "あとで",
     "inventory_updated": "インベントリを更新しました！",
     "heading": "楽しんでいますか？",
@@ -2754,6 +2755,7 @@
       "manage_description": "プラン変更、支払い方法の更新、領収書の確認。",
       "manage_description_canceled": "サブスクリプションは解約予定です。ここから再有効化できます。",
       "manage_button": "STRIPEポータルを開く",
+      "android_subscription_unavailable": "Androidアプリではサブスクリプションの購入や管理はできません。Faroのウェブサイトをご利用ください。",
       "admin_no_action": "管理者サブスクリプションは自動的に管理されます。",
       "loading": "処理中...",
       "error": "リクエストの処理中にエラーが発生しました。"

@@ -1,11 +1,12 @@
 "use client";
 
-import { useTransition } from "react";
+import React, { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { createStripeUrl } from "@/actions/user-subscription";
 import { Loader2, Crown, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { isNativeAndroidPlatform } from "@/lib/platform";
 
 interface Props {
   isPro: boolean;
@@ -14,6 +15,7 @@ interface Props {
 export function ManageSubscriptionButton({ isPro }: Props) {
   const t = useTranslations("settings.subscription");
   const [isPending, startTransition] = useTransition();
+  const isAndroidNative = isNativeAndroidPlatform();
 
   const handleClick = () => {
     startTransition(async () => {
@@ -29,6 +31,17 @@ export function ManageSubscriptionButton({ isPro }: Props) {
       }
     });
   };
+
+  if (isAndroidNative) {
+    return (
+      <p
+        role="status"
+        className="text-center text-sm font-medium text-stone-600 dark:text-slate-300"
+      >
+        {t("android_subscription_unavailable")}
+      </p>
+    );
+  }
 
   if (isPro) {
     return (

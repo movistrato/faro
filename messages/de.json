@@ -1359,6 +1359,7 @@
     "error_message": "Beim Verarbeiten ist ein Fehler aufgetreten. Bitte versuche es später noch einmal.",
     "button_loading": "WIRD GELADEN...",
     "button_subscribe": "PRO ABONNIEREN",
+    "android_purchase_unavailable": "PRO-Käufe sind in der Android-App nicht verfügbar. Abonniere PRO auf der Faro-Website.",
     "maybe_later": "Vielleicht später",
     "inventory_updated": "Inventar aktualisiert!",
     "heading": "Gefällt dir deine Reise?",
@@ -2754,6 +2755,7 @@
       "manage_description": "Ändere deinen Plan, aktualisiere Zahlungsmethoden oder schau Rechnungen an.",
       "manage_description_canceled": "Dein Abonnement wird gekündigt. Du kannst es hier reaktivieren.",
       "manage_button": "STRIPE-PORTAL ÖFFNEN",
+      "android_subscription_unavailable": "Du kannst dein Abo nicht in der Android-App kaufen oder verwalten. Nutze die Faro-Website.",
       "admin_no_action": "Admin-Abonnements werden automatisch verwaltet.",
       "loading": "VERARBEITUNG...",
       "error": "Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten."
